@@ -157,10 +157,11 @@
       letter-spacing: 0.5px;
       cursor: pointer;
     }
-    .pin-r01 { background: #dc2626; } /* Alto */
-    .pin-r03 { background: #ea580c; } /* Medio-Alto */
-    .pin-r04 { background: #ea580c; } /* Medio-Alto */
-    .pin-r02 { background: #d97706; } /* Medio */
+    .pin-r01 { background: #dc2626; } /* Crítico */
+    .pin-r05 { background: #ea580c; } /* Moderado (Técnico) */
+    .pin-r03 { background: #ea580c; } /* Moderado */
+    .pin-r04 { background: #ea580c; } /* Moderado */
+    .pin-r02 { background: #d97706; } /* Bajo */
 
     .matrix-x-axis {
       display: flex;
@@ -359,7 +360,10 @@
                 <span class="risk-badge-pin pin-r02">R-02</span>
                 <span style="font-size: 0.5rem; color:#854d0e; font-weight:700;">Exp: 0.12</span>
               </div>
-              <div class="matrix-cell cell-orange">0.24</div>
+              <div class="matrix-cell cell-orange" style="background:#ffedd5;">
+                <span class="risk-badge-pin pin-r05">R-05</span>
+                <span style="font-size: 0.5rem; color:#9a3412; font-weight:700;">Exp: 0.24</span>
+              </div>
 
               <!-- Fila 0.1 (Muy Baja) -->
               <div class="matrix-cell cell-green">0.01</div>
@@ -400,7 +404,7 @@
               <span class="r-id pin-r01">R-01</span>
               <span class="r-name">Disponibilidad por Exámenes Parciales</span>
             </div>
-            <span class="r-calc" style="color:#b91c1c; background:#fee2e2;">P: 0.7 &times; I: 0.4 = Exp: 0.28 (ALTO)</span>
+            <span class="r-calc" style="color:#b91c1c; background:#fee2e2;">P: 0.7 &times; I: 0.4 = Exp: 0.28 (CRÍTICO)</span>
           </div>
           <p class="r-cause-effect">
             <strong>Causa:</strong> Superposición con fechas de exámenes y entregas de otras materias en sprints críticos.<br>
@@ -416,6 +420,29 @@
           </div>
         </div>
 
+        <!-- R-05 (Técnico / Infraestructura Cloud) -->
+        <div class="r-card r-med">
+          <div class="r-header">
+            <div class="r-id-title">
+              <span class="r-id pin-r05">R-05</span>
+              <span class="r-name">Dependencia de APIs Externas y Latencia Cloud</span>
+            </div>
+            <span class="r-calc" style="color:#c2410c; background:#ffedd5;">P: 0.3 &times; I: 0.8 = Exp: 0.24 (MODERADO)</span>
+          </div>
+          <p class="r-cause-effect">
+            <strong>Causa:</strong> Límites de cuota o timeout de Gemini IA, cold start de Render free tier o latencia hacia Supabase.<br>
+            <strong>Efecto:</strong> Publicaciones trabadas en moderación o demoras visibles durante la demostración en vivo.
+          </p>
+          <div class="r-actions">
+            <div class="r-mitigate">
+              <strong>Mitigación Activa:</strong> Worker <code>retry_pending_moderation_forever()</code>, ping inicial a Render y persistencia dual SQLite/PostgreSQL.
+            </div>
+            <div class="r-planb">
+              <strong>Plan de Contingencia (Plan B):</strong> Activar flag <code>LLM_BYPASS=true</code> (regla determinística de créditos) y respaldo local con SQLite.
+            </div>
+          </div>
+        </div>
+
         <!-- R-03 -->
         <div class="r-card r-med">
           <div class="r-header">
@@ -423,7 +450,7 @@
               <span class="r-id pin-r03">R-03</span>
               <span class="r-name">Fallas en Comunicación Asincrónica y Bloqueos</span>
             </div>
-            <span class="r-calc" style="color:#c2410c; background:#ffedd5;">P: 0.5 &times; I: 0.4 = Exp: 0.20 (MEDIO)</span>
+            <span class="r-calc" style="color:#c2410c; background:#ffedd5;">P: 0.5 &times; I: 0.4 = Exp: 0.20 (MODERADO)</span>
           </div>
           <p class="r-cause-effect">
             <strong>Causa:</strong> Trabajo remoto en horarios dispares y demora en reportar trabas técnicas.<br>
@@ -446,7 +473,7 @@
               <span class="r-id pin-r04">R-04</span>
               <span class="r-name">Retrasos y Desfasajes en Entregas Individuales</span>
             </div>
-            <span class="r-calc" style="color:#c2410c; background:#ffedd5;">P: 0.5 &times; I: 0.4 = Exp: 0.20 (MEDIO)</span>
+            <span class="r-calc" style="color:#c2410c; background:#ffedd5;">P: 0.5 &times; I: 0.4 = Exp: 0.20 (MODERADO)</span>
           </div>
           <p class="r-cause-effect">
             <strong>Causa:</strong> Subestimación de complejidad técnica o falta de claridad en criterios de aceptación.<br>
@@ -469,7 +496,7 @@
               <span class="r-id pin-r02">R-02</span>
               <span class="r-name">Corrupción del Alcance (Scope Creep)</span>
             </div>
-            <span class="r-calc" style="color:#b45309; background:#fef9c3;">P: 0.3 &times; I: 0.4 = Exp: 0.12 (MODERADO)</span>
+            <span class="r-calc" style="color:#854d0e; background:#fef9c3;">P: 0.3 &times; I: 0.4 = Exp: 0.12 (BAJO)</span>
           </div>
           <p class="r-cause-effect">
             <strong>Causa:</strong> Entusiasmo por sumar detalles visuales o ideas accesorias fuera del alcance aprobado.<br>
@@ -477,7 +504,7 @@
           </p>
           <div class="r-actions">
             <div class="r-mitigate">
-              <strong>Mitigación Activa:</strong> Congelamiento formal del alcance en el MVP V3 y WBS aprobada; postergar ideas extra a Release 2.
+              <strong>Mitigación Activa:</strong> Congelamiento formal del alcance en el MVP y WBS aprobada; postergar ideas extra a Release 2.
             </div>
             <div class="r-planb">
               <strong>Plan de Contingencia (Plan B):</strong> Si un feature accesorio demora o inestabiliza la app, pausarlo y ocultarlo del frontend.
@@ -487,7 +514,7 @@
 
       </div>
 
-    </div></div>
+    </div>
 
   </div>
 
