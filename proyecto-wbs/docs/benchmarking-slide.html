@@ -227,57 +227,78 @@
       color: #dc2626;
     }
 
-    /* Bloque 3: Fichas Comparativas (5 Cards con Capturas) */
+    /* Bloque 3: Fichas Comparativas (Lerna destacada + 2 por fila) */
     .competitors-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
     }
     .comp-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+    .comp-card--featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 28px;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border-top: 4px solid #00b074;
+    }
+    .comp-featured-body {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
     }
     .comp-preview {
       width: 100%;
-      height: 140px;
-      border-radius: 6px;
+      height: 340px;
+      border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 18px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
       cursor: zoom-in;
       position: relative;
+    }
+    .comp-card--featured .comp-preview {
+      height: 380px;
+      margin-bottom: 0;
     }
     .comp-preview:hover {
       border-color: #94a3b8;
     }
     .comp-preview:hover img {
-      transform: scale(1.03);
+      transform: scale(1.02);
     }
     .comp-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       display: block;
       transition: transform 0.2s ease;
     }
     .comp-preview::after {
       content: "🔍 Clic para ampliar";
       position: absolute;
-      bottom: 5px;
-      right: 5px;
-      background: rgba(15, 23, 42, 0.78);
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.8);
       color: #ffffff;
-      font-size: 0.531rem;
+      font-size: 0.78rem;
       font-family: 'Inter', sans-serif;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 4px 10px;
+      border-radius: 6px;
       opacity: 0;
       transition: opacity 0.2s ease;
       pointer-events: none;
@@ -368,20 +389,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
     .comp-name {
-      font-size: 0.938rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #1e293b;
     }
+    .comp-card--featured .comp-name {
+      font-size: 1.65rem;
+    }
     .comp-score-pill {
-      font-size: 0.688rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 12px;
+      padding: 5px 14px;
+      border-radius: 16px;
       background: #f1f5f9;
       color: #334155;
     }
@@ -393,12 +417,17 @@
     }
     .comp-features li {
       font-family: 'Inter', sans-serif;
-      font-size: 0.688rem;
-      color: #475569;
-      line-height: 1.4;
-      margin-bottom: 6px;
+      font-size: 1.02rem;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 10px;
       position: relative;
-      padding-left: 13px;
+      padding-left: 22px;
+    }
+    .comp-card--featured .comp-features li {
+      font-size: 1.1rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
     }
     .comp-features li.pro::before {
       content: "✓";
@@ -602,21 +631,23 @@
     <!-- ========================================== -->
     <div class="competitors-grid">
       
-      <!-- Ficha 1: Lerna -->
-      <div class="comp-card" style="border-top:3px solid #00b074;">
-        <div class="comp-header">
-          <span class="comp-name" style="color:#00b074;">Lerna (P2P)</span>
-          <span class="comp-score-pill" style="background:#dcfce7; color:#15803d;">375 pts</span>
-        </div>
+      <!-- Ficha 1: Lerna (Destacada a ancho completo) -->
+      <div class="comp-card comp-card--featured">
         <div class="comp-preview">
           <img src="img/benchmarking/lerna-preview.png" alt="Lerna UI Preview">
         </div>
-        <ul class="comp-features">
-          <li class="pro">Economía circular sin dinero con sugerencia de créditos por IA (Gemini).</li>
-          <li class="pro">Reserva preventiva de créditos, moderación IA y gestión de denuncias.</li>
-          <li class="pro">Rol dual USER (enseñar/aprender) con búsqueda por compatibilidad horaria.</li>
-          <li class="pro">Agenda integrada, chat interno por clase y avisos in-app + email.</li>
-        </ul>
+        <div class="comp-featured-body">
+          <div class="comp-header">
+            <span class="comp-name" style="color:#00b074;">Lerna (P2P)</span>
+            <span class="comp-score-pill" style="background:#dcfce7; color:#15803d;">375 pts</span>
+          </div>
+          <ul class="comp-features">
+            <li class="pro">Economía circular sin dinero con sugerencia de créditos por IA (Gemini).</li>
+            <li class="pro">Reserva preventiva de créditos, moderación IA y gestión de denuncias.</li>
+            <li class="pro">Rol dual USER (enseñar/aprender) con búsqueda por compatibilidad horaria.</li>
+            <li class="pro">Agenda integrada, chat interno por clase y avisos in-app + email.</li>
+          </ul>
+        </div>
       </div>
 
       <!-- Ficha 2: Preply -->
@@ -687,7 +718,7 @@
         </ul>
       </div>
 
-    </div></div>
+    </div>
 
   </div>
 
