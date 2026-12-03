@@ -227,7 +227,7 @@
       color: #dc2626;
     }
 
-    /* Bloque 3: Fichas Comparativas (Lerna destacada + 2 por fila) */
+    /* Bloque 3: Fichas Comparativas (2 por fila, mismo tamaño, ordenadas por ranking) */
     .competitors-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -242,21 +242,44 @@
       flex-direction: column;
       box-shadow: 0 6px 18px rgba(0,0,0,0.04);
     }
-    .comp-card--featured {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 28px;
-      align-items: center;
-      padding: 28px;
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+    .comp-card--lerna {
       border-top: 4px solid #00b074;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 28%);
     }
-    .comp-featured-body {
+    .comp-title-group {
       display: flex;
-      flex-direction: column;
-      height: 100%;
+      align-items: center;
+      gap: 14px;
+    }
+    .comp-rank {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .comp-rank--1 {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .comp-rank--2 {
+      background: #00b074;
+      color: #ffffff;
+    }
+    .comp-rank--3,
+    .comp-rank--4 {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .comp-rank--5 {
+      background: #fee2e2;
+      color: #b91c1c;
     }
     .comp-preview {
       width: 100%;
@@ -269,10 +292,6 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.05);
       cursor: zoom-in;
       position: relative;
-    }
-    .comp-card--featured .comp-preview {
-      height: 380px;
-      margin-bottom: 0;
     }
     .comp-preview:hover {
       border-color: #94a3b8;
@@ -398,9 +417,6 @@
       font-weight: 700;
       color: #1e293b;
     }
-    .comp-card--featured .comp-name {
-      font-size: 1.65rem;
-    }
     .comp-score-pill {
       font-size: 0.95rem;
       font-weight: 700;
@@ -423,11 +439,6 @@
       margin-bottom: 10px;
       position: relative;
       padding-left: 22px;
-    }
-    .comp-card--featured .comp-features li {
-      font-size: 1.1rem;
-      line-height: 1.55;
-      margin-bottom: 14px;
     }
     .comp-features li.pro::before {
       content: "✓";
@@ -631,31 +642,13 @@
     <!-- ========================================== -->
     <div class="competitors-grid">
       
-      <!-- Ficha 1: Lerna (Destacada a ancho completo) -->
-      <div class="comp-card comp-card--featured">
-        <div class="comp-preview">
-          <img src="img/benchmarking/lerna-preview.png" alt="Lerna UI Preview">
-        </div>
-        <div class="comp-featured-body">
-          <div class="comp-header">
-            <span class="comp-name" style="color:#00b074;">Lerna (MVP P2P)</span>
-            <span class="comp-score-pill" style="background:#dcfce7; color:#15803d;">300 pts</span>
-          </div>
-          <ul class="comp-features">
-            <li class="pro">Economía circular sin dinero con sugerencia de créditos por IA (Gemini).</li>
-            <li class="pro">Reserva preventiva de créditos, moderación IA y gestión de denuncias.</li>
-            <li class="pro">Rol dual USER (enseñar/aprender) con búsqueda por compatibilidad horaria.</li>
-            <li class="pro">Agenda integrada, chat interno por clase y avisos in-app + email.</li>
-            <li class="con">MVP web: sin app móvil nativa ni aula de videollamada propia.</li>
-            <li class="con">Sin auditoría WCAG formal todavía y comunidad inicial en construcción.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Ficha 2: Preply -->
+      <!-- Ficha 1: Preply -->
       <div class="comp-card">
         <div class="comp-header">
-          <span class="comp-name">Preply</span>
+          <div class="comp-title-group">
+            <span class="comp-rank comp-rank--1">1</span>
+            <span class="comp-name">Preply / Italki</span>
+          </div>
           <span class="comp-score-pill">350 pts</span>
         </div>
         <div class="comp-preview">
@@ -669,10 +662,35 @@
         </ul>
       </div>
 
+      <!-- Ficha 2: Lerna -->
+      <div class="comp-card comp-card--lerna">
+        <div class="comp-header">
+          <div class="comp-title-group">
+            <span class="comp-rank comp-rank--2">2</span>
+            <span class="comp-name" style="color:#00b074;">Lerna (MVP P2P)</span>
+          </div>
+          <span class="comp-score-pill" style="background:#dcfce7; color:#15803d;">300 pts</span>
+        </div>
+        <div class="comp-preview">
+          <img src="img/benchmarking/lerna-preview.png" alt="Lerna UI Preview">
+        </div>
+        <ul class="comp-features">
+          <li class="pro">Economía circular sin dinero con sugerencia de créditos por IA (Gemini).</li>
+          <li class="pro">Reserva preventiva de créditos, moderación IA y gestión de denuncias.</li>
+          <li class="pro">Rol dual USER (enseñar/aprender) con búsqueda por compatibilidad horaria.</li>
+          <li class="pro">Agenda integrada, chat interno por clase y avisos in-app + email.</li>
+          <li class="con">MVP web: sin app móvil nativa ni aula de videollamada propia.</li>
+          <li class="con">Sin auditoría WCAG formal todavía y comunidad inicial en construcción.</li>
+        </ul>
+      </div>
+
       <!-- Ficha 3: Superprof -->
       <div class="comp-card">
         <div class="comp-header">
-          <span class="comp-name">Superprof</span>
+          <div class="comp-title-group">
+            <span class="comp-rank comp-rank--3">3</span>
+            <span class="comp-name">Superprof</span>
+          </div>
           <span class="comp-score-pill">275 pts</span>
         </div>
         <div class="comp-preview">
@@ -689,7 +707,10 @@
       <!-- Ficha 4: TimeRepublik -->
       <div class="comp-card">
         <div class="comp-header">
-          <span class="comp-name">TimeRepublik</span>
+          <div class="comp-title-group">
+            <span class="comp-rank comp-rank--4">4</span>
+            <span class="comp-name">TimeRepublik</span>
+          </div>
           <span class="comp-score-pill">225 pts</span>
         </div>
         <div class="comp-preview">
@@ -706,7 +727,10 @@
       <!-- Ficha 5: Comunidades Informales -->
       <div class="comp-card">
         <div class="comp-header">
-          <span class="comp-name">Comunidades</span>
+          <div class="comp-title-group">
+            <span class="comp-rank comp-rank--5">5</span>
+            <span class="comp-name">Comunidades</span>
+          </div>
           <span class="comp-score-pill" style="color:#dc2626;">125 pts</span>
         </div>
         <div class="comp-preview">
