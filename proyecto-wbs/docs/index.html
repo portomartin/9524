@@ -536,6 +536,7 @@
 
     let currentIndex = 0;
     let currentScale = 16; // Base 16px = 1rem
+    const sessionBust = Date.now();
 
     const frame = document.getElementById("slide-frame");
     const topCounter = document.getElementById("top-counter");
@@ -548,8 +549,8 @@
       if (index < 0 || index >= slides.length) return;
       currentIndex = index;
 
-      // Actualizar iframe
-      frame.src = slides[currentIndex].file;
+      // Actualizar iframe con cache-buster por sesión para evitar slides viejas cacheadas
+      frame.src = `${slides[currentIndex].file}?v=${sessionBust}`;
 
       // Actualizar contador y menú activo
       topCounter.textContent = `${currentIndex + 1} / ${slides.length}`;

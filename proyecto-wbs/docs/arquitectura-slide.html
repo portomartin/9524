@@ -2,15 +2,15 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Arquitectura Técnica de Software - Lerna (FastAPI & SQLModel)</title>
+  <title>Arquitectura Técnica de Software - Lerna (Vue 3 + FastAPI + SQLAlchemy)</title>
   <link rel="stylesheet" href="slides-theme.css">
   <style>
     body { font-size: 1rem; }
 
-    /* Layout Principal: Columna Izquierda (Persistencia & Entorno) | Columna Derecha (Capas Reales Backend) */
+    /* Layout Principal: Columna Izquierda (Datos, Integraciones y Seguridad) | Columna Derecha (Capas Reales) */
     .arch-layout {
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 390px 1fr;
       gap: 1.5rem;
       align-items: stretch;
     }
@@ -19,22 +19,22 @@
     .arch-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
     .arch-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 1.25rem;
+      padding: 1.1rem 1.25rem;
       box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
 
     .arch-card-title {
-      font-size: 0.938rem;
+      font-size: 0.98rem;
       font-weight: 700;
       letter-spacing: -0.3px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -49,30 +49,58 @@
     .dual-db-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.625rem;
-      margin-top: 0.75rem;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
     }
 
     .db-mini-card {
       background: #ffffff;
       border: 1px solid #bae6fd;
       border-radius: 8px;
-      padding: 0.75rem 0.875rem;
+      padding: 0.65rem 0.85rem;
       font-family: var(--font-body);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
+      color: #334155;
+      line-height: 1.4;
     }
 
     .db-title {
       font-weight: 700;
       color: #0369a1;
-      font-size: 0.812rem;
-      margin-bottom: 3px;
+      font-size: 0.84rem;
+      margin-bottom: 2px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    /* Tarjeta de Seguridad y Middleware */
+    /* Integraciones Externas */
+    .integrations-card {
+      border-top: 4px solid #7c3aed;
+      background: #faf5ff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .int-item {
+      background: #ffffff;
+      border: 1px solid #e9d5ff;
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      font-family: var(--font-body);
+      font-size: 0.77rem;
+      color: #334155;
+      line-height: 1.38;
+    }
+    .int-item strong {
+      color: #5b21b6;
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 1px;
+    }
+
+    /* Tarjeta de Seguridad y Ciclo de Vida */
     .security-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -80,7 +108,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .sec-item {
@@ -90,48 +118,49 @@
     }
 
     .sec-icon {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 6px;
       background: #dcfce7;
       color: #15803d;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 700;
       flex-shrink: 0;
     }
 
     .sec-title {
-      font-size: 0.812rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #1e293b;
     }
 
     .sec-sub {
       font-family: var(--font-body);
-      font-size: 0.719rem;
-      color: #64748b;
-      line-height: 1.35;
+      font-size: 0.75rem;
+      color: #475569;
+      line-height: 1.38;
     }
 
-    /* Columna Derecha: Capas Reales del Código Backend FastAPI */
+    /* Columna Derecha: Capas Reales de Lerna */
     .layers-container {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 1.25rem 1.5rem;
+      padding: 1.25rem 1.45rem;
       box-shadow: 0 4px 16px rgba(0,0,0,0.03);
       display: flex;
       flex-direction: column;
-      gap: 0.625rem;
+      justify-content: space-between;
+      gap: 0.65rem;
     }
 
     .layer-row {
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 0.625rem 0.875rem;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
       position: relative;
     }
 
@@ -139,13 +168,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.375rem;
+      margin-bottom: 0.5rem;
+      gap: 8px;
     }
 
     .layer-name {
-      font-size: 0.781rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       display: flex;
       align-items: center;
@@ -154,64 +184,63 @@
 
     .layer-tech {
       font-family: var(--font-body);
-      font-size: 0.656rem;
-      color: #64748b;
-      background: #f1f5f9;
-      padding: 2px 8px;
-      border-radius: 4px;
+      font-size: 0.72rem;
+      color: #475569;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 999px;
       font-weight: 600;
     }
 
     .layer-chips-grid {
       display: grid;
-      gap: 0.375rem;
+      gap: 0.5rem;
     }
 
     .grid-5 { grid-template-columns: repeat(5, 1fr); }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
-    .grid-7 { grid-template-columns: repeat(7, 1fr); }
 
     .layer-chip {
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 0.375rem 0.5rem;
+      border-radius: 7px;
+      padding: 0.5rem 0.65rem;
       font-family: var(--font-body);
-      font-size: 0.719rem;
+      font-size: 0.78rem;
       color: #1e293b;
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 3px;
     }
 
     .chip-code {
       font-family: monospace;
-      font-size: 0.625rem;
+      font-size: 0.68rem;
       color: #64748b;
+      line-height: 1.3;
     }
 
     /* Colores por Capa */
-    .layer-client { background: #f8fafc; border-left: 4px solid #64748b; }
-    .layer-client .layer-name { color: #334155; }
+    .layer-client   { background: #f8fafc; border-left: 4px solid #6366f1; }
+    .layer-client .layer-name { color: #4338ca; }
 
-    .layer-routers { background: #fdf4ff; border-left: 4px solid #c026d3; }
+    .layer-routers  { background: #fdf4ff; border-left: 4px solid #c026d3; }
     .layer-routers .layer-name { color: #a21caf; }
 
     .layer-services { background: #eff6ff; border-left: 4px solid #2563eb; }
     .layer-services .layer-name { color: #1d4ed8; }
 
-    .layer-repos { background: #ecfdf5; border-left: 4px solid #059669; }
-    .layer-repos .layer-name { color: #047857; }
-
-    .layer-models { background: #fffbeb; border-left: 4px solid #d97706; }
+    .layer-models   { background: #fffbeb; border-left: 4px solid #d97706; }
     .layer-models .layer-name { color: #b45309; }
 
     .layer-arrow {
       text-align: center;
-      color: #94a3b8;
-      font-size: 0.688rem;
-      margin: -3px 0;
-      line-height: 1;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin: -2px 0;
+      line-height: 1.2;
     }
   </style>
 </head>
@@ -222,233 +251,222 @@
     <div class="header-bar">
       <div>
         <h1 class="header-title">Arquitectura Técnica de Software</h1>
+        <p class="header-subtitle">Stack real desplegado de Lerna: SPA en Vue 3 + Vuetify 4, API REST en FastAPI + SQLAlchemy 2.0 e integraciones cloud.</p>
       </div>
       <div class="header-tag tag-green">
-        4.4.9 ARQUITECTURA TÉCNICA REAL
+        4.4.9 ARQUITECTURA REAL DE LERNA
       </div>
     </div>
 
     <!-- Layout Principal -->
     <div class="arch-layout">
-      <!-- Columna Izquierda: Persistencia Dual y Seguridad Transaccional -->
+      <!-- Columna Izquierda: Persistencia, Integraciones y Seguridad -->
       <div class="arch-sidebar">
-        <!-- Persistencia Dual Real -->
+
+        <!-- Persistencia Dual -->
         <div class="arch-card dual-db-box">
           <div class="arch-card-title" style="color: #0369a1;">
-            <span>💾</span> Persistencia Dual Transparente
+            <span>💾</span> Persistencia Dual (SQLAlchemy 2.0)
           </div>
-          <p style="font-family: var(--font-body); font-size: 0.719rem; color: #475569; line-height: 1.4;">
-            Controlada por <code>SETTINGS_DATABASE_URL</code> con inyección de dependencias <code>get_session()</code> en cada endpoint:
+          <p style="font-family: var(--font-body); font-size: 0.76rem; color: #475569; line-height: 1.4;">
+            Controlada por <code>DATABASE_URL</code> con inyección <code>get_db()</code> y migraciones automáticas en el arranque:
           </p>
           <div class="dual-db-grid">
             <div class="db-mini-card">
-              <div class="db-title">📁 SQLite Local</div>
-              <div><code>app.db</code> con <code>check_same_thread=False</code> multihilo para desarrollo y tests.</div>
+              <div class="db-title">☁️ PostgreSQL Cloud (Supabase)</div>
+              <div>Base administrada en producción y staging (Render + Supabase) con pool pre-ping y bloqueos transaccionales.</div>
             </div>
             <div class="db-mini-card">
-              <div class="db-title">☁️ PostgreSQL Cloud</div>
-              <div>Instancia administrada en Render / Supabase para producción y concurrencia.</div>
+              <div class="db-title">📁 SQLite Local</div>
+              <div><code>local_dev.db</code> con <code>check_same_thread=False</code> para desarrollo offline ágil y suite de tests <code>pytest</code>.</div>
             </div>
+          </div>
+        </div>
+
+        <!-- Integraciones Externas Reales -->
+        <div class="arch-card integrations-card">
+          <div class="arch-card-title" style="color: #6d28d9;">
+            <span>🔌</span> Integraciones Externas
+          </div>
+          <div class="int-item">
+            <strong>✨ Google Gemini API</strong>
+            Moderación automática de publicaciones (con reintento en background) y sugerencia de créditos por tema, nivel y duración.
+          </div>
+          <div class="int-item">
+            <strong>🖼️ Supabase Storage (S3)</strong>
+            Almacenamiento de imágenes y portadas de publicaciones en bucket dedicado.
+          </div>
+          <div class="int-item">
+            <strong>✉️ Brevo API &amp; 🗺️ Georef AR</strong>
+            Envío de avisos y recuperación de contraseña por email + catálogo oficial de provincias y ciudades.
           </div>
         </div>
 
         <!-- Seguridad y Ciclo de Vida -->
         <div class="arch-card security-card">
           <div class="arch-card-title" style="color: #15803d;">
-            <span>🛡️</span> Seguridad & Ciclo de Vida
+            <span>🛡️</span> Seguridad &amp; Tareas en Background
           </div>
-
           <div class="sec-item">
-            <div class="sec-icon">⚡</div>
+            <div class="sec-icon">🍪</div>
             <div>
-              <div class="sec-title">Lifespan & Seeding Automático</div>
-              <div class="sec-sub">Al arrancar el servidor ejecuta <code>seed_database()</code> garantizando tablas y datos consistentes.</div>
+              <div class="sec-title">Sesión por Cookie <code>httpOnly</code></div>
+              <div class="sec-sub">Autenticación segura con <code>SameSite=Lax</code>, roles <code>USER</code> / <code>ADMIN</code> y recupero por token.</div>
             </div>
           </div>
-
-          <div class="sec-item">
-            <div class="sec-icon">🔑</div>
-            <div>
-              <div class="sec-title">Autenticación JWT Bearer</div>
-              <div class="sec-sub">Tokens firmados con Bcrypt, expiración temporal y resolución de usuario en sesión.</div>
-            </div>
-          </div>
-
           <div class="sec-item">
             <div class="sec-icon">🔒</div>
             <div>
               <div class="sec-title">Custodia Preventiva (Freeze)</div>
-              <div class="sec-sub">Transacciones atómicas que bloquean créditos durante la reserva sin fuga de saldo.</div>
+              <div class="sec-sub">Reserva atómica al pedir turno, cobro automático 24 h antes y devolución si se cancela a tiempo.</div>
             </div>
           </div>
-
           <div class="sec-item">
-            <div class="sec-icon">🌐</div>
+            <div class="sec-icon">⏱️</div>
             <div>
-              <div class="sec-title">CORS & Idempotencia</div>
-              <div class="sec-sub">Middleware con soporte para puertos locales (5171-5173) y cabecera <code>Idempotency-Key</code>.</div>
+              <div class="sec-title">Workers de <code>lifespan</code></div>
+              <div class="sec-sub"><code>sweep_forever()</code> cierra/vence turnos cada 60 s y <code>retry_pending_moderation_forever()</code> reintenta IA.</div>
             </div>
           </div>
         </div>
+
       </div>
 
-      <!-- Columna Derecha: Capas Reales del Código Backend FastAPI -->
+      <!-- Columna Derecha: Capas Reales de Lerna -->
       <div class="layers-container">
-        <!-- Capa 0: Frontend SPA Desktop -->
+
+        <!-- Capa 0: Frontend SPA -->
         <div class="layer-row layer-client">
           <div class="layer-header">
-            <span class="layer-name">🌐 Frontend Web Client (SPA Desktop)</span>
-            <span class="layer-tech">Vue.js / Tailwind CSS / Fetch API</span>
+            <span class="layer-name">🌐 Frontend Web Client (SPA en Render)</span>
+            <span class="layer-tech">Vue 3 · TypeScript · Vuetify 4 · Pinia · Axios</span>
           </div>
           <div class="layer-chips-grid grid-4">
             <div class="layer-chip">
-              <strong>Explorador Catálogo</strong>
-              <span class="chip-code">Filtros temáticos ILIKE</span>
+              <strong>Inicio &amp; Buscador</strong>
+              <span class="chip-code">Recomendados + compatibilidad horaria</span>
             </div>
             <div class="layer-chip">
-              <strong>Dashboard Usuario</strong>
-              <span class="chip-code">Balance libre y en freeze</span>
+              <strong>Publicaciones + IA</strong>
+              <span class="chip-code">CRUD ofertas, fotos S3 y sugerencia IA</span>
             </div>
             <div class="layer-chip">
-              <strong>Modal de Reserva</strong>
-              <span class="chip-code">Selector de franjas y Meet</span>
+              <strong>Agenda &amp; Chat</strong>
+              <span class="chip-code">Mes/Semana, solicitudes y chat interno</span>
             </div>
             <div class="layer-chip">
-              <strong>Seguridad HTTP</strong>
-              <span class="chip-code">JWT Bearer + Idempotency</span>
+              <strong>Billetera &amp; Admin</strong>
+              <span class="chip-code">Créditos, reseñas 1-5★ y denuncias</span>
             </div>
           </div>
         </div>
 
-        <div class="layer-arrow">&darr; HTTP REST JSON (/api/v1) &darr;</div>
+        <div class="layer-arrow">&darr; HTTP REST JSON + Cookies httpOnly (CORS configurado) &darr;</div>
 
-        <!-- Capa 1: Routers Reales -->
+        <!-- Capa 1: Controllers / Routers Reales -->
         <div class="layer-row layer-routers">
           <div class="layer-header">
-            <span class="layer-name">1. Routers / Controladores (app/routers/)</span>
-            <span class="layer-tech">FastAPI Endpoints Reales</span>
+            <span class="layer-name">1. Controllers &amp; Routers (FastAPI)</span>
+            <span class="layer-tech">Endpoints REST + Validación Pydantic</span>
           </div>
           <div class="layer-chips-grid grid-5">
             <div class="layer-chip">
-              <strong>public_catalog.py</strong>
-              <span class="chip-code">GET /api/v1/catalog</span>
+              <strong>auth / users</strong>
+              <span class="chip-code">/auth/login, /me/profile</span>
             </div>
             <div class="layer-chip">
-              <strong>auth.py</strong>
-              <span class="chip-code">POST /api/v1/auth/login</span>
+              <strong>publications</strong>
+              <span class="chip-code">/publications + denuncias</span>
             </div>
             <div class="layer-chip">
-              <strong>user_offers.py</strong>
-              <span class="chip-code">CRUD /api/v1/user/offers</span>
+              <strong>bookings / chat</strong>
+              <span class="chip-code">/me/enrollments, /chat</span>
             </div>
             <div class="layer-chip">
-              <strong>availability.py</strong>
-              <span class="chip-code">/api/v1/availability</span>
+              <strong>credits / history</strong>
+              <span class="chip-code">/me/credits, /me/reviews</span>
             </div>
             <div class="layer-chip">
-              <strong>sessions.py</strong>
-              <span class="chip-code">/api/v1/sessions</span>
+              <strong>notifications / ai</strong>
+              <span class="chip-code">/me/notifications, /ai</span>
             </div>
           </div>
         </div>
 
-        <div class="layer-arrow">&darr; Invocación de casos de uso y DTOs Pydantic &darr;</div>
+        <div class="layer-arrow">&darr; Casos de uso por módulo de dominio &darr;</div>
 
-        <!-- Capa 2: Servicios Reales -->
+        <!-- Capa 2: Servicios de Dominio -->
         <div class="layer-row layer-services">
           <div class="layer-header">
-            <span class="layer-name">2. Servicios / Dominio (app/services/)</span>
-            <span class="layer-tech">Lógica de Negocio y Transacciones</span>
+            <span class="layer-name">2. Servicios de Dominio (app/*/ *_service.py)</span>
+            <span class="layer-tech">Lógica de Negocio y Transacciones Atómicas</span>
           </div>
           <div class="layer-chips-grid grid-4">
             <div class="layer-chip">
-              <strong>catalog_service.py</strong>
-              <span class="chip-code">Matching y cruce recíproco A&harr;B</span>
+              <strong>bookings_service</strong>
+              <span class="chip-code">Turnos, sweep 24h y mensajería</span>
             </div>
             <div class="layer-chip">
-              <strong>auth_service.py</strong>
-              <span class="chip-code">Bcrypt, JWT y saldo bienvenida</span>
+              <strong>credits_service</strong>
+              <span class="chip-code">Freeze, cobro y reembolso</span>
             </div>
             <div class="layer-chip">
-              <strong>availability_service.py</strong>
-              <span class="chip-code">Franjas y no-superposición</span>
+              <strong>history_service</strong>
+              <span class="chip-code">Reseñas mutuas y reputación</span>
             </div>
             <div class="layer-chip">
-              <strong>session_service.py</strong>
-              <span class="chip-code">Custodia freeze, escrow y débito</span>
+              <strong>notifications &amp; ai</strong>
+              <span class="chip-code">Campana, Brevo y Gemini IA</span>
             </div>
           </div>
         </div>
 
-        <div class="layer-arrow">&darr; Inyección de Dependencias get_session() (app.database) &darr;</div>
+        <div class="layer-arrow">&darr; Inyección de Sesión SQLAlchemy 2.0 (app/db.py) &darr;</div>
 
-        <!-- Capa 3: Repositorios Reales -->
-        <div class="layer-row layer-repos">
-          <div class="layer-header">
-            <span class="layer-name">3. Repositorios / Acceso a Datos (app/repositories/)</span>
-            <span class="layer-tech">SQLModel ORM Session</span>
-          </div>
-          <div class="layer-chips-grid grid-4">
-            <div class="layer-chip">
-              <strong>catalog_repo.py</strong>
-              <span class="chip-code">Queries de ofertas y necesidades</span>
-            </div>
-            <div class="layer-chip">
-              <strong>user_repo.py</strong>
-              <span class="chip-code">Transacciones de usuarios y saldos</span>
-            </div>
-            <div class="layer-chip">
-              <strong>availability_repo.py</strong>
-              <span class="chip-code">Persistencia franjas horarias</span>
-            </div>
-            <div class="layer-chip">
-              <strong>session_repo.py</strong>
-              <span class="chip-code">Transición estados P/A/C/X</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="layer-arrow">&darr; Mapeo Relacional de Entidades &darr;</div>
-
-        <!-- Capa 4: Modelos Reales SQLModel -->
+        <!-- Capa 3: Modelos Relacionales -->
         <div class="layer-row layer-models">
           <div class="layer-header">
-            <span class="layer-name">4. Modelos de Datos & Entidades (app/models/)</span>
-            <span class="layer-tech">SQLModel Table Definitions</span>
+            <span class="layer-name">3. Modelo Relacional &amp; Entidades (app/models.py)</span>
+            <span class="layer-tech">SQLAlchemy ORM · 16 Tablas + Migraciones SQL</span>
           </div>
-          <div class="layer-chips-grid grid-7">
+          <div class="layer-chips-grid grid-4">
             <div class="layer-chip">
               <strong>User</strong>
-              <span class="chip-code">user.py</span>
+              <span class="chip-code">Perfil, intereses, reputación</span>
             </div>
             <div class="layer-chip">
-              <strong>Offer</strong>
-              <span class="chip-code">offer.py</span>
+              <strong>OfferedSkill</strong>
+              <span class="chip-code">Publicaciones, cupos y moderación</span>
             </div>
             <div class="layer-chip">
-              <strong>Need</strong>
-              <span class="chip-code">need.py</span>
+              <strong>SessionRequest</strong>
+              <span class="chip-code">Turnos (pending/accepted/completed)</span>
             </div>
             <div class="layer-chip">
-              <strong>Availability</strong>
-              <span class="chip-code">availability.py</span>
+              <strong>SessionMessage</strong>
+              <span class="chip-code">Chat interno por clase + leídos</span>
             </div>
             <div class="layer-chip">
-              <strong>Session</strong>
-              <span class="chip-code">session.py</span>
+              <strong>CreditReservation</strong>
+              <span class="chip-code">Custodia preventiva (freeze)</span>
             </div>
             <div class="layer-chip">
-              <strong>Credit</strong>
-              <span class="chip-code">credit.py</span>
+              <strong>CreditTransaction</strong>
+              <span class="chip-code">Libro mayor de movimientos</span>
             </div>
             <div class="layer-chip">
-              <strong>Review</strong>
-              <span class="chip-code">review.py</span>
+              <strong>Rating</strong>
+              <span class="chip-code">Calificaciones mutuas 1-5★</span>
+            </div>
+            <div class="layer-chip">
+              <strong>Notification &amp; Report</strong>
+              <span class="chip-code">Avisos in-app y denuncias admin</span>
             </div>
           </div>
         </div>
+
       </div>
-    </div></div>
+    </div>
   </div>
 
 </body>
