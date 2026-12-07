@@ -1,9 +1,9 @@
 # Equivalencias de numeración del WBS
 
-**Fecha:** 6 de diciembre de 2026.
+**Fecha de consolidación:** 7 de diciembre de 2026. **Consulta base de equivalencias:** 6 de diciembre de 2026.
 
-**Estado actual:** los 126 ítems de trabajo del WBS tienen correspondencia explícita en Jira. Se registraron WBSO-243 (4.3.17), WBSO-244 (4.5.1) y WBSO-245 (4.5.2), junto con WBSO-242 (4.5 Manuales), en Sprint 4 (ID 42). Las tareas retiradas y los recuentos anteriores se conservan como historial.
-**Alcance:** renumeración parcial del [WBS original](../wbs-original.md), sin alterar los nombres ni eliminar tareas.
+**Estado actual:** los 123 ítems de trabajo vigentes del WBS tienen correspondencia explícita en Jira. Se registraron WBSO-243 (4.3.17), WBSO-244 (4.5.1) y WBSO-245 (4.5.2), junto con WBSO-242 (4.5 Manuales), en Sprint 4 (ID 42). Los tickets completados WBSO-21, WBSO-22 y WBSO-23 quedan como registros históricos consolidados en WBSO-229, WBSO-230 y WBSO-231, respectivamente.
+**Alcance:** renumeración y consolidación de duplicados del [WBS original](../wbs-original.md), sin alterar los nombres de los entregables vigentes.
 **Verificación:** consulta directa de los 220 issues de WBSO, con comprobación de número destino, nombre funcional y padre. Los prefijos Backend y Frontend se omiten solo para identificar el nombre funcional.
 
 El original tiene 107 tareas. Se verificaron 95 correspondencias funcionales (173 tickets, por el desglose Backend/Frontend): 86 tareas cambian de número y 9 lo conservan. Las 12 restantes conservan su referencia anterior y siguen pendientes. No se adoptan automáticamente los agregados de Jira ni se certifican descripciones, criterios de aceptación o estados.
@@ -13,9 +13,6 @@ El original tiene 107 tareas. Se verificaron 95 correspondencias funcionales (17
 | Número anterior | Número actual | Nombre conservado | Tickets Jira | Padre Jira |
 |---|---|---|---|---|
 | 1.1.1 | 1.1.1 | Redacción de la especificación del MVP. | [WBSO-20](https://martinporto.atlassian.net/browse/WBSO-20) | [WBSO-5](https://martinporto.atlassian.net/browse/WBSO-5) |
-| 1.1.2 | 1.1.2 | Elaboración de la WBS. | [WBSO-21](https://martinporto.atlassian.net/browse/WBSO-21) | [WBSO-5](https://martinporto.atlassian.net/browse/WBSO-5) |
-| 1.1.3 | 1.1.3 | Elaboración del User Story Map. | [WBSO-22](https://martinporto.atlassian.net/browse/WBSO-22) | [WBSO-5](https://martinporto.atlassian.net/browse/WBSO-5) |
-| 1.1.4 | 1.1.4 | Elaboración del backlog. | [WBSO-23](https://martinporto.atlassian.net/browse/WBSO-23) | [WBSO-5](https://martinporto.atlassian.net/browse/WBSO-5) |
 | 1.1.5 | 1.1.5 | Creación, configuración y carga de épicas, historias y tareas en el tablero de Jira. | [WBSO-24](https://martinporto.atlassian.net/browse/WBSO-24) | [WBSO-5](https://martinporto.atlassian.net/browse/WBSO-5) |
 | 1.2.1 | 1.2.1 | Asunción de la responsabilidad y liderazgo del proyecto. | [WBSO-27](https://martinporto.atlassian.net/browse/WBSO-27) | [WBSO-6](https://martinporto.atlassian.net/browse/WBSO-6) |
 | 1.2.2 | 1.2.2 | Investigación, selección y configuración del hosting público gratuito y despliegue del frontend. | [WBSO-28](https://martinporto.atlassian.net/browse/WBSO-28) | [WBSO-6](https://martinporto.atlassian.net/browse/WBSO-6) |
@@ -107,6 +104,14 @@ El original tiene 107 tareas. Se verificaron 95 correspondencias funcionales (17
 | 1.14.6 | 4.1.6 | Pruebas de aceptación. | [WBSO-122](https://martinporto.atlassian.net/browse/WBSO-122) | [WBSO-18](https://martinporto.atlassian.net/browse/WBSO-18) |
 | 1.14.7 | 4.1.7 | Registro de errores corregidos. | [WBSO-123](https://martinporto.atlassian.net/browse/WBSO-123) | [WBSO-18](https://martinporto.atlassian.net/browse/WBSO-18) |
 | 1.15.7 | 4.2.7 | Presentación y demostración del MVP. | [WBSO-130](https://martinporto.atlassian.net/browse/WBSO-130) | [WBSO-19](https://martinporto.atlassian.net/browse/WBSO-19) |
+
+## Ítems retirados por duplicación
+
+| Número retirado | Tarea histórica completada | Issue histórico | Entregable vigente conservado | Issue vigente |
+|---|---|---|---|---|
+| 1.1.2 | Elaboración de la WBS | [WBSO-21](https://martinporto.atlassian.net/browse/WBSO-21) | 4.3.9 Confeccionar la WBS | [WBSO-229](https://martinporto.atlassian.net/browse/WBSO-229) |
+| 1.1.3 | Elaboración del User Story Map | [WBSO-22](https://martinporto.atlassian.net/browse/WBSO-22) | 4.3.10 Confeccionar el User Story Map | [WBSO-230](https://martinporto.atlassian.net/browse/WBSO-230) |
+| 1.1.4 | Elaboración del backlog | [WBSO-23](https://martinporto.atlassian.net/browse/WBSO-23) | 4.3.11 Confeccionar el Product Backlog | [WBSO-231](https://martinporto.atlassian.net/browse/WBSO-231) |
 
 ## Tareas reubicadas y registradas en Jira
 

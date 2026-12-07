@@ -3,11 +3,11 @@
 > **WBS CANÓNICO — FUENTE DE VERDAD ÚNICA DEL PROYECTO.** Este archivo es la referencia oficial del equipo para alcance, estructura y numeración. Las demás WBS y diapositivas son derivaciones; si difieren, prevalece este archivo y Jira debe ajustarse a él.
 
 **Origen inicial del alcance:** WBS proporcionado por el usuario.
-**Actualización de numeración e incorporación de ítems de Jira:** 6 de diciembre de 2026.
+**Actualización de numeración e incorporación de ítems de Jira:** 6 de diciembre de 2026. **Consolidación de duplicados:** 7 de diciembre de 2026.
 
 El WBS parte de las 107 tareas originales. La antigua 1.15.1 «Aplicación desplegada» se consolidó en 1.2.2 (despliegue frontend) y 1.2.3 (despliegue backend). Por indicación expresa del usuario, se retiraron también las antiguas 1.13.1 a 1.13.6, 1.15.2 y 1.15.6 como tareas independientes que ya no corresponden. Se incorporaron 28 ítems de trabajo existentes en Jira y el agrupador 4.3 Documentacion. Para las 95 tareas con correspondencia verificada en WBSO, se adopta la numeración funcional actual de Jira: 86 cambian de número y 9 lo conservan. Las variantes Backend y Frontend representan una misma tarea WBS.
 
-Las tres tareas que conservaban identificadores anteriores ya tienen ubicación y registro en Jira: 4.3.17 Código fuente (WBSO-243), 4.5.1 Manual del usuario (WBSO-244) y 4.5.2 Manual del administrador (WBSO-245), bajo el agrupador 4.5 Manuales (WBSO-242) cuando corresponde. Se planificaron en Sprint 4 (ID 42), con las subtareas bajo sus padres. El WBS reúne 126 ítems de trabajo con correspondencia explícita en Jira. Los agrupadores no se cuentan como trabajo adicional a sus hijos. A partir de esta base, Jira debe ajustarse al alcance del WBS.
+Las tres tareas que conservaban identificadores anteriores ya tienen ubicación y registro en Jira: 4.3.17 Código fuente (WBSO-243), 4.5.1 Manual del usuario (WBSO-244) y 4.5.2 Manual del administrador (WBSO-245), bajo el agrupador 4.5 Manuales (WBSO-242) cuando corresponde. Se planificaron en Sprint 4 (ID 42), con las subtareas bajo sus padres. Se retiraron los duplicados 1.1.2, 1.1.3 y 1.1.4; se conservan sus equivalentes de entrega 4.3.9, 4.3.10 y 4.3.11. El WBS reúne 123 ítems de trabajo vigentes con correspondencia explícita en Jira. Los agrupadores no se cuentan como trabajo adicional a sus hijos. A partir de esta base, Jira debe ajustarse al alcance del WBS.
 
 La [tabla de equivalencias](contexto/equivalencias-numeracion-wbs.md) conserva los números anteriores, los actuales y las claves Jira verificadas. Esta actualización no acredita implementación, aceptación ni cierre.
 
@@ -16,9 +16,6 @@ La [tabla de equivalencias](contexto/equivalencias-numeracion-wbs.md) conserva l
 ### 1.1 Planificación y definición del MVP
 
 - 1.1.1 Redacción de la especificación del MVP.
-- 1.1.2 Elaboración de la WBS.
-- 1.1.3 Elaboración del User Story Map.
-- 1.1.4 Elaboración del backlog.
 - 1.1.5 Creación, configuración y carga de épicas, historias y tareas en el tablero de Jira.
 - 1.1.6 Política de contenidos permitidos.
 - 1.1.7 Casos de uso.
@@ -191,7 +188,7 @@ Este agrupador se denominaba «Entrega del MVP». Aquí se conserva su tarea de 
 - 4.3.16 Confeccionar el diagrama de arquitectura.
 - 4.3.17 Código fuente.
 
-**Solapamientos pendientes de revisión:** 4.3.9 (WBS), 4.3.10 (User Story Map) y 4.3.11 (Product Backlog) se incorporan tal como están en Jira. Se conservan también 1.1.2, 1.1.3 y 1.1.4, que ya contemplan elaborar esos mismos artefactos. No se fusionan ni eliminan en esta incorporación.
+**Consolidación aprobada:** se retiraron del WBS 1.1.2 (elaboración de la WBS), 1.1.3 (elaboración del User Story Map) y 1.1.4 (elaboración del backlog) porque duplicaban los entregables 4.3.9, 4.3.10 y 4.3.11. Estos últimos son las únicas entradas vigentes para esos artefactos. La trazabilidad histórica de los issues Jira WBSO-21, WBSO-22 y WBSO-23 se conserva en la tabla de equivalencias.
 
 ### 4.4 Retrospectiva del equipo
 

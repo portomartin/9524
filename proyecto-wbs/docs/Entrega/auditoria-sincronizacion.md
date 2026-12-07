@@ -3,6 +3,8 @@
 **Fecha:** 6 de diciembre de 2026, Buenos Aires.
 **Estado:** conciliación en curso; no es un certificado de finalización de la entrega.
 
+**Actualización de decisión — 7 de diciembre de 2026:** los posibles duplicados de planificación se resolvieron. El WBS canónico conserva 4.3.9 (WBS), 4.3.10 (User Story Map) y 4.3.11 (Product Backlog), y retira 1.1.2–1.1.4. Los issues completados WBSO-21–WBSO-23 se conservaron en Jira como registros históricos con enlaces de duplicado a WBSO-229–WBSO-231. La consulta de 6 de diciembre que sigue refleja el estado anterior a esta decisión.
+
 **Última sincronización con Jira:** se registraron WBSO-242 (4.5 Manuales), WBSO-243 (4.3.17 Código fuente), WBSO-244 (4.5.1 Manual del usuario) y WBSO-245 (4.5.2 Manual del administrador), planificados en Sprint 4 (ID 42), con las subtareas bajo sus padres. Los 126 ítems de trabajo del WBS tienen correspondencia explícita en Jira. La consulta actual registra 224 issues: 172 en Listo, 52 en Por hacer y 39 sin responsable. Las cifras y pendientes de registro de las etapas anteriores que siguen son históricos. La finalización y los solapamientos no se resolvieron con esta carga.
 
 **Ubicación vigente de los tres entregables restantes:** Código fuente se ubica en 4.3.17, y se crea 4.5 Manuales con 4.5.1 Manual del usuario y 4.5.2 Manual del administrador, según indicación del usuario. El WBS mantiene 126 ítems de trabajo y ya no conserva tareas con numeración anterior. Quedan pendientes de registrar en Jira estas tres tareas y el nuevo agrupador; no se modificó Jira. Las clasificaciones anteriores que siguen son históricas.

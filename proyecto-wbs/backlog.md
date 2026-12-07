@@ -1,6 +1,6 @@
-# Backlog vigente de WBSO
+# Backlog de WBSO — fotografía de Jira del 6 de diciembre de 2026
 
-**Consulta directa a Jira:** 6 de diciembre de 2026 (America/Argentina/Buenos_Aires).
+**Consulta directa a Jira:** 6 de diciembre de 2026 (America/Argentina/Buenos_Aires). Esta fotografía precede las asignaciones y cambios de estado posteriores, y la consolidación de duplicados del 7 de diciembre; no es el estado actual del tablero.
 **Proyecto:** WBSO. **Tablero:** [WBSO board](https://martinporto.atlassian.net/jira/software/projects/WBSO/boards/35/backlog).
 **Cobertura:** 224 issues, obtenidos en tres páginas de la consulta `project = WBSO ORDER BY key ASC`.
 

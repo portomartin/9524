@@ -79,6 +79,13 @@
 - Se confirmó en los datos del tablero que WBSO-151 y WBSO-242 pertenecen a Sprint 4 y contienen esas tres subtareas. Las subtareas siguen el sprint de sus padres y no aparecen como filas independientes en JQL por sprint.
 - Los cuatro registros nuevos están en Por hacer y sin asignar; no se certificó su finalización. El proyecto queda con 224 issues: 172 en Listo, 52 en Por hacer y 39 sin responsable. Los 126 ítems de trabajo del WBS tienen ahora correspondencia explícita en Jira; permanecen por revisar los solapamientos y el resto de la documentación derivada.
 
+### Consolidación de artefactos de planificación en Documentación — 2026-12-07
+
+- El usuario decidió que WBS, User Story Map y Product Backlog queden únicamente bajo el capítulo 4.3 Documentación, en los ítems 4.3.9, 4.3.10 y 4.3.11.
+- Se retiraron del WBS canónico los duplicados 1.1.2, 1.1.3 y 1.1.4. El WBS vigente pasa de 126 a 123 ítems de trabajo; no se modificó el alcance de los demás ítems.
+- WBSO-21, WBSO-22 y WBSO-23 ya estaban Listo. Se conservaron como registros históricos vinculados y señalados como duplicados de WBSO-229, WBSO-230 y WBSO-231, respectivamente, para preservar su historial.
+- Los entregables vigentes 4.3.9–4.3.11 conservan sus títulos, jerarquía y estados actuales.
+
 ## Pendientes de definir y sincronizar
 
 - Si los estados de sesión se mantienen exactamente como Pendiente, Aceptada, Completada y Cancelada.

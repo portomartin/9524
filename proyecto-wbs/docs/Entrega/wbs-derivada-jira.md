@@ -1,6 +1,6 @@
 # Estructura de desglose del trabajo (WBS)
 
-> **DOCUMENTO DERIVADO — NO ES LA FUENTE DE VERDAD.** La única fuente de verdad del WBS es [`proyecto-wbs/wbs-original.md`](../../wbs-original.md). Si esta vista difiere del original, prevalece el original y Jira debe ajustarse a él. Esta derivación partió de la fotografía del 11 de noviembre de 2026, consolidó Backend y Frontend y se actualizó el 7 de diciembre de 2026 para incluir Código fuente y Manuales. Para claves, tipos, responsables y estados por ticket, consultar el [backlog](../../backlog.md) y la [auditoría de sincronización](auditoria-sincronizacion.md).
+> **DOCUMENTO DERIVADO — NO ES LA FUENTE DE VERDAD.** La única fuente de verdad del WBS es [`proyecto-wbs/wbs-original.md`](../../wbs-original.md). Si esta vista difiere del original, prevalece el original y Jira debe ajustarse a él. Esta derivación partió de la fotografía del 11 de noviembre de 2026, consolidó Backend y Frontend y se actualizó el 7 de diciembre de 2026 para incluir Código fuente y Manuales y retirar los duplicados 1.1.2–1.1.4 en favor de 4.3.9–4.3.11. Para claves, tipos, responsables y estados por ticket, consultar el [backlog](../../backlog.md) y la [auditoría de sincronización](auditoria-sincronizacion.md).
 
 **Entregable WBS:** 4.3.9 Confeccionar la WBS (Work Breakdown Structure)  
 **Proyecto:** Plataforma de intercambio de aprendizajes  
@@ -64,9 +64,6 @@ graph TD
 - **1 Producto y diseño**
   - **1.1 Planificación y definición del MVP**
     - **1.1.1 Redacción de la especificación del MVP**
-    - **1.1.2 Elaboración de la WBS**
-    - **1.1.3 Elaboración del User Story Map**
-    - **1.1.4 Elaboración del backlog**
     - **1.1.5 Creación, configuración y carga de épicas, historias y tareas en el tablero de Jira**
     - **1.1.6 Política de contenidos permitidos**
     - **1.1.7 Casos de uso**
