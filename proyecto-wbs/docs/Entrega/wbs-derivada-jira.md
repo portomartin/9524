@@ -1,11 +1,12 @@
 # Estructura de desglose del trabajo (WBS)
 
-> Esta derivación conserva la fotografía del 11 de noviembre de 2026 y consolida Backend y Frontend. Para las claves, tipos, responsables y estados actuales por ticket, consultar el [backlog del 6 de diciembre de 2026](../../backlog.md) y la [auditoría de sincronización](auditoria-sincronizacion.md). Esta vista de entregables no sustituye el detalle de ejecución de Jira.
+> Esta derivación partió de la fotografía del 11 de noviembre de 2026, consolidó Backend y Frontend y se actualizó el 7 de diciembre de 2026 para incluir Código fuente y Manuales, según el WBS original sincronizado. Para claves, tipos, responsables y estados por ticket, consultar el [backlog](../../backlog.md) y la [auditoría de sincronización](auditoria-sincronizacion.md). Esta vista de entregables no sustituye el detalle de ejecución de Jira.
 
 **Entregable WBS:** 4.3.9 Confeccionar la WBS (Work Breakdown Structure)  
 **Proyecto:** Plataforma de intercambio de aprendizajes  
-**Origen:** estructura vigente del proyecto Jira WBSO  
-**Fecha de derivación:** 2026-11-11  
+**Origen:** WBS original, contrastado con la estructura Jira WBSO<br>
+**Fecha de derivación inicial:** 2026-11-11<br>
+**Actualización de alcance:** 2026-12-07<br>
 **Marco teórico:** WBS orientada a entregables (*Gestión del Desarrollo de Sistemas Informáticos - FIUBA*)  
 
 ---
@@ -50,6 +51,10 @@ graph TD
     M4 --> M42["4.2 Demo y presentación"]
     M4 --> M43["4.3 Documentación de entrega"]
     M4 --> M44["4.4 Retrospectiva"]
+    M4 --> M45["4.5 Manuales"]
+    M43 --> M4317["4.3.17 Código fuente"]
+    M45 --> M451["4.5.1 Manual del usuario"]
+    M45 --> M452["4.5.2 Manual del administrador"]
 ```
 
 ---
@@ -197,7 +202,11 @@ graph TD
     - **4.3.14 Confeccionar el reporte de estimaciones**
     - **4.3.15 Confeccionar la matriz de riesgos**
     - **4.3.16 Confeccionar el diagrama de arquitectura**
+    - **4.3.17 Código fuente**
   - **4.4 Retrospectiva del equipo**
+  - **4.5 Manuales**
+    - **4.5.1 Manual del usuario**
+    - **4.5.2 Manual del administrador**
 
 ## Criterios de consolidación
 
