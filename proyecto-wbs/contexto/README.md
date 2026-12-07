@@ -12,6 +12,7 @@ Este contexto es independiente del proyecto SDD y no debe mezclarse con `BH95` n
 
 - [`notas.md`](notas.md): notas crudas y contexto recibido del equipo.
 - [`decisiones.md`](decisiones.md): decisiones confirmadas y pendientes explícitos.
+- [`equivalencias-numeracion-wbs.md`](equivalencias-numeracion-wbs.md): números anteriores y actuales, incorporaciones de Jira, consolidaciones y tareas retiradas; código fuente y los dos manuales ya están registrados en Jira bajo el capítulo 4, en Sprint 4.
 - [`relevamiento-final.md`](relevamiento-final.md): matriz para ubicar cada pedido en la estructura de WBSO.
 - [`tabla-clasificacion.md`](tabla-clasificacion.md): tabla de trabajo compartida por el usuario para revisar la clasificación y registrar su aprobación por ítem.
 

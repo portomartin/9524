@@ -5,6 +5,7 @@ Proyecto de planificación independiente construido con el enfoque tradicional d
 - **Estructura de desglose del trabajo (WBS):** [`wbs-original.md`](wbs-original.md).
 - **Historias de usuario (USM):** [`historias-de-usuario.md`](historias-de-usuario.md).
 - **Backlog:** [`backlog.md`](backlog.md).
+- **Auditoría de sincronización de la entrega:** [`docs/Entrega/auditoria-sincronizacion.md`](docs/Entrega/auditoria-sincronizacion.md), consulta del 6 de diciembre de 2026; incluye responsables faltantes, cierres por validar y trazabilidad pendiente.
 - **Scrum en Jira:** [`jerarquia-jira.md`](jerarquia-jira.md).
 - **Proceso de sincronización:** [`skills/crear-jira-desde-wbs-original/SKILL.md`](skills/crear-jira-desde-wbs-original/SKILL.md).
 - **Proyecto Jira:** `WBSO` — `WBS Original Histórico`.

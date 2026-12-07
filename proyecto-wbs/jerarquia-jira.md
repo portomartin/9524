@@ -1,5 +1,7 @@
 # Scrum en Jira
 
+> **Estructura histórica.** Los nombres y la numeración siguientes corresponden al WBS original, no al estado actual del tablero. Para la estructura, los estados y los responsables consultados el 6 de diciembre de 2026, usar el [backlog vigente](backlog.md) y la [auditoría de sincronización](docs/Entrega/auditoria-sincronizacion.md).
+
 **Fuente de verdad:** [`wbs-original.md`](wbs-original.md)  
 **Uso:** proyecto Jira independiente del MVP V3.  
 **Regla:** las épicas son contenedores técnicos de Jira; las HU y tareas conservan la numeración y los nombres del WBS original.

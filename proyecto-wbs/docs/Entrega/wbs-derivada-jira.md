@@ -1,5 +1,7 @@
 # Estructura de desglose del trabajo (WBS)
 
+> Esta derivación conserva la fotografía del 11 de noviembre de 2026 y consolida Backend y Frontend. Para las claves, tipos, responsables y estados actuales por ticket, consultar el [backlog del 6 de diciembre de 2026](../../backlog.md) y la [auditoría de sincronización](auditoria-sincronizacion.md). Esta vista de entregables no sustituye el detalle de ejecución de Jira.
+
 **Entregable WBS:** 4.3.9 Confeccionar la WBS (Work Breakdown Structure)  
 **Proyecto:** Plataforma de intercambio de aprendizajes  
 **Origen:** estructura vigente del proyecto Jira WBSO  
