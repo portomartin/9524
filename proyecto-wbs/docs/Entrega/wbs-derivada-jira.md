@@ -1,6 +1,6 @@
 # Estructura de desglose del trabajo (WBS)
 
-> Esta derivación partió de la fotografía del 11 de noviembre de 2026, consolidó Backend y Frontend y se actualizó el 7 de diciembre de 2026 para incluir Código fuente y Manuales, según el WBS original sincronizado. Para claves, tipos, responsables y estados por ticket, consultar el [backlog](../../backlog.md) y la [auditoría de sincronización](auditoria-sincronizacion.md). Esta vista de entregables no sustituye el detalle de ejecución de Jira.
+> **DOCUMENTO DERIVADO — NO ES LA FUENTE DE VERDAD.** La única fuente de verdad del WBS es [`proyecto-wbs/wbs-original.md`](../../wbs-original.md). Si esta vista difiere del original, prevalece el original y Jira debe ajustarse a él. Esta derivación partió de la fotografía del 11 de noviembre de 2026, consolidó Backend y Frontend y se actualizó el 7 de diciembre de 2026 para incluir Código fuente y Manuales. Para claves, tipos, responsables y estados por ticket, consultar el [backlog](../../backlog.md) y la [auditoría de sincronización](auditoria-sincronizacion.md).
 
 **Entregable WBS:** 4.3.9 Confeccionar la WBS (Work Breakdown Structure)  
 **Proyecto:** Plataforma de intercambio de aprendizajes  

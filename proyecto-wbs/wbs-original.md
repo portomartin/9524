@@ -1,6 +1,8 @@
 # Estructura de desglose del trabajo (WBS)
 
-**Fuente de verdad del alcance:** WBS proporcionado por el usuario.
+> **WBS CANÓNICO — FUENTE DE VERDAD ÚNICA DEL PROYECTO.** Este archivo es la referencia oficial del equipo para alcance, estructura y numeración. Las demás WBS y diapositivas son derivaciones; si difieren, prevalece este archivo y Jira debe ajustarse a él.
+
+**Origen inicial del alcance:** WBS proporcionado por el usuario.
 **Actualización de numeración e incorporación de ítems de Jira:** 6 de diciembre de 2026.
 
 El WBS parte de las 107 tareas originales. La antigua 1.15.1 «Aplicación desplegada» se consolidó en 1.2.2 (despliegue frontend) y 1.2.3 (despliegue backend). Por indicación expresa del usuario, se retiraron también las antiguas 1.13.1 a 1.13.6, 1.15.2 y 1.15.6 como tareas independientes que ya no corresponden. Se incorporaron 28 ítems de trabajo existentes en Jira y el agrupador 4.3 Documentacion. Para las 95 tareas con correspondencia verificada en WBSO, se adopta la numeración funcional actual de Jira: 86 cambian de número y 9 lo conservan. Las variantes Backend y Frontend representan una misma tarea WBS.

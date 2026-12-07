@@ -2,6 +2,8 @@
 
 Proyecto de planificación independiente construido con el enfoque tradicional del WBS original.
 
+> **Fuente de verdad única del WBS:** [`wbs-original.md`](wbs-original.md). Cualquier otro archivo, diapositiva o vista que muestre una WBS es una derivación para consulta o presentación. Si hay diferencias, prevalece `wbs-original.md` y Jira debe ajustarse a ese archivo.
+
 - **Estructura de desglose del trabajo (WBS):** [`wbs-original.md`](wbs-original.md).
 - **Historias de usuario (USM):** [`historias-de-usuario.md`](historias-de-usuario.md).
 - **Backlog:** [`backlog.md`](backlog.md).
