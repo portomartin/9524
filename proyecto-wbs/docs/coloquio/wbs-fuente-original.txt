@@ -1,0 +1,165 @@
+WBS basada en entregables del MVP
+Estan pateadas para mas adelante
+
+
+SPRINT 1
+1. Plataforma de intercambio de aprendizajes
+1.3 Sistema de usuarios y perfiles
+1.3.1 Módulo de registro
+1.3.2 Módulo de inicio y cierre de sesión.
+1.3.3 Recuperación de contraseña.
+1.3.4 Perfil de usuario.
+1.3.5 Feature: Gestión de conocimientos para enseñar y aprender
+1.3.6 Configuración de disponibilidad horaria.
+
+1.3 Sistema de usuarios y perfiles
+1.3.1 Feature: Registro de usuarios
+1.3.1.1 Como usuario, quiero registrarme en la plataforma ingresando mis datos personales para crear una cuenta y comenzar a utilizar Lerna.
+1.3.2 Feature: Inicio y cierre de sesión
+1.3.2.1 Como usuario registrado, quiero iniciar sesión con mi correo electrónico y contraseña para acceder a mi cuenta.
+1.3.2.2 Como usuario autenticado, quiero cerrar sesión para finalizar mi acceso a la plataforma y proteger mi cuenta.
+1.3.3 Feature: Recuperación de contraseña
+1.3.3.1 Como usuario, quiero solicitar la recuperación de mi contraseña mediante mi correo electrónico para recuperar el acceso a mi cuenta si la olvidé.
+1.3.3.2 Como usuario, quiero establecer una nueva contraseña mediante el enlace de recuperación recibido para volver a acceder a mi cuenta.
+1.3.4 Feature: Consulta y edición del perfil
+1.3.4.1 Como usuario, quiero visualizar mi perfil para consultar mi información personal y los conocimientos asociados a mi cuenta.
+1.3.4.2 Como usuario, quiero modificar mi información personal y mi imagen de perfil para mantener mis datos actualizados.
+1.3.5 Feature: Gestión de conocimientos para enseñar y aprender
+1.3.5.1 Como usuario, quiero seleccionar y modificar los conocimientos que puedo enseñar, indicando mi nivel de conocimiento, para que otros usuarios puedan conocer qué puedo enseñar.
+1.3.5.2 Como usuario, quiero seleccionar y modificar los conocimientos que deseo aprender, indicando mi nivel de conocimiento actual y el nivel que deseo alcanzar, para encontrar usuarios que puedan enseñármelos.
+     1.3.6 Feature: Configuración de disponibilidad horaria
+1.3.6.1 Como usuario, quiero indicar mis días y horarios disponibles para que el sistema pueda encontrar coincidencias con publicaciones de clases de otros usuarios.
+
+1.4 Sistema de publicaciones
+1.4.1 Formulario de publicación.
+1.4.2 Feature: Consulta de publicaciones propias
+1.4.3 Feature: Edición y eliminación de publicaciones
+1.4.4 Feature: Validación de publicaciones
+
+1.4 Sistema de publicaciones
+1.4.1 Feature: Creación de publicaciones
+1.4.1.1 Como usuario, quiero crear una publicación para ofrecer un conocimiento que puedo enseñar a otros usuarios.
+1.4.1.2 Como usuario, quiero definir la descripción, categoría, nivel, modalidad, duración y valor en créditos de mi publicación para informar las características de la clase que ofrezco.
+1.4.2 Feature: Consulta de publicaciones propias
+1.4.2.1 Como usuario, quiero visualizar mis publicaciones para consultar las clases que estoy ofreciendo en la plataforma.
+1.4.3 Feature: Edición y eliminación de publicaciones
+1.4.3.1 Como usuario, quiero modificar la información de mis publicaciones para mantener actualizadas las características de las clases que ofrezco.
+1.4.3.2 Como usuario, quiero eliminar mis publicaciones para dejar de ofrecer una clase en la plataforma.
+1.4.4 Feature: Validación de publicaciones
+1.4.4.1 Como sistema, quiero validar el contenido de las publicaciones para detectar contenido que incumpla las normas de la plataforma y evitar su publicación.
+
+1.13 Aplicación web integrada
+1.13.1 Feature: Acceso y navegación de la plataforma
+1.13.2 Feature: Adaptabilidad de la interfaz
+1.13.1 Feature: Acceso y navegación de la plataforma
+1.13.1.1 Como usuario, quiero acceder a Lerna mediante una aplicación web para utilizar las funcionalidades de la plataforma.
+1.13.1.2 Como usuario, quiero navegar entre las distintas secciones de Lerna para acceder fácilmente a sus funcionalidades.
+1.13.2 Feature: Adaptabilidad de la interfaz
+1.13.2.1 Como usuario, quiero utilizar Lerna desde distintos dispositivos y tamaños de pantalla para acceder a la plataforma desde mi computadora, tablet o celular.
+
+Tareas técnicas de aplicación web integrada
+TASK-01: FRONTEND: Implementar la estructura general de navegación e integración de las distintas secciones de Lerna.
+TASK-02: BACKEND: Configurar e implementar el servidor de la aplicación para procesar las solicitudes.
+TASK-03: BACKEND: Configurar la base de datos y los mecanismos de persistencia de la información de la plataforma.
+TASK-04: FRONTEND: Adaptar los componentes y las vistas de Lerna para su correcta visualización en computadoras, tablets y celulares.
+
+
+
+
+SPRINT 2
+1.5 Sistema de búsqueda y compatibilidad
+1.5.1 Feature: Búsqueda de publicaciones
+1.5.2 Feature: Filtrado de publicaciones
+1.5.3 Feature: Visualización de resultados de búsqueda
+1.5.4 Feature: Recomendaciones de clases
+1.5 Sistema de búsqueda y descubrimiento de clases
+1.5.1 Feature: Búsqueda de publicaciones
+1.5.1.1 Como usuario, quiero buscar publicaciones por nombre o término para encontrar clases relacionadas con los conocimientos que deseo aprender.
+1.5.2 Feature: Filtrado de publicaciones
+1.5.2.1 Como usuario, quiero filtrar las publicaciones por categoría y subcategoría para encontrar clases de áreas específicas.
+1.5.2.2 Como usuario, quiero filtrar las publicaciones por nivel para encontrar clases que correspondan al nivel que busco.
+1.5.2.3 Como usuario, quiero filtrar las publicaciones por modalidad para encontrar clases que se adapten a la modalidad que prefiero.
+1.5.2.4 Como usuario, quiero filtrar las publicaciones por días y rango horario para encontrar clases que coincidan con los momentos en los que puedo asistir.
+1.5.2.5 Como usuario, quiero filtrar las publicaciones según su compatibilidad horaria para encontrar clases cuyos horarios coincidan con mi disponibilidad.
+1.5.3 Feature: Visualización de resultados de búsqueda
+1.5.3.1 Como usuario, quiero visualizar las publicaciones que coinciden con mi búsqueda y filtros para conocer las clases disponibles.
+1.5.3.2 Como usuario, quiero consultar la información detallada de una publicación para conocer las características de la clase antes de solicitarla.
+1.5.3.3 Como usuario, quiero navegar por los resultados de búsqueda mediante páginas para consultar las publicaciones disponibles.
+1.5.4 Feature: Recomendaciones de clases
+1.5.4.1 Como usuario, quiero visualizar publicaciones de clases recomendadas según mis conocimientos e intereses para descubrir oportunidades de aprendizaje.
+
+1.7 Sistema de créditos virtuales
+1.7.1 Feature: Consulta de saldo de créditos
+1.7.2 Feature: Consulta del historial de movimientos
+1.7.3 Feature: Registro de movimientos de créditos
+1.7.4 Feature: Transferencia de créditos por sesiones
+1.7.5 Feature: Gestión de movimientos de créditos
+1.7 Sistema de créditos virtuales
+1.7.1 Feature: Consulta de saldo de créditos
+1.7.1.1 Como usuario, quiero consultar mi saldo de créditos disponibles, reservados y totales para conocer los recursos que tengo en la plataforma.
+1.7.2 Feature: Asignación inicial de créditos
+1.7.2.1 Como sistema, quiero asignar créditos iniciales a los usuarios registrados para permitirles comenzar a utilizar la plataforma.
+1.7.3 Feature: Reserva y liberación de créditos
+1.7.3.1 Como sistema, quiero reservar los créditos correspondientes al confirmar una solicitud de intercambio para garantizar su disponibilidad para la sesión.
+1.7.3.2 Como sistema, quiero liberar los créditos reservados cuando una operación se cancela para devolverlos al saldo disponible del usuario.
+1.7.4 Feature: Transferencia de créditos por sesiones
+1.7.4.1 Como sistema, quiero transferir los créditos correspondientes al completar una sesión para acreditar el pago al usuario que brindó la clase.
+1.7.5 Feature: Gestión de movimientos de créditos
+1.7.5.1 Como sistema, quiero registrar los movimientos de créditos para mantener actualizado el historial de operaciones de cada usuario.
+1.7.5.2 Como usuario, quiero consultar el historial de movimientos de créditos para conocer las operaciones realizadas sobre mi saldo.
+SPRINT 3
+1.6 Sistema de solicitudes y sesiones
+1.6.1 Feature: Envío de solicitudes de intercambio
+1.6.2 Feature: Gestión de solicitudes recibidas
+1.6.3 Feature: Gestión de solicitudes enviadas
+1.6.4 Feature: Consulta y seguimiento de sesiones
+1.6.5 Feature: Cancelación de sesiones
+1.6.6 Feature: Comunicación entre usuarios
+
+1.6 Sistema de solicitudes y sesiones
+1.6.1 Feature: Envío de solicitudes de intercambio
+1.6.1.1 Como usuario, quiero enviar una solicitud para recibir una clase de otro usuario y coordinar un intercambio.
+1.6.1.2 Como usuario, quiero seleccionar uno de los horarios disponibles de la publicación al solicitar una clase para elegir cuándo realizar la sesión.
+1.6.2 Feature: Gestión de solicitudes recibidas
+1.6.2.1 Como usuario, quiero consultar las solicitudes pendientes que recibí para conocer quiénes quieren tomar mis clases.
+1.6.2.2 Como usuario, quiero aceptar una solicitud recibida para confirmar la realización de una sesión.
+1.6.2.3 Como usuario, quiero rechazar una solicitud recibida para no realizar el intercambio propuesto.
+1.6.3 Feature: Gestión de solicitudes enviadas
+1.6.3.1 Como usuario, quiero consultar las solicitudes que envié y que todavía están pendientes para conocer cuáles esperan una respuesta.
+1.6.3.2 Como usuario, quiero cancelar una solicitud enviada que todavía está pendiente para dejar sin efecto el intercambio solicitado.
+1.6.4 Feature: Gestión de agenda
+1.6.4.1 Como usuario, quiero consultar las sesiones aceptadas en mi agenda para organizar los intercambios que tengo programados.
+1.6.4.2 Como usuario, quiero consultar los detalles de una sesión de mi agenda para conocer la información del intercambio acordado.
+1.6.4.3 Como usuario, quiero cancelar una sesión aceptada respetando las condiciones y plazos establecidos para dejar sin efecto el intercambio.
+1.6.5 Feature: Comunicación entre usuarios
+1.6.5.1 Como usuario, quiero intercambiar mensajes con el otro participante de una sesión para coordinar los detalles del encuentro.
+1.8 Sistema de historial
+1.8.1 Feature: Historial de intercambios
+1.8.1.1 Como usuario, quiero consultar el historial de las sesiones en las que participé para revisar mis intercambios anteriores.
+1.8.1.2 Como usuario, quiero distinguir las sesiones en las que participé como profesor de aquellas en las que participé como alumno para conocer mi actividad de enseñanza y aprendizaje.
+1.8.1.3 Como usuario, quiero consultar los detalles de una sesión finalizada para recordar la información del intercambio realizado.
+
+
+SPRINT 4
+1.9 Sistema de calificaciones y reputación
+1.9.1 Feature: Calificación de sesiones
+1.9.1.1 Como usuario, quiero calificar una sesión realizada para valorar mi experiencia en el intercambio.
+1.9.1.2 Como usuario, quiero asignar una puntuación mediante estrellas para expresar mi valoración de la sesión.
+1.9.1.3 Como usuario, quiero agregar un comentario a mi calificación para compartir mi experiencia con el otro usuario.
+1.9.2 Feature: Consulta de reputación
+1.9.2.1 Como usuario, quiero visualizar el promedio de calificaciones de otros usuarios para conocer su reputación antes de realizar un intercambio.
+1.9.2.2 Como usuario, quiero visualizar mi promedio de calificaciones en mi perfil para que otros usuarios puedan conocer mi reputación.
+1.10 Sistema de notificaciones
+1.10.1 Feature: Recepción de notificaciones
+1.10.1.1 Como usuario, quiero recibir notificaciones sobre las novedades relacionadas con mis solicitudes y sesiones para mantenerme informado sobre mi actividad en la plataforma.
+1.10.2 Feature: Consulta de notificaciones
+1.10.2.1 Como usuario, quiero consultar mis notificaciones para conocer las novedades recibidas.
+1.10.3 Feature: Gestión del estado de lectura
+1.10.3.1 Como usuario, quiero marcar una notificación como leída para indicar que ya consulté su contenido.
+1.10.4 Feature: Notificaciones por correo electrónico
+1.10.4.1 Como usuario, quiero recibir un correo electrónico cuando recibo una solicitud de clase, cuando una solicitud que envié es aceptada o rechazada, o cuando recibo un nuevo mensaje, para estar informado de las novedades aunque no esté utilizando la plataforma.
+
+1.12 Panel de administración
+1.12.1 Feature: Gestión de denuncias
+1.12.1.1 Como administrador, quiero consultar las denuncias recibidas para revisar los casos reportados por los usuarios.
+1.12.1.2 Como administrador, quiero resolver las denuncias recibidas para registrar la decisión tomada sobre cada caso.
