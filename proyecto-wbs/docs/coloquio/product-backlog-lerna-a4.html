@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Backlog — Lerna</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+
+    @media print {
+      html, body { background: #ffffff; }
+      .page { margin: 0 !important; box-shadow: none !important; }
+    }
+
+    .page {
+      width: 297mm;
+      height: 210mm;
+      background: #ffffff;
+      margin: 12px auto;
+      padding: 9mm 11mm 8mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Header compacto (sin barra de índices) */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .title-block h1 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+
+    .title-block .subtitle {
+      font-size: 9.2px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 8.6px;
+      color: #334155;
+      padding-top: 3px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .sw-must { background: #1e3a8a; }
+    .sw-should { background: #0d9488; }
+    .sw-could { background: #d97706; }
+
+    /* Content */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    /* Footer minimal */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 5px;
+      margin-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.5px;
+      color: #64748b;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .footer-link.muted {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8.5px 11px;
+    }
+
+    .kpi-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 8px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* Summary Grid */
+    .sum-top-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 11px;
+      background: #ffffff;
+    }
+
+    .panel-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-title span.hint {
+      font-size: 7.8px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 7px;
+      background: #e2e8f0;
+    }
+
+    .bar-must { width: 56.2%; background: #1e3a8a; }
+    .bar-should { width: 28.9%; background: #0d9488; }
+    .bar-could { width: 14.9%; background: #d97706; }
+
+    /* Tables */
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5px;
+    }
+
+    table.tbl th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 5.5px 7px;
+      font-size: 8.2px;
+      white-space: nowrap;
+    }
+
+    table.tbl th.c-center, table.tbl td.c-center { text-align: center; }
+    table.tbl th.c-right, table.tbl td.c-right { text-align: right; }
+
+    table.tbl td {
+      padding: 4.5px 7px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+      color: #1e293b;
+    }
+
+    table.tbl tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    table.tbl tr.subtotal-row td {
+      background: #eff6ff !important;
+      font-weight: 700;
+      color: #0f172a;
+      border-top: 1.5px solid #1d4ed8;
+      border-bottom: 1.5px solid #1d4ed8;
+      padding: 6px 7px;
+    }
+
+    table.tbl tr.grand-total-row td {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      font-size: 9px;
+      padding: 7px 7px;
+    }
+
+    /* Compact summary tables */
+    table.tbl.compact th { padding: 4.5px 6px; font-size: 7.9px; }
+    table.tbl.compact td { padding: 3.8px 6px; font-size: 8.2px; }
+
+    /* PBI table */
+    table.tbl.pbi-tbl td { padding: 5.5px 7px; font-size: 8.6px; }
+    table.tbl.pbi-tbl th { padding: 6px 7px; font-size: 8.3px; }
+
+    .prio-num {
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .c-epic {
+      font-size: 8.2px;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .c-title {
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    /* Badges */
+    .m-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 7.6px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .m-must   { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .m-should { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .m-could  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    .t-badge {
+      display: inline-block;
+      min-width: 26px;
+      text-align: center;
+      font-size: 7.8px;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1.5px 5px;
+      color: #0f172a;
+    }
+
+    .sp-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 7.6px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .s1 { background: #dcfce7; color: #166534; }
+    .s2 { background: #dbeafe; color: #1e40af; }
+    .s3 { background: #fef3c7; color: #92400e; }
+    .s4 { background: #f3e8ff; color: #6b21a8; }
+
+    .piv-badge {
+      display: inline-block;
+      margin-left: 5px;
+      background: #fef08a;
+      color: #854d0e;
+      border: 1px solid #eab308;
+      font-size: 7.2px;
+      font-weight: 700;
+      padding: 0.5px 5px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .note-box {
+      margin-top: 9px;
+      background: #f8fafc;
+      border-left: 3px solid #1d4ed8;
+      padding: 6px 10px;
+      font-size: 8.2px;
+      color: #334155;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .closing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .closing-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+
+    .closing-card h3 {
+      font-size: 9.2px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .closing-card p {
+      font-size: 8.2px;
+      color: #475569;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HOJA 1: RESUMEN EJECUTIVO ==================== -->
+<section class="page" id="resumen">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Product Backlog — Resumen y Priorización MoSCoW</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 10</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must-Have (56 %)</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should-Have (29 %)</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could-Have (15 %)</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Product Backlog Items (PBIs)</div>
+        <div class="kpi-val">65 ítems</div>
+        <div class="kpi-sub">Épicas 1 a 10 (alcance de producto)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Esfuerzo Total Estimado</div>
+        <div class="kpi-val">194 SP</div>
+        <div class="kpi-sub">Escala relativa de talles (XS a XXL)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Historia Pivote de Referencia</div>
+        <div class="kpi-val">1.8 · Talle S (3 SP)</div>
+        <div class="kpi-sub">Conocimientos para enseñar y nivel</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Horizonte de Sprints (MVP)</div>
+        <div class="kpi-val">4 Sprints</div>
+        <div class="kpi-sub">24/09/2026 al 26/11/2026 · Ref. 270 SP</div>
+      </div>
+    </div>
+
+    <div class="sum-top-grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Distribución por Prioridad MoSCoW</span>
+          <span class="hint">Orden de ejecución de mayor a menor criticidad</span>
+        </div>
+        <div class="stacked-bar">
+          <div class="bar-must"></div>
+          <div class="bar-should"></div>
+          <div class="bar-could"></div>
+        </div>
+        <table class="tbl compact">
+          <thead>
+            <tr>
+              <th>Prioridad</th>
+              <th class="c-right">Ítems</th>
+              <th class="c-right">Story Points</th>
+              <th class="c-right">% SP</th>
+              <th>Criterio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="m-badge m-must">Must-Have</span></td>
+              <td class="c-right">40</td>
+              <td class="c-right"><strong>109</strong></td>
+              <td class="c-right">56 %</td>
+              <td>Núcleo indispensable para que el MVP sea viable y seguro</td>
+            </tr>
+            <tr>
+              <td><span class="m-badge m-should">Should-Have</span></td>
+              <td class="c-right">19</td>
+              <td class="c-right"><strong>56</strong></td>
+              <td class="c-right">29 %</td>
+              <td>Importante; su ausencia degrada la experiencia pero no bloquea el MVP</td>
+            </tr>
+            <tr>
+              <td><span class="m-badge m-could">Could-Have</span></td>
+              <td class="c-right">6</td>
+              <td class="c-right"><strong>29</strong></td>
+              <td class="c-right">15 %</td>
+              <td>Deseable de valor agregado; primero en recortarse ante desvío</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td>Total Product Backlog</td>
+              <td class="c-right">65</td>
+              <td class="c-right">194</td>
+              <td class="c-right">100 %</td>
+              <td>Épicas 1 a 10 · 0 ítems Won't-Have en el alcance activo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Equivalencia Talles de Camisetas ↔ SP</span>
+          <span class="hint">Pivote = 1.8 (S = 3 SP)</span>
+        </div>
+        <table class="tbl compact">
+          <thead>
+            <tr>
+              <th class="c-center">Talle</th>
+              <th class="c-right">SP unitarios</th>
+              <th class="c-right">Cant. PBIs</th>
+              <th class="c-right">Total SP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+      <td class="c-center"><span class="t-badge">XS</span></td>
+      <td class="c-right">1</td>
+      <td class="c-right">25</td>
+      <td class="c-right"><strong>25</strong></td>
+    </tr>
+<tr>
+      <td class="c-center"><span class="t-badge">S</span></td>
+      <td class="c-right">3</td>
+      <td class="c-right">24</td>
+      <td class="c-right"><strong>72</strong></td>
+    </tr>
+<tr>
+      <td class="c-center"><span class="t-badge">M</span></td>
+      <td class="c-right">5</td>
+      <td class="c-right">12</td>
+      <td class="c-right"><strong>60</strong></td>
+    </tr>
+<tr>
+      <td class="c-center"><span class="t-badge">L</span></td>
+      <td class="c-right">8</td>
+      <td class="c-right">3</td>
+      <td class="c-right"><strong>24</strong></td>
+    </tr>
+<tr>
+      <td class="c-center"><span class="t-badge">XL</span></td>
+      <td class="c-right">13</td>
+      <td class="c-right">1</td>
+      <td class="c-right"><strong>13</strong></td>
+    </tr>
+<tr>
+      <td class="c-center"><span class="t-badge">XXL</span></td>
+      <td class="c-right">20</td>
+      <td class="c-right">0</td>
+      <td class="c-right"><strong>0</strong></td>
+    </tr>
+            <tr class="subtotal-row">
+              <td class="c-center">Total</td>
+              <td class="c-right">—</td>
+              <td class="c-right">65</td>
+              <td class="c-right">194</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" style="flex:1;">
+      <div class="panel-title">
+        <span>Desglose por Épica de Producto (Épicas 1 a 10)</span>
+        <span class="hint">Correspondencia directa con la WBS</span>
+      </div>
+      <table class="tbl compact">
+        <thead>
+          <tr>
+            <th>Épica</th>
+            <th class="c-center">Sprint</th>
+            <th class="c-right">Must</th>
+            <th class="c-right">Should</th>
+            <th class="c-right">Could</th>
+            <th class="c-right">Ítems</th>
+            <th class="c-right">Total SP</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr>
+        <td><strong>1</strong> Sistema de usuarios y perfiles</td>
+        <td class="c-center"><span class="sp-badge s1">Sprint 1</span></td>
+        <td class="c-right">8</td>
+        <td class="c-right">2</td>
+        <td class="c-right">—</td>
+        <td class="c-right"><strong>10</strong></td>
+        <td class="c-right"><strong>32</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>2</strong> Sistema de publicaciones</td>
+        <td class="c-center"><span class="sp-badge s1">Sprint 1</span></td>
+        <td class="c-right">6</td>
+        <td class="c-right">—</td>
+        <td class="c-right">—</td>
+        <td class="c-right"><strong>6</strong></td>
+        <td class="c-right"><strong>16</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>3</strong> Sistema de búsqueda y descubrimiento de clases</td>
+        <td class="c-center"><span class="sp-badge s2">Sprint 2</span></td>
+        <td class="c-right">6</td>
+        <td class="c-right">3</td>
+        <td class="c-right">1</td>
+        <td class="c-right"><strong>10</strong></td>
+        <td class="c-right"><strong>31</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>4</strong> Sistema de solicitudes y sesiones</td>
+        <td class="c-center"><span class="sp-badge s3">Sprint 3</span></td>
+        <td class="c-right">9</td>
+        <td class="c-right">1</td>
+        <td class="c-right">1</td>
+        <td class="c-right"><strong>11</strong></td>
+        <td class="c-right"><strong>49</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>5</strong> Sistema de créditos virtuales</td>
+        <td class="c-center"><span class="sp-badge s2">Sprint 2</span></td>
+        <td class="c-right">6</td>
+        <td class="c-right">1</td>
+        <td class="c-right">—</td>
+        <td class="c-right"><strong>7</strong></td>
+        <td class="c-right"><strong>19</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>6</strong> Sistema de historial</td>
+        <td class="c-center"><span class="sp-badge s3">Sprint 3</span></td>
+        <td class="c-right">—</td>
+        <td class="c-right">2</td>
+        <td class="c-right">1</td>
+        <td class="c-right"><strong>3</strong></td>
+        <td class="c-right"><strong>5</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>7</strong> Sistema de calificaciones y reputación</td>
+        <td class="c-center"><span class="sp-badge s4">Sprint 4</span></td>
+        <td class="c-right">—</td>
+        <td class="c-right">4</td>
+        <td class="c-right">1</td>
+        <td class="c-right"><strong>5</strong></td>
+        <td class="c-right"><strong>9</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>8</strong> Sistema de notificaciones</td>
+        <td class="c-center"><span class="sp-badge s4">Sprint 4</span></td>
+        <td class="c-right">—</td>
+        <td class="c-right">2</td>
+        <td class="c-right">2</td>
+        <td class="c-right"><strong>4</strong></td>
+        <td class="c-right"><strong>12</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>9</strong> Panel de administración</td>
+        <td class="c-center"><span class="sp-badge s4">Sprint 4</span></td>
+        <td class="c-right">—</td>
+        <td class="c-right">2</td>
+        <td class="c-right">—</td>
+        <td class="c-right"><strong>2</strong></td>
+        <td class="c-right"><strong>6</strong></td>
+      </tr>
+    
+      <tr>
+        <td><strong>10</strong> Aplicación web integrada</td>
+        <td class="c-center"><span class="sp-badge s1">Sprint 1</span></td>
+        <td class="c-right">5</td>
+        <td class="c-right">2</td>
+        <td class="c-right">—</td>
+        <td class="c-right"><strong>7</strong></td>
+        <td class="c-right"><strong>15</strong></td>
+      </tr>
+    
+          <tr class="subtotal-row">
+            <td colspan="2">Total Product Backlog (Épicas 1 a 10)</td>
+            <td class="c-right">40</td>
+            <td class="c-right">19</td>
+            <td class="c-right">6</td>
+            <td class="c-right">65</td>
+            <td class="c-right">194</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note-box">
+        <strong>Alcance respecto de la WBS:</strong> La Épica 11 (<em>Entrega</em>: pruebas, demo, documentación, retrospectiva y manuales — 10 ítems, 51 SP) corresponde a actividades de cierre del proyecto y se gestiona fuera del Product Backlog de producto (194 SP + 51 SP = <strong>245 SP</strong> totales).
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-link muted">Inicio</span>
+    <span>Product Backlog · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 1 de 5</span>
+      <a class="footer-link" href="#must-1">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOJA 2: MUST-HAVE (1–20) ==================== -->
+<section class="page" id="must-1">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Product Backlog — Must-Have (Ítems 1 a 20)</h1>
+      <div class="subtitle">Lerna · Prioridad crítica (indispensables para el MVP) · Equivalencia: XS=1 · S=3 · M=5 · L=8 · XL=13 SP</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must-Have: 40 PBIs · 109 SP</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <table class="tbl pbi-tbl">
+      
+      <thead>
+        <tr>
+          <th class="c-center" style="width:5%;">Prio</th>
+          <th class="c-center" style="width:10%;">MoSCoW</th>
+          <th style="width:20%;">Épica</th>
+          <th>Product Backlog Item (PBI)</th>
+          <th class="c-center" style="width:7%;">Talle</th>
+          <th class="c-center" style="width:6%;">Sprint</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        
+          <tr>
+            <td class="c-center prio-num">1</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.1</strong> - Registrarme en la plataforma ingresando mis datos personales</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">2</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.2</strong> - Iniciar sesión con mi correo electrónico y contraseña</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">3</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.3</strong> - Cerrar sesión</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">4</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.6</strong> - Visualizar mi perfil</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">5</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.7</strong> - Modificar mi información personal y mi imagen de perfil</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">6</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.8</strong> - Seleccionar y modificar los conocimientos que puedo enseñar, indicando mi nivel de conocimiento <span class="piv-badge">★ Pivote</span></td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">7</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.9</strong> - Seleccionar y modificar los conocimientos que deseo aprender, indicando mi nivel de conocimiento actual y el nivel que deseo alcanzar</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">8</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.10</strong> - Indicar mis días y horarios disponibles</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">9</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">2. Publicaciones</td>
+            <td class="c-title"><strong>2.1</strong> - Crear una publicación</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">10</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">2. Publicaciones</td>
+            <td class="c-title"><strong>2.2</strong> - Definir la descripción, categoría, nivel, modalidad, duración y valor en créditos de mi publicación</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">11</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">2. Publicaciones</td>
+            <td class="c-title"><strong>2.3</strong> - Visualizar mis publicaciones</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">12</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">2. Publicaciones</td>
+            <td class="c-title"><strong>2.4</strong> - Modificar la información de mis publicaciones</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">13</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">2. Publicaciones</td>
+            <td class="c-title"><strong>2.5</strong> - Eliminar mis publicaciones</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">14</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">2. Publicaciones</td>
+            <td class="c-title"><strong>2.6</strong> - Validar el contenido de las publicaciones</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">15</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">10. Aplicación web integrada</td>
+            <td class="c-title"><strong>10.1</strong> - Acceder a Lerna mediante una aplicación web</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">16</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">10. Aplicación web integrada</td>
+            <td class="c-title"><strong>10.2</strong> - Navegar entre las distintas secciones de Lerna</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">17</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">10. Aplicación web integrada</td>
+            <td class="c-title"><strong>10.4</strong> - FRONTEND: Implementar la estructura general de navegación e integración de las distintas secciones de Lerna</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">18</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">10. Aplicación web integrada</td>
+            <td class="c-title"><strong>10.5</strong> - BACKEND: Configurar e implementar el servidor de la aplicación para procesar las solicitudes</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">19</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">10. Aplicación web integrada</td>
+            <td class="c-title"><strong>10.6</strong> - BACKEND: Configurar la base de datos y los mecanismos de persistencia de la información de la plataforma</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">20</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.1</strong> - Buscar publicaciones por nombre o término</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#resumen">‹ Anterior</a>
+    <span>Product Backlog · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 2 de 5</span>
+      <a class="footer-link" href="#must-2">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOJA 3: MUST-HAVE (21–40) ==================== -->
+<section class="page" id="must-2">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Product Backlog — Must-Have (Ítems 21 a 40)</h1>
+      <div class="subtitle">Lerna · Continuación de ítems Must-Have · Equivalencia: XS=1 · S=3 · M=5 · L=8 · XL=13 SP</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must-Have: 40 PBIs · 109 SP</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <table class="tbl pbi-tbl">
+      
+      <thead>
+        <tr>
+          <th class="c-center" style="width:5%;">Prio</th>
+          <th class="c-center" style="width:10%;">MoSCoW</th>
+          <th style="width:20%;">Épica</th>
+          <th>Product Backlog Item (PBI)</th>
+          <th class="c-center" style="width:7%;">Talle</th>
+          <th class="c-center" style="width:6%;">Sprint</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        
+          <tr>
+            <td class="c-center prio-num">21</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.2</strong> - Filtrar las publicaciones por categoría y subcategoría</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">22</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.3</strong> - Filtrar las publicaciones por nivel</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">23</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.4</strong> - Filtrar las publicaciones por modalidad</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">24</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.7</strong> - Visualizar las publicaciones que coinciden con mi búsqueda y filtros</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">25</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.8</strong> - Consultar la información detallada de una publicación</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">26</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">5. Créditos virtuales</td>
+            <td class="c-title"><strong>5.1</strong> - Consultar mi saldo de créditos disponibles, reservados y totales</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">27</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">5. Créditos virtuales</td>
+            <td class="c-title"><strong>5.2</strong> - Asignar créditos iniciales a los usuarios registrados</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">28</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">5. Créditos virtuales</td>
+            <td class="c-title"><strong>5.3</strong> - Reservar los créditos correspondientes al confirmar una solicitud de intercambio</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">29</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">5. Créditos virtuales</td>
+            <td class="c-title"><strong>5.4</strong> - Liberar los créditos reservados cuando una operación se cancela</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">30</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">5. Créditos virtuales</td>
+            <td class="c-title"><strong>5.5</strong> - Transferir los créditos correspondientes al completar una sesión</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">31</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">5. Créditos virtuales</td>
+            <td class="c-title"><strong>5.6</strong> - Registrar los movimientos de créditos</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">32</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.1</strong> - Enviar una solicitud</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">33</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.2</strong> - Seleccionar uno de los horarios disponibles de la publicación al solicitar una clase</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">34</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.3</strong> - Consultar las solicitudes pendientes que recibí</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">35</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.4</strong> - Aceptar una solicitud recibida</td>
+            <td class="c-center"><span class="t-badge">L</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">36</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.5</strong> - Rechazar una solicitud recibida</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">37</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.6</strong> - Consultar las solicitudes que envié y que todavía están pendientes</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">38</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.7</strong> - Cancelar una solicitud enviada que todavía está pendiente</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">39</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.8</strong> - Consultar las sesiones aceptadas en mi agenda</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">40</td>
+            <td class="c-center"><span class="m-badge m-must">Must-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.9</strong> - Consultar los detalles de una sesión de mi agenda</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+        <tr class="subtotal-row">
+          <td colspan="4">Subtotal Must-Have — 40 ítems (56 % del Product Backlog)</td>
+          <td class="c-center">109 SP</td>
+          <td class="c-center">S1–S3</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#must-1">‹ Anterior</a>
+    <span>Product Backlog · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 3 de 5</span>
+      <a class="footer-link" href="#should">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOJA 4: SHOULD-HAVE (41–59) ==================== -->
+<section class="page" id="should">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Product Backlog — Should-Have (Ítems 41 a 59)</h1>
+      <div class="subtitle">Lerna · Prioridad alta (importantes para completar la experiencia) · Equivalencia: XS=1 · S=3 · M=5 · L=8 · XL=13 SP</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-should"></span>Should-Have: 19 PBIs · 56 SP</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <table class="tbl pbi-tbl">
+      
+      <thead>
+        <tr>
+          <th class="c-center" style="width:5%;">Prio</th>
+          <th class="c-center" style="width:10%;">MoSCoW</th>
+          <th style="width:20%;">Épica</th>
+          <th>Product Backlog Item (PBI)</th>
+          <th class="c-center" style="width:7%;">Talle</th>
+          <th class="c-center" style="width:6%;">Sprint</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        
+          <tr>
+            <td class="c-center prio-num">41</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.4</strong> - Solicitar la recuperación de mi contraseña mediante mi correo electrónico</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">42</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">1. Usuarios y perfiles</td>
+            <td class="c-title"><strong>1.5</strong> - Establecer una nueva contraseña mediante el enlace de recuperación recibido</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">43</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">10. Aplicación web integrada</td>
+            <td class="c-title"><strong>10.3</strong> - Utilizar Lerna desde distintos dispositivos y tamaños de pantalla</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">44</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">10. Aplicación web integrada</td>
+            <td class="c-title"><strong>10.7</strong> - FRONTEND: Adaptar los componentes y las vistas de Lerna para su correcta visualización en computadoras, tablets y celulares</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s1">S1</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">45</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.5</strong> - Filtrar las publicaciones por días y rango horario</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">46</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.6</strong> - Filtrar las publicaciones según su compatibilidad horaria</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">47</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.9</strong> - Navegar por los resultados de búsqueda mediante páginas</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">48</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">5. Créditos virtuales</td>
+            <td class="c-title"><strong>5.7</strong> - Consultar el historial de movimientos de créditos</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">49</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.10</strong> - Cancelar una sesión aceptada respetando las condiciones y plazos establecidos</td>
+            <td class="c-center"><span class="t-badge">L</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">50</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">6. Historial</td>
+            <td class="c-title"><strong>6.1</strong> - Consultar el historial de las sesiones en las que participé</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">51</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">6. Historial</td>
+            <td class="c-title"><strong>6.3</strong> - Consultar los detalles de una sesión finalizada</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">52</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">7. Calificaciones y reputación</td>
+            <td class="c-title"><strong>7.1</strong> - Calificar una sesión realizada</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">53</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">7. Calificaciones y reputación</td>
+            <td class="c-title"><strong>7.2</strong> - Asignar una puntuación mediante estrellas</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">54</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">7. Calificaciones y reputación</td>
+            <td class="c-title"><strong>7.4</strong> - Visualizar el promedio de calificaciones de otros usuarios</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">55</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">7. Calificaciones y reputación</td>
+            <td class="c-title"><strong>7.5</strong> - Visualizar mi promedio de calificaciones en mi perfil</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">56</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">8. Notificaciones</td>
+            <td class="c-title"><strong>8.1</strong> - Recibir notificaciones sobre las novedades relacionadas con mis solicitudes y sesiones</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">57</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">8. Notificaciones</td>
+            <td class="c-title"><strong>8.2</strong> - Consultar mis notificaciones</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">58</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">9. Panel de administración</td>
+            <td class="c-title"><strong>9.1</strong> - Consultar las denuncias recibidas</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">59</td>
+            <td class="c-center"><span class="m-badge m-should">Should-Have</span></td>
+            <td class="c-epic">9. Panel de administración</td>
+            <td class="c-title"><strong>9.2</strong> - Resolver las denuncias recibidas</td>
+            <td class="c-center"><span class="t-badge">S</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+        <tr class="subtotal-row">
+          <td colspan="4">Subtotal Should-Have — 19 ítems (29 % del Product Backlog)</td>
+          <td class="c-center">56 SP</td>
+          <td class="c-center">S1–S4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#must-2">‹ Anterior</a>
+    <span>Product Backlog · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 4 de 5</span>
+      <a class="footer-link" href="#could">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOJA 5: COULD-HAVE (60–65) Y CIERRE ==================== -->
+<section class="page" id="could">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Product Backlog — Could-Have (Ítems 60 a 65) y Cierre Total</h1>
+      <div class="subtitle">Lerna · Prioridad deseable (valor agregado) y consolidación final del Product Backlog</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-could"></span>Could-Have: 6 PBIs · 29 SP</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <table class="tbl pbi-tbl">
+      
+      <thead>
+        <tr>
+          <th class="c-center" style="width:5%;">Prio</th>
+          <th class="c-center" style="width:10%;">MoSCoW</th>
+          <th style="width:20%;">Épica</th>
+          <th>Product Backlog Item (PBI)</th>
+          <th class="c-center" style="width:7%;">Talle</th>
+          <th class="c-center" style="width:6%;">Sprint</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        
+          <tr>
+            <td class="c-center prio-num">60</td>
+            <td class="c-center"><span class="m-badge m-could">Could-Have</span></td>
+            <td class="c-epic">3. Búsqueda y descubrimiento</td>
+            <td class="c-title"><strong>3.10</strong> - Visualizar publicaciones de clases recomendadas según mis conocimientos e intereses</td>
+            <td class="c-center"><span class="t-badge">L</span></td>
+            <td class="c-center"><span class="sp-badge s2">S2</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">61</td>
+            <td class="c-center"><span class="m-badge m-could">Could-Have</span></td>
+            <td class="c-epic">4. Solicitudes y sesiones</td>
+            <td class="c-title"><strong>4.11</strong> - Intercambiar mensajes con el otro participante de una sesión</td>
+            <td class="c-center"><span class="t-badge">XL</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">62</td>
+            <td class="c-center"><span class="m-badge m-could">Could-Have</span></td>
+            <td class="c-epic">6. Historial</td>
+            <td class="c-title"><strong>6.2</strong> - Distinguir las sesiones en las que participé como profesor de aquellas en las que participé como alumno</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s3">S3</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">63</td>
+            <td class="c-center"><span class="m-badge m-could">Could-Have</span></td>
+            <td class="c-epic">7. Calificaciones y reputación</td>
+            <td class="c-title"><strong>7.3</strong> - Agregar un comentario a mi calificación</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">64</td>
+            <td class="c-center"><span class="m-badge m-could">Could-Have</span></td>
+            <td class="c-epic">8. Notificaciones</td>
+            <td class="c-title"><strong>8.3</strong> - Marcar una notificación como leída</td>
+            <td class="c-center"><span class="t-badge">XS</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+
+          <tr>
+            <td class="c-center prio-num">65</td>
+            <td class="c-center"><span class="m-badge m-could">Could-Have</span></td>
+            <td class="c-epic">8. Notificaciones</td>
+            <td class="c-title"><strong>8.4</strong> - Recibir un correo electrónico cuando recibo una solicitud de clase, cuando una solicitud que envié es aceptada o rechazada, o cuando recibo un nuevo mensaje</td>
+            <td class="c-center"><span class="t-badge">M</span></td>
+            <td class="c-center"><span class="sp-badge s4">S4</span></td>
+          </tr>
+        
+        <tr class="subtotal-row">
+          <td colspan="4">Subtotal Could-Have — 6 ítems (15 % del Product Backlog)</td>
+          <td class="c-center">29 SP</td>
+          <td class="c-center">S2–S4</td>
+        </tr>
+        <tr class="grand-total-row">
+          <td colspan="4">PRODUCT TOTAL POINTS — 65 PBIs (Épicas 1 a 10)</td>
+          <td class="c-center">194 SP</td>
+          <td class="c-center">S1–S4</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="closing-cards">
+      <div class="closing-card">
+        <h3>Criterio de estimación relativa</h3>
+        <p>Todos los PBIs fueron estimados con talles de camisetas (<strong>XS=1, S=3, M=5, L=8, XL=13, XXL=20</strong>) comparando complejidad, esfuerzo e incertidumbre contra la historia pivote <strong>1.8 (S = 3 SP)</strong>. Las subtareas FE/BE no suman puntos adicionales.</p>
+      </div>
+      <div class="closing-card">
+        <h3>Protección del MVP ante desvíos</h3>
+        <p>Los <strong>40 ítems Must-Have (109 SP)</strong> representan el <strong>56 %</strong> del Product Backlog. Ante una baja de velocidad con fecha fija, los <strong>6 ítems Could-Have (29 SP)</strong> constituyen el primer colchón de recorte sin comprometer el ciclo completo de intercambio.</p>
+      </div>
+      <div class="closing-card">
+        <h3>Dependencias y definiciones abiertas</h3>
+        <p>El motor de créditos del Sprint 2 (<code>5.3–5.5</code>) se integra con el ciclo de sesiones del Sprint 3 (<code>4.4</code>, <code>4.10</code>). Los ítems <code>2.6</code> (validación), <code>3.10</code> (recomendaciones) y <code>4.10</code> (plazos de cancelación) precisan sus criterios en <em>Detalle de User Stories</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#should">‹ Anterior</a>
+    <span>Product Backlog · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 5 de 5</span>
+      <span class="footer-link muted">Fin</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

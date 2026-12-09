@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>USM Lerna — User Story Mapping</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: #111827;
+      background: #e2e8f0;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .page {
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+
+    .page {
+      width: 297mm;
+      height: 210mm;
+      background: #ffffff;
+      margin: 12px auto;
+      padding: 10mm 11mm 8.5mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .title-block h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+
+    .title-block .subtitle {
+      font-size: 9.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 9px;
+      color: #334155;
+      padding-top: 3px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4.5px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      display: inline-block;
+    }
+
+    .sw-rol { background: #fbbc04; border: 1px solid #334155; }
+    .sw-act { background: #9fc5e8; border: 1px solid #334155; }
+    .sw-bb  { background: #f9cb9c; }
+    .sw-hu  { background: #fce5cd; }
+
+    /* Top Nav Pills */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 8.8px;
+      font-weight: 600;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Footer */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      margin-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.8px;
+      color: #64748b;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .footer-link.muted {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ============ GRILLA ESTILO PLANILLA CÁTEDRA (PÁG. 18) ============ */
+    .sheet {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .sheet td {
+      border: 1px solid #e5e7eb;
+      text-align: center;
+      vertical-align: middle;
+      padding: 8px 6px;
+      font-size: 9.8px;
+      color: #111827;
+      word-wrap: break-word;
+    }
+
+    /* Fila 1: ROL */
+    .sheet tr.row-rol td {
+      height: 52px;
+      background: #ffffff;
+      border-top: none;
+      border-left: 1px solid #eceff3;
+      border-right: 1px solid #eceff3;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .sheet tr.row-rol td.rol-cell {
+      background: #fbbc04;
+      border: 1.5px solid #1f2937;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    /* Fila 2: ACTIVIDADES */
+    .sheet tr.row-act td {
+      height: 64px;
+      background: #ffffff;
+      border-left: 1px solid #eceff3;
+      border-right: 1px solid #eceff3;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .sheet tr.row-act td.act-cell {
+      background: #9fc5e8;
+      border: 1.5px solid #1f2937;
+      box-shadow: inset 0 1.2px 0 #1f2937;
+      font-size: 9.6px;
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.2;
+      padding: 5px 5px;
+    }
+
+    /* Fila 3: BACKBONE */
+    .sheet tr.row-bb td {
+      height: 56px;
+      font-size: 9.8px;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.22;
+      border-top: 1px solid rgba(15, 23, 42, 0.15);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+      border-left: 1px solid rgba(15, 23, 42, 0.06);
+      border-right: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    /* Filas 4+: HISTORIAS */
+    .sheet tr.row-hu td {
+      height: 56px;
+      font-size: 9.5px;
+      font-weight: 400;
+      color: #111827;
+      line-height: 1.24;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      border-left: 1px solid rgba(15, 23, 42, 0.05);
+      border-right: 1px solid rgba(15, 23, 42, 0.05);
+      padding: 6px 6px;
+    }
+
+    .sheet tr.row-hu td.empty {
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+    }
+
+    /* Paleta exacta estilo pág. 18 */
+    .bb-peach  { background: #f9cb9c; }
+    .hu-peach  { background: #fce5cd; }
+
+    .bb-salmon { background: #ea9999; }
+    .hu-salmon { background: #f4cccc; }
+
+    .bb-plum   { background: #c27ba0; }
+    .hu-plum   { background: #ead1dc; }
+
+    .bb-gold   { background: #f6b26b; }
+    .hu-gold   { background: #fce5cd; }
+
+    .bb-terra  { background: #dd7e6b; }
+    .hu-terra  { background: #e6b8af; }
+
+    .bb-sage   { background: #b6d7a8; }
+    .hu-sage   { background: #d9ead3; }
+
+    .bb-blue   { background: #a4c2f4; }
+    .hu-blue   { background: #cfe2f3; }
+
+    .bb-orange { background: #f9cb9c; }
+    .hu-orange { background: #fce5cd; }
+
+    .bb-lav    { background: #b4a7d6; }
+    .hu-lav    { background: #d9d2e9; }
+
+    /* Separador sutil entre ROL Usuario y ROL Admin */
+    .sheet td.rol-sep {
+      width: 14px;
+      background: #ffffff !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HOJA 1: USUARIOS Y PERFILES ==================== -->
+<section class="page" id="hoja-1">
+  <div>
+    <div class="page-header">
+      <div class="title-block">
+        <h1>User Story Mapping (USM) — Usuarios y perfiles</h1>
+        <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes</div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch sw-rol"></span>Rol</span>
+        <span class="legend-item"><span class="swatch sw-act"></span>Actividad</span>
+        <span class="legend-item"><span class="swatch sw-bb"></span>Backbone</span>
+        <span class="legend-item"><span class="swatch sw-hu"></span>Historia de usuario</span>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <a class="nav-pill active" href="#hoja-1">Usuarios y Perfiles</a>
+      <a class="nav-pill" href="#hoja-2">Publicaciones y Búsqueda</a>
+      <a class="nav-pill" href="#hoja-3">Sesiones y Créditos</a>
+      <a class="nav-pill" href="#hoja-4">Historial, Reputación y Admin</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <table class="sheet">
+      <tr class="row-rol">
+        <td class="rol-cell">ROL: Usuario</td>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+      <tr class="row-act">
+        <td class="act-cell">1 Sistema de usuarios y perfiles</td>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+      <tr class="row-bb">
+        <td class="bb-peach">Registrarse</td>
+        <td class="bb-peach">Iniciar sesión</td>
+        <td class="bb-peach">Recuperar clave</td>
+        <td class="bb-peach">Perfil</td>
+        <td class="bb-peach">Conocimientos</td>
+        <td class="bb-peach">Disponibilidad</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="hu-peach"><strong>1.1</strong> Registro con datos personales</td>
+        <td class="hu-peach"><strong>1.2</strong> Inicio de sesión con email y clave</td>
+        <td class="hu-peach"><strong>1.4</strong> Solicitar recuperación por email</td>
+        <td class="hu-peach"><strong>1.6</strong> Visualizar mi perfil</td>
+        <td class="hu-peach"><strong>1.8</strong> Conocimientos para enseñar y nivel</td>
+        <td class="hu-peach"><strong>1.10</strong> Indicar días y horarios disponibles</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="empty"></td>
+        <td class="hu-peach"><strong>1.3</strong> Cierre de sesión</td>
+        <td class="hu-peach"><strong>1.5</strong> Establecer nueva contraseña</td>
+        <td class="hu-peach"><strong>1.7</strong> Modificar datos e imagen de perfil</td>
+        <td class="hu-peach"><strong>1.9</strong> Conocimientos para aprender y niveles</td>
+        <td class="empty"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-link muted">Inicio</span>
+    <span>User Story Mapping · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 1 de 4</span>
+      <a class="footer-link" href="#hoja-2">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOJA 2: PUBLICACIONES Y BÚSQUEDA ==================== -->
+<section class="page" id="hoja-2">
+  <div>
+    <div class="page-header">
+      <div class="title-block">
+        <h1>User Story Mapping (USM) — Publicaciones y Búsqueda de clases</h1>
+        <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes</div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch sw-rol"></span>Rol</span>
+        <span class="legend-item"><span class="swatch sw-act"></span>Actividad</span>
+        <span class="legend-item"><span class="swatch sw-bb"></span>Backbone</span>
+        <span class="legend-item"><span class="swatch sw-hu"></span>Historia de usuario</span>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <a class="nav-pill" href="#hoja-1">Usuarios y Perfiles</a>
+      <a class="nav-pill active" href="#hoja-2">Publicaciones y Búsqueda</a>
+      <a class="nav-pill" href="#hoja-3">Sesiones y Créditos</a>
+      <a class="nav-pill" href="#hoja-4">Historial, Reputación y Admin</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <table class="sheet">
+      <tr class="row-rol">
+        <td class="rol-cell">ROL: Usuario</td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+      <tr class="row-act">
+        <td class="act-cell">2 Sistema de publicaciones</td>
+        <td></td><td></td>
+        <td class="act-cell">3 Sistema de búsqueda y descubrimiento de clases</td>
+        <td></td><td></td><td></td>
+      </tr>
+      <tr class="row-bb">
+        <td class="bb-salmon">Crear publicación</td>
+        <td class="bb-salmon">Mis publicaciones</td>
+        <td class="bb-salmon">Editar y eliminar</td>
+        <td class="bb-plum">Buscar clases</td>
+        <td class="bb-plum">Filtrar clases</td>
+        <td class="bb-plum">Resultados</td>
+        <td class="bb-plum">Recomendaciones</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="hu-salmon"><strong>2.1</strong> Crear publicación de clase</td>
+        <td class="hu-salmon"><strong>2.3</strong> Ver mis publicaciones</td>
+        <td class="hu-salmon"><strong>2.4</strong> Modificar publicación</td>
+        <td class="hu-plum"><strong>3.1</strong> Buscar por nombre o término</td>
+        <td class="hu-plum"><strong>3.2</strong> Filtrar por categoría y subcategoría</td>
+        <td class="hu-plum"><strong>3.7</strong> Ver resultados coincidentes</td>
+        <td class="hu-plum"><strong>3.10</strong> Ver clases recomendadas</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="hu-salmon"><strong>2.2</strong> Definir detalles y valor en créditos</td>
+        <td class="empty"></td>
+        <td class="hu-salmon"><strong>2.5</strong> Eliminar publicación</td>
+        <td class="empty"></td>
+        <td class="hu-plum"><strong>3.3</strong> Filtrar por nivel</td>
+        <td class="hu-plum"><strong>3.8</strong> Ver detalle de una publicación</td>
+        <td class="empty"></td>
+      </tr>
+      <tr class="row-hu">
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="hu-plum"><strong>3.4</strong> Filtrar por modalidad</td>
+        <td class="hu-plum"><strong>3.9</strong> Navegar resultados por páginas</td>
+        <td class="empty"></td>
+      </tr>
+      <tr class="row-hu">
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="hu-plum"><strong>3.5</strong> Filtrar por días y rango horario</td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+      </tr>
+      <tr class="row-hu">
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="hu-plum"><strong>3.6</strong> Filtrar por compatibilidad horaria</td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#hoja-1">‹ Anterior</a>
+    <span>User Story Mapping · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 2 de 4</span>
+      <a class="footer-link" href="#hoja-3">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOJA 3: SOLICITUDES, SESIONES Y CRÉDITOS ==================== -->
+<section class="page" id="hoja-3">
+  <div>
+    <div class="page-header">
+      <div class="title-block">
+        <h1>User Story Mapping (USM) — Solicitudes, Sesiones y Créditos virtuales</h1>
+        <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes</div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch sw-rol"></span>Rol</span>
+        <span class="legend-item"><span class="swatch sw-act"></span>Actividad</span>
+        <span class="legend-item"><span class="swatch sw-bb"></span>Backbone</span>
+        <span class="legend-item"><span class="swatch sw-hu"></span>Historia de usuario</span>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <a class="nav-pill" href="#hoja-1">Usuarios y Perfiles</a>
+      <a class="nav-pill" href="#hoja-2">Publicaciones y Búsqueda</a>
+      <a class="nav-pill active" href="#hoja-3">Sesiones y Créditos</a>
+      <a class="nav-pill" href="#hoja-4">Historial, Reputación y Admin</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <table class="sheet">
+      <tr class="row-rol">
+        <td class="rol-cell">ROL: Usuario</td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+      <tr class="row-act">
+        <td class="act-cell">4 Sistema de solicitudes y sesiones</td>
+        <td></td><td></td><td></td><td></td>
+        <td class="act-cell">5 Sistema de créditos virtuales</td>
+        <td></td>
+      </tr>
+      <tr class="row-bb">
+        <td class="bb-terra">Enviar solicitud</td>
+        <td class="bb-terra">Solicitudes recibidas</td>
+        <td class="bb-terra">Solicitudes enviadas</td>
+        <td class="bb-terra">Agenda</td>
+        <td class="bb-terra">Mensajería</td>
+        <td class="bb-gold">Consultar saldo</td>
+        <td class="bb-gold">Movimientos</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="hu-terra"><strong>4.1</strong> Enviar solicitud de clase</td>
+        <td class="hu-terra"><strong>4.3</strong> Ver solicitudes recibidas pendientes</td>
+        <td class="hu-terra"><strong>4.6</strong> Ver solicitudes enviadas pendientes</td>
+        <td class="hu-terra"><strong>4.8</strong> Ver sesiones aceptadas</td>
+        <td class="hu-terra"><strong>4.11</strong> Intercambiar mensajes de la sesión</td>
+        <td class="hu-gold"><strong>5.1</strong> Ver saldo disponible, reservado y total</td>
+        <td class="hu-gold"><strong>5.7</strong> Ver historial de movimientos</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="hu-terra"><strong>4.2</strong> Elegir horario disponible</td>
+        <td class="hu-terra"><strong>4.4</strong> Aceptar solicitud recibida</td>
+        <td class="hu-terra"><strong>4.7</strong> Cancelar solicitud pendiente</td>
+        <td class="hu-terra"><strong>4.9</strong> Ver detalle de sesión</td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+      </tr>
+      <tr class="row-hu">
+        <td class="empty"></td>
+        <td class="hu-terra"><strong>4.5</strong> Rechazar solicitud recibida</td>
+        <td class="empty"></td>
+        <td class="hu-terra"><strong>4.10</strong> Cancelar sesión aceptada</td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#hoja-2">‹ Anterior</a>
+    <span>User Story Mapping · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 3 de 4</span>
+      <a class="footer-link" href="#hoja-4">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOJA 4: HISTORIAL, REPUTACIÓN, NOTIFICACIONES Y ADMIN ==================== -->
+<section class="page" id="hoja-4">
+  <div>
+    <div class="page-header">
+      <div class="title-block">
+        <h1>User Story Mapping (USM) — Historial, Reputación, Notificaciones y Administración</h1>
+        <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes</div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch sw-rol"></span>Rol</span>
+        <span class="legend-item"><span class="swatch sw-act"></span>Actividad</span>
+        <span class="legend-item"><span class="swatch sw-bb"></span>Backbone</span>
+        <span class="legend-item"><span class="swatch sw-hu"></span>Historia de usuario</span>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <a class="nav-pill" href="#hoja-1">Usuarios y Perfiles</a>
+      <a class="nav-pill" href="#hoja-2">Publicaciones y Búsqueda</a>
+      <a class="nav-pill" href="#hoja-3">Sesiones y Créditos</a>
+      <a class="nav-pill active" href="#hoja-4">Historial, Reputación y Admin</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <table class="sheet">
+      <colgroup>
+        <col><col><col><col><col><col>
+        <col style="width:14px;">
+        <col style="width:16%;">
+      </colgroup>
+      <tr class="row-rol">
+        <td class="rol-cell">ROL: Usuario</td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td class="rol-sep"></td>
+        <td class="rol-cell">ROL: Administrador</td>
+      </tr>
+      <tr class="row-act">
+        <td class="act-cell">6 Sistema de historial</td>
+        <td class="act-cell">7 Sistema de calificaciones y reputación</td>
+        <td></td>
+        <td class="act-cell">8 Sistema de notificaciones</td>
+        <td></td><td></td>
+        <td class="rol-sep"></td>
+        <td class="act-cell">9 Panel de administración</td>
+      </tr>
+      <tr class="row-bb">
+        <td class="bb-sage">Historial de sesiones</td>
+        <td class="bb-blue">Calificar sesión</td>
+        <td class="bb-blue">Reputación</td>
+        <td class="bb-orange">Recibir y consultar</td>
+        <td class="bb-orange">Lectura</td>
+        <td class="bb-orange">Correo electrónico</td>
+        <td class="rol-sep"></td>
+        <td class="bb-lav">Gestión de denuncias</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="hu-sage"><strong>6.1</strong> Ver historial de sesiones</td>
+        <td class="hu-blue"><strong>7.1</strong> Calificar sesión realizada</td>
+        <td class="hu-blue"><strong>7.4</strong> Ver promedio de otros usuarios</td>
+        <td class="hu-orange"><strong>8.1</strong> Recibir novedades de solicitudes y sesiones</td>
+        <td class="hu-orange"><strong>8.3</strong> Marcar notificación como leída</td>
+        <td class="hu-orange"><strong>8.4</strong> Recibir avisos por correo electrónico</td>
+        <td class="rol-sep"></td>
+        <td class="hu-lav"><strong>9.1</strong> Consultar denuncias recibidas</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="hu-sage"><strong>6.2</strong> Distinguir profesor / alumno</td>
+        <td class="hu-blue"><strong>7.2</strong> Asignar puntuación con estrellas</td>
+        <td class="hu-blue"><strong>7.5</strong> Ver mi promedio en el perfil</td>
+        <td class="hu-orange"><strong>8.2</strong> Consultar mis notificaciones</td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="rol-sep"></td>
+        <td class="hu-lav"><strong>9.2</strong> Resolver denuncias recibidas</td>
+      </tr>
+      <tr class="row-hu">
+        <td class="hu-sage"><strong>6.3</strong> Ver detalle de sesión finalizada</td>
+        <td class="hu-blue"><strong>7.3</strong> Agregar comentario a la calificación</td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="rol-sep"></td>
+        <td class="empty"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#hoja-3">‹ Anterior</a>
+    <span>User Story Mapping · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 4 de 4</span>
+      <span class="footer-link muted">Fin</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

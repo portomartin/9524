@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle de Sprints y Release Planning — Lerna</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+      font-size: 10px;
+      line-height: 1.32;
+    }
+
+    @media print {
+      html, body { background: #ffffff; }
+      .page { margin: 0 !important; box-shadow: none !important; }
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      margin: 12px auto;
+      padding: 10mm 11mm 8.5mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .title-block h1 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.25px;
+      line-height: 1.15;
+    }
+
+    .title-block .subtitle {
+      font-size: 8.8px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .header-pill {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 8.2px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* Content */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow: hidden;
+    }
+
+    /* Footer */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      margin-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.4px;
+      color: #64748b;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .footer-link.muted {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ============ HOJA 1: RELEASE PLAN TIMELINE ============ */
+    .panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .panel-title {
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-title span.hint {
+      font-size: 7.8px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .rp-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .rp-badge {
+      font-size: 8px;
+      font-weight: 700;
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+    }
+
+    .rp-milestones {
+      display: flex;
+      gap: 10px;
+      font-size: 8px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .ms-tag {
+      background: #fef08a;
+      border: 1px solid #eab308;
+      color: #713f12;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    table.rp-grid {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    table.rp-grid td {
+      border: 1px solid #64748b;
+      padding: 5.5px 5px;
+      font-size: 8.3px;
+    }
+
+    .rp-proj {
+      background: #fed7aa;
+      font-weight: 700;
+      font-size: 9px !important;
+      color: #7c2d12;
+    }
+
+    .rp-rel {
+      background: #bae6fd;
+      font-weight: 700;
+      color: #0c4a6e;
+      font-size: 8.5px !important;
+    }
+
+    .rp-rel-sp {
+      background: #f0f9ff;
+      font-weight: 700;
+      color: #0369a1;
+      font-size: 7.9px !important;
+    }
+
+    .rp-sprint {
+      background: #86efac;
+      font-weight: 700;
+      color: #14532d;
+    }
+
+    .rp-sprint-sub {
+      background: #f0fdf4;
+      font-size: 7.8px !important;
+      color: #166534;
+      line-height: 1.32;
+    }
+
+    /* Capacidad Grid (2 columnas) */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .sup-list {
+      font-size: 8.5px;
+      color: #334155;
+      margin-left: 14px;
+      line-height: 1.48;
+    }
+
+    .sup-list li {
+      margin-bottom: 3.5px;
+    }
+
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.4px;
+    }
+
+    table.tbl th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 5px 7px;
+      font-size: 8px;
+    }
+
+    table.tbl th.c-right, table.tbl td.c-right { text-align: right; }
+    table.tbl th.c-center, table.tbl td.c-center { text-align: center; }
+
+    table.tbl td {
+      padding: 4.8px 7px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+    }
+
+    table.tbl tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    table.tbl tr.subtotal-row td {
+      background: #eff6ff !important;
+      font-weight: 700;
+      color: #0f172a;
+      border-top: 1.5px solid #1d4ed8;
+      border-bottom: 1.5px solid #1d4ed8;
+    }
+
+    .note-box {
+      margin-top: 8px;
+      background: #f8fafc;
+      border-left: 3px solid #1d4ed8;
+      padding: 6px 9px;
+      font-size: 8.2px;
+      color: #334155;
+      border-radius: 0 5px 5px 0;
+      line-height: 1.36;
+    }
+
+    /* Charts Grid (2 columnas) */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .chart-panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 11px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 7.8px;
+      color: #475569;
+      margin-top: 4px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cl-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* ============ HOJA 2: DETALLE EJECUTIVO DE LOS 4 SPRINTS ============ */
+    .sprints-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .sprint-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .sc-head {
+      padding: 7px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+    }
+
+    .sc-head.s1 { background: #166534; }
+    .sc-head.s2 { background: #1e40af; }
+    .sc-head.s3 { background: #92400e; }
+    .sc-head.s4 { background: #6b21a8; }
+
+    .sc-head-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sc-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+    }
+
+    .sc-dates {
+      font-size: 8.1px;
+      opacity: 0.92;
+      margin-top: 1px;
+    }
+
+    .sc-metrics {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .sc-pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: #ffffff;
+      font-size: 7.9px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sc-body {
+      padding: 8.5px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .sc-goal {
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      padding: 5.5px 9px;
+      font-size: 8.5px;
+      color: #1e293b;
+      line-height: 1.34;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .sc-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+    }
+
+    .sc-col-lbl {
+      font-size: 7.7px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .epic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .epic-list li {
+      font-size: 8.3px;
+      color: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.5px 7px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+
+    .epic-list li span.ep-sp {
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 8px;
+      white-space: nowrap;
+      margin-left: 6px;
+    }
+
+    .moscow-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .m-badge {
+      display: inline-block;
+      padding: 2px 6.5px;
+      border-radius: 4px;
+      font-size: 7.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .m-must   { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .m-should { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .m-could  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .m-ent    { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+
+    .sc-notes {
+      font-size: 8.1px;
+      color: #334155;
+      line-height: 1.36;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HOJA 1: RELEASE PLANNING Y CAPACIDAD ==================== -->
+<section class="page" id="p-1">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Release Planning y Planificación de Sprints</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · 24/09/2026 al 26/11/2026 (9 semanas · 4 Sprints)</div>
+    </div>
+    <div class="header-pill">Release Plan · Fecha Fija</div>
+  </div>
+
+  <div class="content">
+    <!-- 1. Timeline Release Plan (Formato Cátedra) -->
+    <div class="panel">
+      <div class="rp-top-bar">
+        <span class="rp-badge">Release Plan — Fecha Fija</span>
+        <div class="rp-milestones">
+          <span><span class="ms-tag">R1</span> 21/10 · Base, Catálogo y Créditos (113 SP)</span>
+          <span><span class="ms-tag">R2 / MVP</span> 26/11 · Intercambio Completo y Entrega (132 SP)</span>
+        </div>
+      </div>
+
+      <table class="rp-grid">
+        <colgroup>
+          <col style="width:22.2%;">
+          <col style="width:22.2%;">
+          <col style="width:22.2%;">
+          <col style="width:33.4%;">
+        </colgroup>
+        <tr>
+          <td colspan="4" class="rp-proj">PROYECTO LERNA — 245 SP estimados (194 SP Producto + 51 SP Entrega) · Capacidad de referencia: 270 SP (+25 SP margen)</td>
+        </tr>
+        <tr>
+          <td colspan="2" class="rp-rel">RELEASE 1 — Base, Oferta, Descubrimiento y Créditos</td>
+          <td colspan="2" class="rp-rel">RELEASE 2 — Ciclo Transaccional, Reputación y Entrega MVP</td>
+        </tr>
+        <tr>
+          <td colspan="2" class="rp-rel-sp">113 SP estimados / 120 SP ref. · 40 ítems · Sem. 1–4</td>
+          <td colspan="2" class="rp-rel-sp">132 SP (81 Prod. + 51 Ent.) / 150 SP ref. · 35 ítems · Sem. 5–9</td>
+        </tr>
+        <tr>
+          <td class="rp-sprint">Sprint 1 (2 sem.)</td>
+          <td class="rp-sprint">Sprint 2 (2 sem.)</td>
+          <td class="rp-sprint">Sprint 3 (2 sem.)</td>
+          <td class="rp-sprint">Sprint 4 (3 sem. · Cierre)</td>
+        </tr>
+        <tr>
+          <td class="rp-sprint-sub">24/09 – 07/10<br><strong>63 SP</strong> (Ref. 60)<br>Épicas 1, 2 y 10 · 23 ítems</td>
+          <td class="rp-sprint-sub">08/10 – 21/10<br><strong>50 SP</strong> (Ref. 60)<br>Épicas 3 y 5 · 17 ítems</td>
+          <td class="rp-sprint-sub">22/10 – 04/11<br><strong>54 SP</strong> (Ref. 60)<br>Épicas 4 y 6 · 14 ítems</td>
+          <td class="rp-sprint-sub">05/11 – 26/11<br><strong>78 SP</strong> (Ref. 90)<br>Ép. 7–9 (27 SP) + 11 (51 SP) · 21 ítems</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. Capacidad y Tabla Comparativa -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Capacidad Planificada y Velocidad de Referencia</span>
+        <span class="hint">Supuestos de planificación · Pivote 1.8 = S (3 SP)</span>
+      </div>
+      <div class="cap-grid">
+        <div>
+          <ul class="sup-list">
+            <li><strong>Equipo previsto:</strong> 6 personas programando, dedicación de <strong>4 h/día hábil</strong>.</li>
+            <li><strong>Capacidad nominal (sprint estándar de 10 días):</strong> 6 × 10 × 4 = <strong>240 horas-persona</strong>.</li>
+            <li><strong>Velocidad inicial estimada:</strong> <strong>60 SP</strong> por sprint estándar (S1–S3) y <strong>90 SP</strong> en Sprint 4 (~3 semanas = 1.5× estándar).</li>
+            <li><strong>Equivalencia de talles:</strong> XS = 1 · S = 3 · M = 5 · L = 8 · XL = 13 · XXL = 20 SP.</li>
+            <li><strong>Holgura agregada:</strong> 270 SP de referencia vs. 245 SP estimados (<strong>25 SP de margen</strong>).</li>
+          </ul>
+        </div>
+        <div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Sprint</th>
+                <th class="c-center">Fechas</th>
+                <th class="c-right">Ítems</th>
+                <th class="c-right">Carga SP</th>
+                <th class="c-right">Ref. SP</th>
+                <th class="c-right">Dif.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sprint 1</strong></td>
+                <td class="c-center">24/09 – 07/10</td>
+                <td class="c-right">23</td>
+                <td class="c-right"><strong>63</strong></td>
+                <td class="c-right">60</td>
+                <td class="c-right" style="color:#b45309; font-weight:700;">+3</td>
+              </tr>
+              <tr>
+                <td><strong>Sprint 2</strong></td>
+                <td class="c-center">08/10 – 21/10</td>
+                <td class="c-right">17</td>
+                <td class="c-right"><strong>50</strong></td>
+                <td class="c-right">60</td>
+                <td class="c-right" style="color:#15803d; font-weight:700;">-10</td>
+              </tr>
+              <tr>
+                <td><strong>Sprint 3</strong></td>
+                <td class="c-center">22/10 – 04/11</td>
+                <td class="c-right">14</td>
+                <td class="c-right"><strong>54</strong></td>
+                <td class="c-right">60</td>
+                <td class="c-right" style="color:#15803d; font-weight:700;">-6</td>
+              </tr>
+              <tr>
+                <td><strong>Sprint 4</strong></td>
+                <td class="c-center">05/11 – 26/11</td>
+                <td class="c-right">21</td>
+                <td class="c-right"><strong>78</strong></td>
+                <td class="c-right">90</td>
+                <td class="c-right" style="color:#15803d; font-weight:700;">-12</td>
+              </tr>
+              <tr class="subtotal-row">
+                <td colspan="2">Total Proyecto (4 Sprints)</td>
+                <td class="c-right">75</td>
+                <td class="c-right">245</td>
+                <td class="c-right">270</td>
+                <td class="c-right" style="color:#15803d;">-25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>Criterio de resguardo ante fecha fija (MoSCoW):</strong> Los 40 ítems <em>Must-Have</em> (109 SP = 56 % del Product Backlog) quedan concentrados en los Sprints 1 a 3 y cubiertos con amplio margen. Ante una baja de velocidad real, los 6 ítems <em>Could-Have</em> (29 SP) actúan como colchón de recorte sin comprometer el MVP.
+      </div>
+    </div>
+
+    <!-- 3. Gráficos Vectoriales -->
+    <div class="charts-grid">
+      <div class="chart-panel">
+        <div class="panel-title">
+          <span>Carga Estimada vs. Velocidad de Referencia</span>
+          <span class="hint">SP por Sprint</span>
+        </div>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 380 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg">
+            <line x1="34" y1="150" x2="368" y2="150" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="34" y1="122" x2="368" y2="122" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <line x1="34" y1="94"  x2="368" y2="94"  stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <line x1="34" y1="66"  x2="368" y2="66"  stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <line x1="34" y1="38"  x2="368" y2="38"  stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <line x1="34" y1="10"  x2="368" y2="10"  stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+            <text x="28" y="153" text-anchor="end" font-size="8.5" fill="#64748b">0</text>
+            <text x="28" y="125" text-anchor="end" font-size="8.5" fill="#64748b">20</text>
+            <text x="28" y="97"  text-anchor="end" font-size="8.5" fill="#64748b">40</text>
+            <text x="28" y="69"  text-anchor="end" font-size="8.5" fill="#64748b">60</text>
+            <text x="28" y="41"  text-anchor="end" font-size="8.5" fill="#64748b">80</text>
+            <text x="28" y="13"  text-anchor="end" font-size="8.5" fill="#64748b">100</text>
+
+            <!-- Scale: 1.4px per SP -->
+            <!-- S1: Ref 60 (84px), Carga 63 (88.2px) -->
+            <rect x="48" y="66" width="24" height="84" rx="3" fill="#cbd5e1"/>
+            <text x="60" y="61" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">60</text>
+            <rect x="76" y="61.8" width="24" height="88.2" rx="3" fill="#2563eb"/>
+            <text x="88" y="57" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">63</text>
+            <text x="74" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Sprint 1</text>
+            <text x="74" y="177" text-anchor="middle" font-size="7.8" fill="#b45309">+3 SP</text>
+
+            <!-- S2: Ref 60, Carga 50 (70px) -->
+            <rect x="132" y="66" width="24" height="84" rx="3" fill="#cbd5e1"/>
+            <text x="144" y="61" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">60</text>
+            <rect x="160" y="80" width="24" height="70" rx="3" fill="#2563eb"/>
+            <text x="172" y="75" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">50</text>
+            <text x="158" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Sprint 2</text>
+            <text x="158" y="177" text-anchor="middle" font-size="7.8" fill="#15803d">-10 SP</text>
+
+            <!-- S3: Ref 60, Carga 54 (75.6px) -->
+            <rect x="216" y="66" width="24" height="84" rx="3" fill="#cbd5e1"/>
+            <text x="228" y="61" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">60</text>
+            <rect x="244" y="74.4" width="24" height="75.6" rx="3" fill="#2563eb"/>
+            <text x="256" y="69" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">54</text>
+            <text x="242" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Sprint 3</text>
+            <text x="242" y="177" text-anchor="middle" font-size="7.8" fill="#15803d">-6 SP</text>
+
+            <!-- S4: Ref 90 (126px), Carga 78 = 27 Prod (37.8px) + 51 Ent (71.4px) -->
+            <rect x="300" y="24" width="24" height="126" rx="3" fill="#cbd5e1"/>
+            <text x="312" y="19" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">90</text>
+            <rect x="328" y="112.2" width="24" height="37.8" rx="2" fill="#2563eb"/>
+            <rect x="328" y="40.8" width="24" height="71.4" rx="2" fill="#7c3aed"/>
+            <text x="340" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4c1d95">78</text>
+            <text x="326" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Sprint 4</text>
+            <text x="326" y="177" text-anchor="middle" font-size="7.8" fill="#15803d">-12 SP</text>
+          </svg>
+        </div>
+        <div class="chart-legend">
+          <span class="cl-item"><span class="cl-dot" style="background:#cbd5e1;"></span>Ref. Velocidad</span>
+          <span class="cl-item"><span class="cl-dot" style="background:#2563eb;"></span>Producto (194 SP)</span>
+          <span class="cl-item"><span class="cl-dot" style="background:#7c3aed;"></span>Entrega (51 SP)</span>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="panel-title">
+          <span>Curva Burn-up Acumulada del Release</span>
+          <span class="hint">Planificado vs. Capacidad</span>
+        </div>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 380 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg">
+            <!-- Y scale: 0..300 => y=150..15 (0.45px per SP) -->
+            <line x1="36" y1="150" x2="364" y2="150" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="36" y1="105" x2="364" y2="105" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <line x1="36" y1="60"  x2="364" y2="60"  stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <line x1="36" y1="15"  x2="364" y2="15"  stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+            <!-- Hito R1 -->
+            <line x1="198" y1="18" x2="198" y2="150" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="198" y="13" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0369a1">Hito R1 (21/10)</text>
+
+            <text x="30" y="153" text-anchor="end" font-size="8.5" fill="#64748b">0</text>
+            <text x="30" y="108" text-anchor="end" font-size="8.5" fill="#64748b">100</text>
+            <text x="30" y="63"  text-anchor="end" font-size="8.5" fill="#64748b">200</text>
+            <text x="30" y="18"  text-anchor="end" font-size="8.5" fill="#64748b">300</text>
+
+            <!-- Target 245 SP => 150 - 245*0.45 = 39.75 -->
+            <line x1="36" y1="39.8" x2="364" y2="39.8" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="4,3"/>
+            <text x="42" y="35.5" font-size="7.6" font-weight="700" fill="#0f172a">Alcance total: 245 SP</text>
+
+            <!-- Ref capacity: S0=42, S1=120, S2=198, S3=276, S4=354 -->
+            <!-- Values: 0(150), 60(123), 120(96), 180(69), 270(28.5) -->
+            <polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"
+              points="42,150 120,123 198,96 276,69 354,28.5"/>
+            <circle cx="120" cy="123" r="3" fill="#94a3b8"/>
+            <circle cx="198" cy="96"  r="3" fill="#94a3b8"/>
+            <circle cx="276" cy="69"  r="3" fill="#94a3b8"/>
+            <circle cx="354" cy="28.5" r="3.5" fill="#64748b"/>
+            <text x="352" y="22.5" text-anchor="end" font-size="8" font-weight="700" fill="#64748b">Ref. 270</text>
+
+            <!-- Planned cumulative: 0(150), 63(121.65), 113(99.15), 167(74.85), 245(39.75) -->
+            <polyline fill="none" stroke="#1d4ed8" stroke-width="2.5"
+              points="42,150 120,121.7 198,99.2 276,74.9 354,39.8"/>
+            <circle cx="42"  cy="150"   r="3" fill="#1d4ed8"/>
+            <circle cx="120" cy="121.7" r="3.5" fill="#1d4ed8"/>
+            <circle cx="198" cy="99.2"  r="3.5" fill="#1d4ed8"/>
+            <circle cx="276" cy="74.9"  r="3.5" fill="#1d4ed8"/>
+            <circle cx="354" cy="39.8"  r="4" fill="#1e3a8a"/>
+
+            <text x="120" y="136" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">63</text>
+            <text x="198" y="114" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">113</text>
+            <text x="276" y="89"  text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">167</text>
+            <text x="348" y="54"  text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">245</text>
+
+            <text x="42"  y="166" text-anchor="middle" font-size="8.2" fill="#475569">Inicio</text>
+            <text x="42"  y="176" text-anchor="middle" font-size="7.2" fill="#64748b">24/09</text>
+            <text x="120" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">S1</text>
+            <text x="120" y="176" text-anchor="middle" font-size="7.2" fill="#64748b">07/10</text>
+            <text x="198" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">S2</text>
+            <text x="198" y="176" text-anchor="middle" font-size="7.2" fill="#64748b">21/10</text>
+            <text x="276" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">S3</text>
+            <text x="276" y="176" text-anchor="middle" font-size="7.2" fill="#64748b">04/11</text>
+            <text x="354" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">S4</text>
+            <text x="354" y="176" text-anchor="middle" font-size="7.2" fill="#64748b">26/11</text>
+          </svg>
+        </div>
+        <div class="chart-legend">
+          <span class="cl-item"><span class="cl-dot" style="background:#1d4ed8;"></span>Planificado (245 SP)</span>
+          <span class="cl-item"><span class="cl-dot" style="background:#94a3b8;"></span>Capacidad Ref. (270 SP)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-link muted">Inicio</span>
+    <span>Detalle de Sprints y Release Planning · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 1 de 2</span>
+      <a class="footer-link" href="#p-2">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOJA 2: DETALLE EJECUTIVO DE LOS 4 SPRINTS ==================== -->
+<section class="page" id="p-2">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle Ejecutivo por Sprint (Sprints 1 a 4)</h1>
+      <div class="subtitle">Lerna · Metas, incrementos demostrables, épicas comprometidas, composición MoSCoW y dependencias</div>
+    </div>
+    <div class="header-pill">4 Sprints · 75 Ítems · 245 SP</div>
+  </div>
+
+  <div class="content">
+    <div class="sprints-stack">
+
+      <!-- SPRINT 1 -->
+      <article class="sprint-card">
+        <div class="sc-head s1">
+          <div class="sc-head-left">
+            <div class="sc-title">Sprint 1 — Base Web, Usuarios, Perfiles y Publicaciones</div>
+            <div class="sc-dates">Release 1 · 24 de septiembre al 7 de octubre de 2026 (2 semanas · 10 días hábiles)</div>
+          </div>
+          <div class="sc-metrics">
+            <span class="sc-pill">23 ítems</span>
+            <span class="sc-pill">63 SP / Ref. 60 (+3)</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-goal">
+            <strong>Sprint Goal e Incremento (Review):</strong> Dejar la aplicación web operativa (servidor, base de datos y navegación) permitiendo registrarse, autenticarse, configurar perfil, conocimientos y disponibilidad horaria, y crear/gestionar publicaciones validadas.
+          </div>
+          <div class="sc-cols">
+            <div>
+              <div class="sc-col-lbl">Épicas comprometidas</div>
+              <ul class="epic-list">
+                <li><span>1. Sistema de usuarios y perfiles (10 ítems)</span><span class="ep-sp">32 SP</span></li>
+                <li><span>2. Sistema de publicaciones (6 ítems)</span><span class="ep-sp">16 SP</span></li>
+                <li><span>10. Aplicación web integrada (7 ítems)</span><span class="ep-sp">15 SP</span></li>
+              </ul>
+            </div>
+            <div>
+              <div class="sc-col-lbl">Composición MoSCoW y Foco</div>
+              <div class="moscow-row">
+                <span class="m-badge m-must">19 Must (53 SP)</span>
+                <span class="m-badge m-should">4 Should (10 SP)</span>
+              </div>
+              <div class="sc-notes">
+                Concentra la infraestructura base y la historia pivote <strong>1.8</strong> (S = 3 SP). El leve desvío de +3 SP se compensa con la holgura planificada en el Sprint 2 (-10 SP).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPRINT 2 -->
+      <article class="sprint-card">
+        <div class="sc-head s2">
+          <div class="sc-head-left">
+            <div class="sc-title">Sprint 2 — Búsqueda, Descubrimiento y Créditos Virtuales</div>
+            <div class="sc-dates">Cierre Release 1 · 8 al 21 de octubre de 2026 (2 semanas · 10 días hábiles)</div>
+          </div>
+          <div class="sc-metrics">
+            <span class="sc-pill">17 ítems</span>
+            <span class="sc-pill">50 SP / Ref. 60 (-10)</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-goal">
+            <strong>Sprint Goal e Incremento (Hito R1):</strong> Habilitar la exploración completa del catálogo (búsqueda, filtros por categoría, nivel, modalidad, horarios y compatibilidad, paginación y recomendaciones) y poner en marcha la billetera y el motor interno de créditos.
+          </div>
+          <div class="sc-cols">
+            <div>
+              <div class="sc-col-lbl">Épicas comprometidas</div>
+              <ul class="epic-list">
+                <li><span>3. Búsqueda y descubrimiento de clases (10 ítems)</span><span class="ep-sp">31 SP</span></li>
+                <li><span>5. Sistema de créditos virtuales (7 ítems)</span><span class="ep-sp">19 SP</span></li>
+              </ul>
+            </div>
+            <div>
+              <div class="sc-col-lbl">Composición MoSCoW y Dependencias</div>
+              <div class="moscow-row">
+                <span class="m-badge m-must">12 Must (28 SP)</span>
+                <span class="m-badge m-should">4 Should (14 SP)</span>
+                <span class="m-badge m-could">1 Could (8 SP)</span>
+              </div>
+              <div class="sc-notes">
+                Consume disponibilidad (1.10) e intereses (1.9) del Sprint 1. Las reglas de reserva/liberación/transferencia (5.3–5.5) quedan listas para acoplarse a las sesiones en Sprint 3. Margen opcional: <strong>3.10</strong> (8 SP).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPRINT 3 -->
+      <article class="sprint-card">
+        <div class="sc-head s3">
+          <div class="sc-head-left">
+            <div class="sc-title">Sprint 3 — Solicitudes, Sesiones, Mensajería e Historial</div>
+            <div class="sc-dates">Release 2 · 22 de octubre al 4 de noviembre de 2026 (2 semanas · 10 días hábiles)</div>
+          </div>
+          <div class="sc-metrics">
+            <span class="sc-pill">14 ítems</span>
+            <span class="sc-pill">54 SP / Ref. 60 (-6)</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-goal">
+            <strong>Sprint Goal e Incremento (Review):</strong> Cerrar el flujo transaccional central de Lerna integrado con créditos: envío, aceptación, rechazo y cancelación de solicitudes, agenda de sesiones, cancelación con condiciones, mensajería e historial de intercambios.
+          </div>
+          <div class="sc-cols">
+            <div>
+              <div class="sc-col-lbl">Épicas comprometidas</div>
+              <ul class="epic-list">
+                <li><span>4. Sistema de solicitudes y sesiones (11 ítems)</span><span class="ep-sp">49 SP</span></li>
+                <li><span>6. Sistema de historial (3 ítems)</span><span class="ep-sp">5 SP</span></li>
+              </ul>
+            </div>
+            <div>
+              <div class="sc-col-lbl">Composición MoSCoW y Gestión de Riesgo</div>
+              <div class="moscow-row">
+                <span class="m-badge m-must">9 Must (28 SP)</span>
+                <span class="m-badge m-should">3 Should (12 SP)</span>
+                <span class="m-badge m-could">2 Could (14 SP)</span>
+              </div>
+              <div class="sc-notes">
+                Cierra el 100 % de los ítems <em>Must-Have</em> del MVP. Aceptación (4.4) y cancelación (4.10) integran el motor de créditos de Sprint 2. La mensajería <strong>4.11</strong> (XL · 13 SP, <em>Could</em>) ofrece colchón de alcance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPRINT 4 -->
+      <article class="sprint-card">
+        <div class="sc-head s4">
+          <div class="sc-head-left">
+            <div class="sc-title">Sprint 4 — Reputación, Notificaciones, Administración y Entrega MVP</div>
+            <div class="sc-dates">Cierre Release 2 / MVP · 5 al 26 de noviembre de 2026 (~3 semanas · Sprint extendido)</div>
+          </div>
+          <div class="sc-metrics">
+            <span class="sc-pill">21 ítems (11 Prod. + 10 Ent.)</span>
+            <span class="sc-pill">78 SP / Ref. 90 (-12)</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-goal">
+            <strong>Sprint Goal e Incremento (Hito R2 — MVP Final):</strong> Completar confianza comunitaria y operación (calificaciones, notificaciones in-app/email y moderación admin) y ejecutar pruebas integrales, documentación, manuales, retrospectiva y demo final.
+          </div>
+          <div class="sc-cols">
+            <div>
+              <div class="sc-col-lbl">Épicas comprometidas</div>
+              <ul class="epic-list">
+                <li><span>7. Calificaciones (5) · 8. Notificaciones (4) · 9. Admin (2)</span><span class="ep-sp">27 SP</span></li>
+                <li><span>11. Entrega: Pruebas (25) · Doc. (13) · Demo (5) · Man. (5) · Retro (3)</span><span class="ep-sp">51 SP</span></li>
+              </ul>
+            </div>
+            <div>
+              <div class="sc-col-lbl">Composición MoSCoW y Cierre</div>
+              <div class="moscow-row">
+                <span class="m-badge m-should">8 Should (20 SP)</span>
+                <span class="m-badge m-could">3 Could (7 SP)</span>
+                <span class="m-badge m-ent">10 Entrega (51 SP)</span>
+              </div>
+              <div class="sc-notes">
+                Sin ítems <em>Must-Have</em> pendientes de producto: la capacidad extendida de 90 SP deja 12 SP de resguardo para estabilización, corrección de defectos de pruebas y preparación del coloquio.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-1">‹ Anterior</a>
+    <span>Detalle de Sprints y Release Planning · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 2 de 2</span>
+      <span class="footer-link muted">Fin</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle de User Stories — Lerna</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+      font-size: 10px;
+      line-height: 1.32;
+    }
+
+    @media print {
+      html, body { background: #ffffff; }
+      .page { margin: 0 !important; box-shadow: none !important; }
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      margin: 12px auto;
+      padding: 9mm 11mm 8mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .title-block h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.25px;
+      line-height: 1.15;
+    }
+
+    .title-block .subtitle {
+      font-size: 8.6px;
+      color: #64748b;
+      margin-top: 1.5px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 8.2px;
+      color: #334155;
+      padding-top: 2px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2.5px;
+      display: inline-block;
+    }
+
+    .sw-must { background: #1e3a8a; }
+    .sw-should { background: #0d9488; }
+    .sw-could { background: #d97706; }
+
+    /* Content */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7.5px;
+      overflow: hidden;
+    }
+
+    /* Intro box */
+    .intro-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 7.5px 10px;
+    }
+
+    .intro-title {
+      font-size: 9.2px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2.5px;
+    }
+
+    .intro-text {
+      font-size: 8.2px;
+      color: #334155;
+      line-height: 1.38;
+    }
+
+    /* Epic Banner */
+    .epic-banner {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .epic-banner.cont {
+      background: #334155;
+      padding: 4.5px 10px;
+    }
+
+    .epic-name {
+      font-size: 9.6px;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+    }
+
+    .cont-tag {
+      font-weight: 400;
+      font-size: 8.4px;
+      color: #cbd5e1;
+      margin-left: 4px;
+    }
+
+    .epic-meta {
+      font-size: 8px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255,255,255,0.12);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Story Card */
+    .story-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #ffffff;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .st-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 4.5px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .st-title {
+      font-size: 9.8px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.24;
+      flex: 1;
+    }
+
+    .st-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .st-narrative {
+      background: #f8fafc;
+      border-left: 2.5px solid #94a3b8;
+      padding: 5px 8px;
+      font-size: 8.9px;
+      font-style: italic;
+      color: #1e293b;
+      line-height: 1.32;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .st-ac-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .st-ac-label {
+      font-size: 7.9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: #475569;
+    }
+
+    .st-ac-list {
+      margin-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .st-ac-list li {
+      font-size: 8.6px;
+      color: #1e293b;
+      line-height: 1.33;
+    }
+
+    .st-note {
+      font-size: 8.1px;
+      color: #475569;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 4px;
+      padding: 3.5px 7.5px;
+      line-height: 1.28;
+    }
+
+    /* Badges */
+    .m-badge {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 7.2px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .m-must   { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .m-should { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .m-could  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    .t-badge {
+      display: inline-block;
+      min-width: 22px;
+      text-align: center;
+      font-size: 7.4px;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 4.5px;
+      color: #0f172a;
+    }
+
+    .sp-badge {
+      display: inline-block;
+      padding: 1.5px 5.5px;
+      border-radius: 4px;
+      font-size: 7.2px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .s1 { background: #dcfce7; color: #166534; }
+    .s2 { background: #dbeafe; color: #1e40af; }
+    .s3 { background: #fef3c7; color: #92400e; }
+    .s4 { background: #f3e8ff; color: #6b21a8; }
+
+    .piv-badge {
+      display: inline-block;
+      margin-left: 4px;
+      background: #fef08a;
+      color: #854d0e;
+      border: 1px solid #eab308;
+      font-size: 7px;
+      font-weight: 700;
+      padding: 0.5px 5px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    /* Footer */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 5px;
+      margin-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.2px;
+      color: #64748b;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .footer-link.muted {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<section class="page" id="p-1">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="intro-box">
+                <div class="intro-title">Criterio de especificación (52 Historias de Usuario · Épicas 1 a 9)</div>
+                <div class="intro-text">
+                  Cada ficha documenta <strong>ID y título</strong>, <strong>narrativa</strong> (<em>Como / Quiero / Para</em>), <strong>prioridad MoSCoW</strong>, <strong>talle de estimación</strong>, <strong>sprint asignado</strong> y <strong>criterios de aceptación verificables</strong> (escenario principal en formato <em>Gherkin</em> y validación de borde), siguiendo los principios <strong>INVEST</strong> y el modelo de las <strong>3 C</strong> (<em>Card, Conversation, Confirmation</em>).
+                </div>
+              </div>
+            
+              <div class="epic-banner">
+                <span class="epic-name">1 · Sistema de usuarios y perfiles</span>
+                <span class="epic-meta">10 Historias · Sprint 1</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.1</strong> - Registrarme en la plataforma ingresando mis datos personales </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero registrarme en la plataforma ingresando mis datos personales para crear una cuenta y comenzar a utilizar Lerna.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> soy un visitante sin cuenta en el formulario de registro, <b>cuando</b> ingreso datos personales válidos, correo electrónico único y contraseña que cumpla los requisitos mínimos, <b>entonces</b> el sistema crea mi cuenta y me permite acceder a Lerna.</li><li>Si el correo ya se encuentra registrado o falta algún campo obligatorio, el sistema rechaza el registro y muestra un mensaje claro indicando qué dato corregir.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Al crearse la cuenta se habilita el acceso con el rol estándar Usuario y se asigna el saldo inicial de créditos.</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.2</strong> - Iniciar sesión con mi correo electrónico y contraseña </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario registrado, quiero iniciar sesión con mi correo electrónico y contraseña para acceder a mi cuenta.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo una cuenta registrada, <b>cuando</b> ingreso mi correo electrónico y contraseña correctos en la pantalla de acceso, <b>entonces</b> el sistema autentica mi identidad y me redirige a mi sesión activa.</li><li>Si el correo o la contraseña son incorrectos, el sistema impide el acceso y muestra un mensaje genérico de credenciales inválidas sin revelar qué campo falló.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.3</strong> - Cerrar sesión </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario autenticado, quiero cerrar sesión para finalizar mi acceso a la plataforma y proteger mi cuenta.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo una sesión iniciada en la plataforma, <b>cuando</b> selecciono la opción de cerrar sesión, <b>entonces</b> la sesión finaliza de inmediato y soy redirigido a la vista pública.</li><li>Tras cerrar sesión, cualquier intento de acceder a secciones privadas requiere volver a iniciar sesión.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.4</strong> - Solicitar la recuperación de mi contraseña mediante mi correo electrónico </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero solicitar la recuperación de mi contraseña mediante mi correo electrónico para recuperar el acceso a mi cuenta si la olvidé.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> olvidé mi contraseña, <b>cuando</b> ingreso mi correo electrónico en el formulario de recuperación, <b>entonces</b> el sistema genera un enlace temporal de restablecimiento y lo envía a esa dirección.</li><li>Por seguridad, el sistema muestra una confirmación neutra tras el envío sin exponer si el correo existe o no en la plataforma.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-link muted">Inicio</span>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 1 de 12</span>
+      <a class="footer-link" href="#p-2">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-2">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">1 · Sistema de usuarios y perfiles <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 1</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.5</strong> - Establecer una nueva contraseña mediante el enlace de recuperación recibido </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero establecer una nueva contraseña mediante el enlace de recuperación recibido para volver a acceder a mi cuenta.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> accedo desde un enlace de recuperación válido y vigente, <b>cuando</b> ingreso y confirmo una nueva contraseña que cumpla los criterios mínimos, <b>entonces</b> mi contraseña se actualiza y puedo iniciar sesión con ella.</li><li>Si el enlace está vencido, ya fue utilizado o las contraseñas no coinciden, el sistema impide el cambio y solicita generar una nueva recuperación.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.6</strong> - Visualizar mi perfil </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero visualizar mi perfil para consultar mi información personal y los conocimientos asociados a mi cuenta.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> inicié sesión en Lerna, <b>cuando</b> ingreso a la sección de mi perfil, <b>entonces</b> visualizo mis datos personales, imagen de perfil, conocimientos que enseño, conocimientos que deseo aprender y disponibilidad horaria.</li><li>Si aún no completé alguna sección opcional (por ejemplo, foto o intereses), la vista muestra un estado vacío claro con acceso directo a editarla.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.7</strong> - Modificar mi información personal y mi imagen de perfil </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero modificar mi información personal y mi imagen de perfil para mantener mis datos actualizados.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy en la edición de mi perfil, <b>cuando</b> actualizo mis datos personales o cargo una nueva imagen de perfil válida y guardo los cambios, <b>entonces</b> la información actualizada persiste y se refleja de inmediato.</li><li>Si la imagen supera el tamaño permitido, tiene un formato no soportado o hay campos obligatorios vacíos, el sistema muestra una validación y conserva los datos anteriores.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.8</strong> - Seleccionar y modificar los conocimientos que puedo enseñar, indicando mi nivel de conocimiento <span class="piv-badge">★ Pivote</span></div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero seleccionar y modificar los conocimientos que puedo enseñar, indicando mi nivel de conocimiento, para que otros usuarios puedan conocer qué puedo enseñar.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> edito mis conocimientos en el perfil, <b>cuando</b> selecciono uno o más temas que puedo enseñar asignando mi nivel de conocimiento y guardo, <b>entonces</b> quedan registrados y visibles en mi perfil.</li><li>Puedo modificar el nivel o quitar un conocimiento previamente agregado; no se permite guardar un conocimiento para enseñar sin indicar su nivel.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> ★ Historia pivote de estimación del proyecto (Talle S = 3 SP).</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.9</strong> - Seleccionar y modificar los conocimientos que deseo aprender, indicando mi nivel de conocimiento actual y el nivel que deseo alcanzar </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero seleccionar y modificar los conocimientos que deseo aprender, indicando mi nivel de conocimiento actual y el nivel que deseo alcanzar, para encontrar usuarios que puedan enseñármelos.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> edito mis intereses de aprendizaje, <b>cuando</b> selecciono un conocimiento indicando mi nivel actual y el nivel que deseo alcanzar, <b>entonces</b> el sistema guarda esa preferencia para personalizar mi experiencia.</li><li>El sistema valida que ambos niveles estén informados y que el nivel deseado sea coherente con el nivel actual (igual o superior según la escala definida).</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Insumo funcional para las recomendaciones de clases (3.10).</div>
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-1">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 2 de 12</span>
+      <a class="footer-link" href="#p-3">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-3">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">1 · Sistema de usuarios y perfiles <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 1</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>1.10</strong> - Indicar mis días y horarios disponibles </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero indicar mis días y horarios disponibles para que el sistema pueda encontrar coincidencias con publicaciones de clases de otros usuarios.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> configuro mi disponibilidad horaria, <b>cuando</b> selecciono días de la semana y franjas horarias válidas y guardo, <b>entonces</b> mi agenda disponible queda registrada en mi perfil.</li><li>Si ingreso una hora de fin anterior o igual a la hora de inicio, o franjas superpuestas en el mismo día, el sistema advierte el error y evita guardar datos inconsistentes.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Insumo funcional para el filtro de compatibilidad horaria (3.6).</div>
+      </article>
+    
+              <div class="epic-banner">
+                <span class="epic-name">2 · Sistema de publicaciones</span>
+                <span class="epic-meta">5 Historias · Sprint 1</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>2.1</strong> - Crear una publicación </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero crear una publicación para ofrecer un conocimiento que puedo enseñar a otros usuarios.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> soy un usuario autenticado, <b>cuando</b> completo el flujo de nueva publicación con un conocimiento que puedo enseñar y confirmo el envío, <b>entonces</b> la publicación queda creada y asociada a mi cuenta.</li><li>Un usuario no autenticado no puede acceder a la creación de publicaciones y es redirigido al inicio de sesión.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Se coordina con los campos detallados de 2.2 y la validación de contenido de 2.6.</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>2.2</strong> - Definir la descripción, categoría, nivel, modalidad, duración y valor en créditos de mi publicación </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero definir la descripción, categoría, nivel, modalidad, duración y valor en créditos de mi publicación para informar las características de la clase que ofrezco.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy creando o editando una publicación, <b>cuando</b> completo descripción, categoría, nivel, modalidad, duración y valor en créditos con valores válidos, <b>entonces</b> todos esos atributos quedan guardados y visibles en la ficha de la clase.</li><li>Si falta algún campo obligatorio o el valor en créditos o duración es inválido (menor o igual a cero), el sistema bloquea el envío y señala los campos a corregir.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>2.3</strong> - Visualizar mis publicaciones </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero visualizar mis publicaciones para consultar las clases que estoy ofreciendo en la plataforma.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> publiqué una o más clases, <b>cuando</b> ingreso a la sección de mis publicaciones, <b>entonces</b> visualizo el listado completo únicamente de mis propias publicaciones con su información resumida.</li><li>Si todavía no tengo publicaciones creadas, el sistema muestra un estado vacío claro con un acceso directo para crear la primera.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-2">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 3 de 12</span>
+      <a class="footer-link" href="#p-4">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-4">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">2 · Sistema de publicaciones <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 1</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>2.4</strong> - Modificar la información de mis publicaciones </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero modificar la información de mis publicaciones para mantener actualizadas las características de las clases que ofrezco.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> soy el propietario de una publicación, <b>cuando</b> modifico cualquiera de sus atributos permitidos y guardo, <b>entonces</b> los cambios se reflejan en el catálogo y en el detalle de la clase.</li><li>Ningún usuario puede editar una publicación perteneciente a otra cuenta; ante ese intento el sistema rechaza la operación.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>2.5</strong> - Eliminar mis publicaciones </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s1">S1</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero eliminar mis publicaciones para dejar de ofrecer una clase en la plataforma.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> visualizo mis publicaciones, <b>cuando</b> elijo eliminar una de ellas y confirmo la acción, <b>entonces</b> la publicación deja de mostrarse en mi listado y en las búsquedas públicas.</li><li>Solo el propietario puede eliminar su publicación; antes de confirmar, el sistema solicita confirmación explícita para evitar borrados accidentales.</li></ul>
+        </div>
+        
+      </article>
+    
+              <div class="epic-banner">
+                <span class="epic-name">3 · Sistema de búsqueda y descubrimiento de clases</span>
+                <span class="epic-meta">10 Historias · Sprint 2</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.1</strong> - Buscar publicaciones por nombre o término </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero buscar publicaciones por nombre o término para encontrar clases relacionadas con los conocimientos que deseo aprender.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy en el catálogo de clases, <b>cuando</b> ingreso un nombre o término en el buscador y ejecuto la consulta, <b>entonces</b> se muestran las publicaciones cuyo título o descripción coincidan con el término buscado.</li><li>Si no existen coincidencias para el término ingresado, el sistema muestra un mensaje informativo sin errores y permite limpiar la búsqueda fácilmente.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.2</strong> - Filtrar las publicaciones por categoría y subcategoría </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero filtrar las publicaciones por categoría y subcategoría para encontrar clases de áreas específicas.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> navego el catálogo, <b>cuando</b> selecciono una categoría (y opcionalmente una subcategoría), <b>entonces</b> los resultados se acotan exclusivamente a publicaciones clasificadas en esa área.</li><li>Al cambiar la categoría principal, las subcategorías disponibles se actualizan en consecuencia y al limpiar el filtro se restaura el listado completo.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.3</strong> - Filtrar las publicaciones por nivel </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero filtrar las publicaciones por nivel para encontrar clases que correspondan al nivel que busco.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy buscando clases, <b>cuando</b> selecciono un nivel específico en el filtro, <b>entonces</b> solo se muestran publicaciones que correspondan a ese nivel.</li><li>El filtro de nivel puede combinarse con el término de búsqueda y con los demás filtros activos sin perder los criterios previos.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-3">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 4 de 12</span>
+      <a class="footer-link" href="#p-5">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-5">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">3 · Sistema de búsqueda y descubrimiento de clases <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 2</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.4</strong> - Filtrar las publicaciones por modalidad </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero filtrar las publicaciones por modalidad para encontrar clases que se adapten a la modalidad que prefiero.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy explorando el catálogo, <b>cuando</b> selecciono una modalidad (por ejemplo, virtual o presencial), <b>entonces</b> el listado muestra únicamente publicaciones que ofrezcan esa modalidad.</li><li>Al desactivar el filtro de modalidad, vuelven a listarse publicaciones de todas las modalidades manteniendo el resto de los filtros aplicados.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.5</strong> - Filtrar las publicaciones por días y rango horario </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero filtrar las publicaciones por días y rango horario para encontrar clases que coincidan con los momentos en los que puedo asistir.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> quiero clases en momentos puntuales, <b>cuando</b> selecciono uno o más días y un rango horario en los filtros, <b>entonces</b> solo aparecen publicaciones con disponibilidad que coincida con ese intervalo.</li><li>Si el rango horario ingresado es inválido (hora de inicio posterior a hora de fin), el sistema muestra un mensaje de validación sin romper la vista.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.6</strong> - Filtrar las publicaciones según su compatibilidad horaria </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero filtrar las publicaciones según su compatibilidad horaria para encontrar clases cuyos horarios coincidan con mi disponibilidad.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo días y horarios cargados en mi perfil, <b>cuando</b> activo el filtro de compatibilidad horaria, <b>entonces</b> el sistema muestra únicamente publicaciones cuyos horarios disponibles se superponen con mi disponibilidad.</li><li>Si aún no configuré mi disponibilidad horaria, el sistema informa que debo completarla en mi perfil para utilizar este filtro.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Depende de la disponibilidad horaria registrada en 1.10.</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.7</strong> - Visualizar las publicaciones que coinciden con mi búsqueda y filtros </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero visualizar las publicaciones que coinciden con mi búsqueda y filtros para conocer las clases disponibles.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> aplico una búsqueda o combinación de filtros, <b>cuando</b> el sistema devuelve resultados, <b>entonces</b> cada publicación se presenta con sus datos clave (título, categoría, nivel, modalidad, créditos y docente).</li><li>La vista gestiona correctamente los estados de carga, listado vacío y error de consulta ofreciendo una acción clara al usuario.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.8</strong> - Consultar la información detallada de una publicación </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar la información detallada de una publicación para conocer las características de la clase antes de solicitarla.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> selecciono una publicación del catálogo, <b>cuando</b> abro su vista de detalle, <b>entonces</b> consulto su descripción completa, nivel, modalidad, duración, valor en créditos, horarios disponibles y datos públicos del docente.</li><li>Si la publicación ya no existe o fue eliminada, el sistema informa la situación y permite volver al catálogo.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-4">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 5 de 12</span>
+      <a class="footer-link" href="#p-6">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-6">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">3 · Sistema de búsqueda y descubrimiento de clases <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 2</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.9</strong> - Navegar por los resultados de búsqueda mediante páginas </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero navegar por los resultados de búsqueda mediante páginas para consultar las publicaciones disponibles.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> la cantidad de resultados supera el límite por página, <b>cuando</b> avanzo o retrocedo usando los controles de paginación, <b>entonces</b> se muestran los resultados de la página elegida conservando la búsqueda y todos los filtros activos.</li><li>Al modificar un término de búsqueda o filtro, la paginación se reinicia automáticamente a la página 1.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>3.10</strong> - Visualizar publicaciones de clases recomendadas según mis conocimientos e intereses </div>
+          <div class="st-badges">
+            <span class="m-badge m-could">Could-Have</span>
+            <span class="t-badge">L</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero visualizar publicaciones de clases recomendadas según mis conocimientos e intereses para descubrir oportunidades de aprendizaje.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo conocimientos e intereses de aprendizaje cargados en mi perfil, <b>cuando</b> accedo a la sección de clases recomendadas, <b>entonces</b> el sistema presenta publicaciones afines a lo que deseo aprender y compatibles con mi perfil.</li><li>Si todavía no cargué intereses en mi perfil o no hay coincidencias directas, el sistema muestra una sugerencia alternativa o invita a completar los intereses.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Depende de los intereses registrados en 1.9; criterios de ranking ajustables según evolución del producto.</div>
+      </article>
+    
+              <div class="epic-banner">
+                <span class="epic-name">4 · Sistema de solicitudes y sesiones</span>
+                <span class="epic-meta">11 Historias · Sprint 3</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.1</strong> - Enviar una solicitud </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero enviar una solicitud para recibir una clase de otro usuario y coordinar un intercambio.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> consulto una publicación de otro usuario y cuento con saldo suficiente, <b>cuando</b> envío una solicitud de clase, <b>entonces</b> la solicitud queda registrada en estado pendiente y visible tanto para mí como para el docente.</li><li>El sistema impide enviarme solicitudes a mis propias publicaciones o enviar solicitudes si no cuento con créditos disponibles suficientes.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Integra la selección de horario disponible definida en 4.2.</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.2</strong> - Seleccionar uno de los horarios disponibles de la publicación al solicitar una clase </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero seleccionar uno de los horarios disponibles de la publicación al solicitar una clase para elegir cuándo realizar la sesión.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy por solicitar una clase, <b>cuando</b> visualizo los horarios disponibles de la publicación y elijo uno, <b>entonces</b> la solicitud queda asociada a esa fecha y franja horaria específica.</li><li>No se permite enviar la solicitud sin elegir un horario ni seleccionar un horario que ya no se encuentre disponible.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-5">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 6 de 12</span>
+      <a class="footer-link" href="#p-7">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-7">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">4 · Sistema de solicitudes y sesiones <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 3</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.3</strong> - Consultar las solicitudes pendientes que recibí </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar las solicitudes pendientes que recibí para conocer quiénes quieren tomar mis clases.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> otros usuarios solicitaron tomar mis clases, <b>cuando</b> accedo al listado de solicitudes recibidas pendientes, <b>entonces</b> visualizo solicitante, clase, horario propuesto, créditos involucrados y acciones para aceptar o rechazar.</li><li>Solo se listan solicitudes dirigidas al usuario autenticado que permanezcan en estado pendiente.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.4</strong> - Aceptar una solicitud recibida </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">L</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero aceptar una solicitud recibida para confirmar la realización de una sesión.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo una solicitud recibida pendiente, <b>cuando</b> selecciono aceptarla, <b>entonces</b> su estado cambia a aceptada, se confirma la sesión en la agenda de ambos participantes y se reservan los créditos correspondientes.</li><li>Solo el propietario de la publicación puede aceptar la solicitud; si la solicitud ya fue cancelada, rechazada o el horario dejó de estar disponible, el sistema rechaza la operación.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Coordina la reserva automática de créditos (tarea de sistema 5.3).</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.5</strong> - Rechazar una solicitud recibida </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero rechazar una solicitud recibida para no realizar el intercambio propuesto.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo una solicitud recibida pendiente, <b>cuando</b> selecciono rechazarla, <b>entonces</b> la solicitud pasa a estado rechazada, no se agenda ninguna sesión y ambos usuarios ven el estado actualizado.</li><li>Una solicitud ya aceptada o cancelada no puede ser rechazada desde esta acción.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.6</strong> - Consultar las solicitudes que envié y que todavía están pendientes </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar las solicitudes que envié y que todavía están pendientes para conocer cuáles esperan una respuesta.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> envié una o más solicitudes de clase que aún no fueron respondidas, <b>cuando</b> consulto mis solicitudes enviadas pendientes, <b>entonces</b> veo el detalle de cada solicitud (clase, docente, horario propuesto y estado pendiente).</li><li>Apenas una solicitud es aceptada, rechazada o cancelada, deja de figurar como pendiente.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.7</strong> - Cancelar una solicitud enviada que todavía está pendiente </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero cancelar una solicitud enviada que todavía está pendiente para dejar sin efecto el intercambio solicitado.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> envié una solicitud que todavía está pendiente, <b>cuando</b> selecciono cancelarla y confirmo, <b>entonces</b> la solicitud queda cancelada y deja de aparecer como pendiente para el docente.</li><li>Solo el usuario que envió la solicitud puede cancelarla mientras permanezca en estado pendiente.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-6">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 7 de 12</span>
+      <a class="footer-link" href="#p-8">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-8">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">4 · Sistema de solicitudes y sesiones <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 3</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.8</strong> - Consultar las sesiones aceptadas en mi agenda </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar las sesiones aceptadas en mi agenda para organizar los intercambios que tengo programados.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo intercambios confirmados, <b>cuando</b> ingreso a mi agenda, <b>entonces</b> visualizo todas mis sesiones aceptadas ordenadas cronológicamente, indicando fecha, horario, clase y con quién se realiza.</li><li>La agenda distingue claramente si participo como docente o como alumno en cada encuentro.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.9</strong> - Consultar los detalles de una sesión de mi agenda </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar los detalles de una sesión de mi agenda para conocer la información del intercambio acordado.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> selecciono una sesión de mi agenda, <b>cuando</b> abro su vista de detalle, <b>entonces</b> consulto clase, modalidad, fecha y horario acordado, créditos involucrados, datos del otro participante y acciones disponibles.</li><li>Solo los dos participantes de la sesión pueden acceder a su detalle; cualquier tercero recibe un rechazo de acceso.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.10</strong> - Cancelar una sesión aceptada respetando las condiciones y plazos establecidos </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">L</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero cancelar una sesión aceptada respetando las condiciones y plazos establecidos para dejar sin efecto el intercambio.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo una sesión aceptada en mi agenda, <b>cuando</b> solicito cancelarla dentro de las condiciones y plazos establecidos, <b>entonces</b> la sesión pasa a estado cancelada, se libera el horario y se aplica el tratamiento de créditos correspondiente.</li><li>Antes de confirmar, el sistema muestra las condiciones aplicables a la cancelación; si la sesión ya fue completada o incumple los plazos permitidos, la acción queda impedida o aplica la regla acordada.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Coordina la liberación de créditos reservados (tarea de sistema 5.4).</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>4.11</strong> - Intercambiar mensajes con el otro participante de una sesión </div>
+          <div class="st-badges">
+            <span class="m-badge m-could">Could-Have</span>
+            <span class="t-badge">XL</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero intercambiar mensajes con el otro participante de una sesión para coordinar los detalles del encuentro.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> soy participante de una sesión, <b>cuando</b> escribo y envío un mensaje en el hilo de la sesión, <b>entonces</b> el mensaje queda persistido con autor y hora, y resulta visible para ambos participantes.</li><li>No se permiten mensajes vacíos ni el acceso de usuarios ajenos a la sesión.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-7">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 8 de 12</span>
+      <a class="footer-link" href="#p-9">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-9">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner">
+                <span class="epic-name">5 · Sistema de créditos virtuales</span>
+                <span class="epic-meta">2 Historias · Sprint 2</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>5.1</strong> - Consultar mi saldo de créditos disponibles, reservados y totales </div>
+          <div class="st-badges">
+            <span class="m-badge m-must">Must-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar mi saldo de créditos disponibles, reservados y totales para conocer los recursos que tengo en la plataforma.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy autenticado en Lerna, <b>cuando</b> consulto mi billetera o resumen de créditos, <b>entonces</b> visualizo claramente mi saldo disponible, mis créditos reservados en custodia y mi saldo total.</li><li>En todo momento se verifica la consistencia: créditos totales = créditos disponibles + créditos reservados.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Los créditos son internos de la plataforma: no son dinero ni convertibles a dinero.</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>5.7</strong> - Consultar el historial de movimientos de créditos </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s2">S2</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar el historial de movimientos de créditos para conocer las operaciones realizadas sobre mi saldo.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> realicé operaciones con créditos, <b>cuando</b> consulto mi historial de movimientos, <b>entonces</b> visualizo cada registro ordenado del más reciente al más antiguo con fecha, tipo de operación, monto y referencia de la sesión o motivo.</li><li>Cada usuario solo puede consultar sus propios movimientos de créditos; si aún no tiene operaciones adicionales al alta, se muestra el crédito inicial.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Consume los registros generados por las tareas automáticas 5.2–5.6.</div>
+      </article>
+    
+              <div class="epic-banner">
+                <span class="epic-name">6 · Sistema de historial</span>
+                <span class="epic-meta">3 Historias · Sprint 3</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>6.1</strong> - Consultar el historial de las sesiones en las que participé </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar el historial de las sesiones en las que participé para revisar mis intercambios anteriores.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> participé en sesiones anteriores, <b>cuando</b> accedo a mi historial de intercambios, <b>entonces</b> visualizo el listado de sesiones pasadas (completadas y canceladas) con fecha, clase, contraparte y estado final.</li><li>Si aún no tuve sesiones previas, el sistema muestra un mensaje de estado vacío claro.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>6.2</strong> - Distinguir las sesiones en las que participé como profesor de aquellas en las que participé como alumno </div>
+          <div class="st-badges">
+            <span class="m-badge m-could">Could-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero distinguir las sesiones en las que participé como profesor de aquellas en las que participé como alumno para conocer mi actividad de enseñanza y aprendizaje.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> consulto mi historial de sesiones, <b>cuando</b> reviso los registros o aplico el filtro por rol, <b>entonces</b> puedo distinguir con claridad en qué sesiones participé como profesor y en cuáles como alumno.</li><li>El indicador visual de rol (enseñanza vs. aprendizaje) coincide con la participación real registrada en la sesión.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-8">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 9 de 12</span>
+      <a class="footer-link" href="#p-10">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-10">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">6 · Sistema de historial <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 3</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>6.3</strong> - Consultar los detalles de una sesión finalizada </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s3">S3</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar los detalles de una sesión finalizada para recordar la información del intercambio realizado.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> selecciono una sesión finalizada en mi historial, <b>cuando</b> abro su detalle, <b>entonces</b> consulto fecha, duración, clase, contraparte, créditos transferidos y calificación asociada si existe.</li><li>El acceso al detalle de una sesión finalizada está restringido exclusivamente a sus dos participantes.</li></ul>
+        </div>
+        
+      </article>
+    
+              <div class="epic-banner">
+                <span class="epic-name">7 · Sistema de calificaciones y reputación</span>
+                <span class="epic-meta">5 Historias · Sprint 4</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>7.1</strong> - Calificar una sesión realizada </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero calificar una sesión realizada para valorar mi experiencia en el intercambio.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> una sesión en la que participé ya fue completada, <b>cuando</b> envío mi calificación para la contraparte, <b>entonces</b> la valoración queda registrada y asociada a esa sesión.</li><li>El sistema impide calificar sesiones pendientes o canceladas, y no permite calificar dos veces la misma sesión por el mismo participante.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Integra la puntuación por estrellas (7.2) y el comentario opcional (7.3).</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>7.2</strong> - Asignar una puntuación mediante estrellas </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero asignar una puntuación mediante estrellas para expresar mi valoración de la sesión.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy calificando una sesión realizada, <b>cuando</b> selecciono una puntuación entera de 1 a 5 estrellas, <b>entonces</b> esa puntuación se almacena junto con la calificación y entra en el cálculo del promedio del usuario evaluado.</li><li>El sistema exige seleccionar una cantidad válida de estrellas (1 a 5) antes de permitir el envío.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>7.3</strong> - Agregar un comentario a mi calificación </div>
+          <div class="st-badges">
+            <span class="m-badge m-could">Could-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero agregar un comentario a mi calificación para compartir mi experiencia con el otro usuario.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> estoy completando la calificación de una sesión, <b>cuando</b> redacto un comentario dentro del límite de caracteres permitido y envío la calificación, <b>entonces</b> el comentario queda guardado y visible junto a la puntuación.</li><li>El comentario es opcional (se puede enviar solo con estrellas) y, si excede la longitud máxima, el sistema avisa antes de guardar.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>7.4</strong> - Visualizar el promedio de calificaciones de otros usuarios </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero visualizar el promedio de calificaciones de otros usuarios para conocer su reputación antes de realizar un intercambio.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> exploro publicaciones o perfiles de otros usuarios, <b>cuando</b> visualizo a un usuario, <b>entonces</b> puedo ver su promedio de calificaciones actualizado (y la cantidad de valoraciones recibidas).</li><li>Si el usuario todavía no recibió calificaciones, se muestra un indicador claro (por ejemplo, «Sin calificaciones aún») en lugar de un cero engañoso.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-9">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 10 de 12</span>
+      <a class="footer-link" href="#p-11">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-11">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner cont">
+                <span class="epic-name">7 · Sistema de calificaciones y reputación <span class="cont-tag">(continuación)</span></span>
+                <span class="epic-meta">Sprint 4</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>7.5</strong> - Visualizar mi promedio de calificaciones en mi perfil </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero visualizar mi promedio de calificaciones en mi perfil para que otros usuarios puedan conocer mi reputación.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> recibí al menos una calificación, <b>cuando</b> ingreso a mi perfil, <b>entonces</b> visualizo mi promedio actualizado de calificaciones de forma consistente con lo que ven los demás usuarios.</li><li>Cuando recibo una nueva calificación, el promedio reflejado en mi perfil se recalcula automáticamente.</li></ul>
+        </div>
+        
+      </article>
+    
+              <div class="epic-banner">
+                <span class="epic-name">8 · Sistema de notificaciones</span>
+                <span class="epic-meta">4 Historias · Sprint 4</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>8.1</strong> - Recibir notificaciones sobre las novedades relacionadas con mis solicitudes y sesiones </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero recibir notificaciones sobre las novedades relacionadas con mis solicitudes y sesiones para mantenerme informado sobre mi actividad en la plataforma.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> ocurre un evento relevante en mis solicitudes o sesiones (nueva solicitud, aceptación, rechazo, cancelación o nuevo mensaje), <b>cuando</b> se registra el evento, <b>entonces</b> se genera una notificación para el usuario afectado visible en la plataforma.</li><li>Las notificaciones solo se generan y entregan al destinatario correspondiente al evento.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>8.2</strong> - Consultar mis notificaciones </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero consultar mis notificaciones para conocer las novedades recibidas.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo sesión iniciada, <b>cuando</b> abro el panel de notificaciones, <b>entonces</b> consulto el listado de mis notificaciones ordenadas de la más reciente a la más antigua, diferenciando visualmente las no leídas de las leídas.</li><li>Si no tengo notificaciones, se muestra un estado vacío informativo.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>8.3</strong> - Marcar una notificación como leída </div>
+          <div class="st-badges">
+            <span class="m-badge m-could">Could-Have</span>
+            <span class="t-badge">XS</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero marcar una notificación como leída para indicar que ya consulté su contenido.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> tengo una notificación sin leer, <b>cuando</b> la selecciono o pulso «Marcar como leída», <b>entonces</b> su estado cambia a leída, se actualiza su apariencia visual y disminuye el contador de pendientes.</li><li>Un usuario solo puede cambiar el estado de lectura de sus propias notificaciones.</li></ul>
+        </div>
+        
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>8.4</strong> - Recibir un correo electrónico cuando recibo una solicitud de clase, cuando una solicitud que envié es aceptada o rechazada, o cuando recibo un nuevo mensaje </div>
+          <div class="st-badges">
+            <span class="m-badge m-could">Could-Have</span>
+            <span class="t-badge">M</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como usuario, quiero recibir un correo electrónico cuando recibo una solicitud de clase, cuando una solicitud que envié es aceptada o rechazada, o cuando recibo un nuevo mensaje, para estar informado de las novedades aunque no esté utilizando la plataforma.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> recibo una solicitud de clase, una respuesta de aceptación/rechazo a una solicitud enviada o un nuevo mensaje, <b>cuando</b> se produce el evento, <b>entonces</b> el sistema envía un correo electrónico informativo a mi dirección registrada.</li><li>El correo incluye el tipo de novedad y un resumen claro para poder ingresar a la plataforma y continuar el flujo.</li></ul>
+        </div>
+        
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-10">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 11 de 12</span>
+      <a class="footer-link" href="#p-12">Siguiente ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-12">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Detalle de Historias de Usuario</h1>
+      <div class="subtitle">Lerna · Plataforma de intercambio de aprendizajes · Épicas 1 a 9</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch sw-must"></span>Must</span>
+      <span class="legend-item"><span class="swatch sw-should"></span>Should</span>
+      <span class="legend-item"><span class="swatch sw-could"></span>Could</span>
+    </div>
+  </div>
+
+  <div class="content">
+    
+              <div class="epic-banner">
+                <span class="epic-name">9 · Panel de administración</span>
+                <span class="epic-meta">2 Historias · Sprint 4</span>
+              </div>
+            
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>9.1</strong> - Consultar las denuncias recibidas </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como administrador, quiero consultar las denuncias recibidas para revisar los casos reportados por los usuarios.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> inicié sesión con permisos de administrador, <b>cuando</b> accedo al panel de administración, <b>entonces</b> consulto el listado de denuncias recibidas con motivo, elemento o usuario reportado, fecha y estado.</li><li>Si un usuario sin permisos administrativos intenta acceder a esta vista o consultar denuncias, el sistema deniega el acceso.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Exclusivo para el rol Administrador.</div>
+      </article>
+    
+      <article class="story-card">
+        <div class="st-head">
+          <div class="st-title"><strong>9.2</strong> - Resolver las denuncias recibidas </div>
+          <div class="st-badges">
+            <span class="m-badge m-should">Should-Have</span>
+            <span class="t-badge">S</span>
+            <span class="sp-badge s4">S4</span>
+          </div>
+        </div>
+        <div class="st-narrative">«Como administrador, quiero resolver las denuncias recibidas para registrar la decisión tomada sobre cada caso.»</div>
+        <div class="st-ac-block">
+          <div class="st-ac-label">Criterios de aceptación</div>
+          <ul class="st-ac-list"><li><b>Dado que</b> reviso una denuncia pendiente como administrador, <b>cuando</b> registro una resolución (por ejemplo, desestimar o sancionar/dar de baja contenido) y guardo la decisión, <b>entonces</b> la denuncia cambia a estado resuelta conservando la decisión tomada.</li><li>Solo un administrador puede resolver denuncias; una denuncia ya resuelta muestra su resolución registrada y no vuelve a estado pendiente.</li></ul>
+        </div>
+        <div class="st-note"><strong>Nota funcional:</strong> Exclusivo para el rol Administrador.</div>
+      </article>
+    
+  </div>
+
+  <div class="page-footer">
+    <a class="footer-link" href="#p-11">‹ Anterior</a>
+    <span>Detalle de User Stories · Lerna</span>
+    <div class="footer-right">
+      <span>Hoja 12 de 12</span>
+      <span class="footer-link muted">Fin</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

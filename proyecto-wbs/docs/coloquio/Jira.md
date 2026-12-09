@@ -204,253 +204,264 @@ Criterios y dependencias a revisar:
 - La comunicación entre participantes (4.11) se estima XL = 13 SP por integrar mensajes, persistencia, permisos y dos cuentas; conserva su alcance sin agregar comunicación en tiempo real.
 - La validación de contenido (2.6), las recomendaciones (3.10) y las condiciones de cancelación (4.10) conservan definiciones pendientes. Sus puntos son provisionales hasta acordar las reglas; no se presupone un mecanismo de moderación ni un algoritmo específico.
 
+## Priorización MoSCoW — Product Backlog (Épicas 1 a 10)
+
+Clasificación acordada con el usuario para el Product Backlog de producto (**65 ítems** de las épicas `1` a `10`, equivalentes a **194 SP**). La épica `11` (*Entrega*, 10 tareas, 51 SP) se gestiona como cierre académico/proyecto y queda fuera del Product Backlog de producto. Los metadatos `{MoSCoW: Must}`, `{MoSCoW: Should}` y `{MoSCoW: Could}` se registran en los elementos de segundo nivel de las épicas 1 a 10.
+
+| Prioridad MoSCoW | Cantidad de ítems | Total SP | % sobre Product Backlog | Criterio de clasificación |
+| --- | ---: | ---: | ---: | --- |
+| **Must-Have** | 40 | 109 | 56 % | Indispensable para el funcionamiento del MVP (acceso web, cuentas, perfiles, publicaciones con validación, búsqueda y filtros base, flujo core de solicitudes/agenda y motor de créditos). |
+| **Should-Have** | 19 | 56 | 29 % | Importante para completar la experiencia (recuperación de clave, filtros por horarios/compatibilidad, paginación, cancelación de sesión, historial, calificaciones y reputación, notificaciones in-app, denuncias y responsive). |
+| **Could-Have** | 6 | 29 | 15 % | Deseable de valor agregado sin bloquear la viabilidad del MVP (recomendaciones `3.10`, mensajería `4.11`, distinción profesor/alumno `6.2`, comentario en calificación `7.3`, marcar leída `8.3` y avisos por correo `8.4`). |
+| **Total Product Backlog** | **65** | **194** | **100 %** | Épicas 1 a 10 (55 historias + 10 tareas técnicas/funcionales). |
+
 ## Jerarquía propuesta para Jira
 
 ```text
 ÉPICA [1]: Sistema de usuarios y perfiles {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.1]: Registrarme en la plataforma ingresando mis datos personales {Sprint 1} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.1]: Registrarme en la plataforma ingresando mis datos personales {Sprint 1} {Talle: M} {SP: 5} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero registrarme en la plataforma ingresando mis datos personales para crear una cuenta y comenzar a utilizar Lerna."
 │   ├── SUBTAREA [1.1.1]: Frontend: Formulario de registro y envío de datos {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.1.2]: Backend: Validación y creación de la cuenta de usuario {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.2]: Iniciar sesión con mi correo electrónico y contraseña {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.2]: Iniciar sesión con mi correo electrónico y contraseña {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario registrado, quiero iniciar sesión con mi correo electrónico y contraseña para acceder a mi cuenta."
 │   ├── SUBTAREA [1.2.1]: Frontend: Formulario de acceso y gestión de la sesión en la interfaz {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.2.2]: Backend: Autenticación con correo y contraseña {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.3]: Cerrar sesión {Sprint 1} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.3]: Cerrar sesión {Sprint 1} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario autenticado, quiero cerrar sesión para finalizar mi acceso a la plataforma y proteger mi cuenta."
 │   ├── SUBTAREA [1.3.1]: Frontend: Acción de cierre y limpieza de la sesión en la interfaz {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.3.2]: Backend: Finalización de la sesión según el mecanismo de autenticación utilizado {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.4]: Solicitar la recuperación de mi contraseña mediante mi correo electrónico {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.4]: Solicitar la recuperación de mi contraseña mediante mi correo electrónico {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero solicitar la recuperación de mi contraseña mediante mi correo electrónico para recuperar el acceso a mi cuenta si la olvidé."
 │   ├── SUBTAREA [1.4.1]: Frontend: Formulario de solicitud de recuperación y mensajes de respuesta {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.4.2]: Backend: Generación del enlace de recuperación y envío por correo {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.5]: Establecer una nueva contraseña mediante el enlace de recuperación recibido {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.5]: Establecer una nueva contraseña mediante el enlace de recuperación recibido {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero establecer una nueva contraseña mediante el enlace de recuperación recibido para volver a acceder a mi cuenta."
 │   ├── SUBTAREA [1.5.1]: Frontend: Formulario para establecer la nueva contraseña {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.5.2]: Backend: Validación del enlace y actualización de la contraseña {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.6]: Visualizar mi perfil {Sprint 1} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.6]: Visualizar mi perfil {Sprint 1} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero visualizar mi perfil para consultar mi información personal y los conocimientos asociados a mi cuenta."
 │   ├── SUBTAREA [1.6.1]: Frontend: Vista del perfil y sus conocimientos asociados {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.6.2]: Backend: Consulta de los datos del perfil y sus conocimientos {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.7]: Modificar mi información personal y mi imagen de perfil {Sprint 1} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.7]: Modificar mi información personal y mi imagen de perfil {Sprint 1} {Talle: M} {SP: 5} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero modificar mi información personal y mi imagen de perfil para mantener mis datos actualizados."
 │   ├── SUBTAREA [1.7.1]: Frontend: Edición de datos personales e imagen de perfil {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.7.2]: Backend: Validación y persistencia de los cambios del perfil y su imagen {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.8]: Seleccionar y modificar los conocimientos que puedo enseñar, indicando mi nivel de conocimiento, {Sprint 1} {Talle: S} {SP: 3} {Pivote} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.8]: Seleccionar y modificar los conocimientos que puedo enseñar, indicando mi nivel de conocimiento, {Sprint 1} {Talle: S} {SP: 3} {Pivote} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero seleccionar y modificar los conocimientos que puedo enseñar, indicando mi nivel de conocimiento, para que otros usuarios puedan conocer qué puedo enseñar."
 │   ├── SUBTAREA [1.8.1]: Frontend: Selección y edición de conocimientos para enseñar y su nivel {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.8.2]: Backend: Consulta y persistencia de conocimientos para enseñar y su nivel {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [1.9]: Seleccionar y modificar los conocimientos que deseo aprender, indicando mi nivel de conocimiento actual y el nivel que deseo alcanzar, {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [1.9]: Seleccionar y modificar los conocimientos que deseo aprender, indicando mi nivel de conocimiento actual y el nivel que deseo alcanzar, {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero seleccionar y modificar los conocimientos que deseo aprender, indicando mi nivel de conocimiento actual y el nivel que deseo alcanzar, para encontrar usuarios que puedan enseñármelos."
 │   ├── SUBTAREA [1.9.1]: Frontend: Selección de conocimientos para aprender y niveles actual y deseado {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [1.9.2]: Backend: Consulta y persistencia de conocimientos para aprender y sus niveles {Sprint 1} {Responsable: isugai@fi.uba.ar}
-└── HISTORIA [1.10]: Indicar mis días y horarios disponibles {Sprint 1} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+└── HISTORIA [1.10]: Indicar mis días y horarios disponibles {Sprint 1} {Talle: M} {SP: 5} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
     ├── "Como usuario, quiero indicar mis días y horarios disponibles para que el sistema pueda encontrar coincidencias con publicaciones de clases de otros usuarios."
     ├── SUBTAREA [1.10.1]: Frontend: Editor de días y franjas horarias disponibles {Sprint 1} {Responsable: dpareja@fi.uba.ar}
     └── SUBTAREA [1.10.2]: Backend: Validación y persistencia de la disponibilidad horaria {Sprint 1} {Responsable: isugai@fi.uba.ar}
 
 ÉPICA [2]: Sistema de publicaciones {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [2.1]: Crear una publicación {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [2.1]: Crear una publicación {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero crear una publicación para ofrecer un conocimiento que puedo enseñar a otros usuarios."
 │   ├── SUBTAREA [2.1.1]: Frontend: Flujo de creación y envío de la publicación {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [2.1.2]: Backend: Creación de la publicación asociada a su propietario {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [2.2]: Definir la descripción, categoría, nivel, modalidad, duración y valor en créditos de mi publicación {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [2.2]: Definir la descripción, categoría, nivel, modalidad, duración y valor en créditos de mi publicación {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero definir la descripción, categoría, nivel, modalidad, duración y valor en créditos de mi publicación para informar las características de la clase que ofrezco."
 │   ├── SUBTAREA [2.2.1]: Frontend: Campos de descripción, categoría, nivel, modalidad, duración y créditos {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [2.2.2]: Backend: Validación y persistencia de los campos de la publicación {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [2.3]: Visualizar mis publicaciones {Sprint 1} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [2.3]: Visualizar mis publicaciones {Sprint 1} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero visualizar mis publicaciones para consultar las clases que estoy ofreciendo en la plataforma."
 │   ├── SUBTAREA [2.3.1]: Frontend: Listado de publicaciones propias {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [2.3.2]: Backend: Consulta de publicaciones del usuario autenticado {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [2.4]: Modificar la información de mis publicaciones {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [2.4]: Modificar la información de mis publicaciones {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero modificar la información de mis publicaciones para mantener actualizadas las características de las clases que ofrezco."
 │   ├── SUBTAREA [2.4.1]: Frontend: Edición de publicaciones y presentación de resultados {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [2.4.2]: Backend: Actualización de publicaciones con control de propiedad {Sprint 1} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [2.5]: Eliminar mis publicaciones {Sprint 1} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [2.5]: Eliminar mis publicaciones {Sprint 1} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero eliminar mis publicaciones para dejar de ofrecer una clase en la plataforma."
 │   ├── SUBTAREA [2.5.1]: Frontend: Acción de eliminación y actualización del listado {Sprint 1} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [2.5.2]: Backend: Eliminación de publicaciones con control de propiedad {Sprint 1} {Responsable: isugai@fi.uba.ar}
-└── TAREA [2.6]: Validar el contenido de las publicaciones {Sprint 1} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+└── TAREA [2.6]: Validar el contenido de las publicaciones {Sprint 1} {Talle: M} {SP: 5} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
     └── "Como sistema, quiero validar el contenido de las publicaciones para detectar contenido que incumpla las normas de la plataforma y evitar su publicación."
 
 ÉPICA [3]: Sistema de búsqueda y descubrimiento de clases {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [3.1]: Buscar publicaciones por nombre o término {Sprint 2} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.1]: Buscar publicaciones por nombre o término {Sprint 2} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero buscar publicaciones por nombre o término para encontrar clases relacionadas con los conocimientos que deseo aprender."
 │   ├── SUBTAREA [3.1.1]: Frontend: Entrada del término de búsqueda y envío de la consulta {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [3.1.2]: Backend: Consulta de publicaciones por nombre o término {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [3.2]: Filtrar las publicaciones por categoría y subcategoría {Sprint 2} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.2]: Filtrar las publicaciones por categoría y subcategoría {Sprint 2} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero filtrar las publicaciones por categoría y subcategoría para encontrar clases de áreas específicas."
 │   ├── SUBTAREA [3.2.1]: Frontend: Selectores de categoría y subcategoría conectados a la búsqueda {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [3.2.2]: Backend: Filtrado de publicaciones por categoría y subcategoría {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [3.3]: Filtrar las publicaciones por nivel {Sprint 2} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.3]: Filtrar las publicaciones por nivel {Sprint 2} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero filtrar las publicaciones por nivel para encontrar clases que correspondan al nivel que busco."
 │   ├── SUBTAREA [3.3.1]: Frontend: Selector de nivel conectado a la búsqueda {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [3.3.2]: Backend: Filtrado de publicaciones por nivel {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [3.4]: Filtrar las publicaciones por modalidad {Sprint 2} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.4]: Filtrar las publicaciones por modalidad {Sprint 2} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero filtrar las publicaciones por modalidad para encontrar clases que se adapten a la modalidad que prefiero."
 │   ├── SUBTAREA [3.4.1]: Frontend: Selector de modalidad conectado a la búsqueda {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [3.4.2]: Backend: Filtrado de publicaciones por modalidad {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [3.5]: Filtrar las publicaciones por días y rango horario {Sprint 2} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.5]: Filtrar las publicaciones por días y rango horario {Sprint 2} {Talle: M} {SP: 5} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero filtrar las publicaciones por días y rango horario para encontrar clases que coincidan con los momentos en los que puedo asistir."
 │   ├── SUBTAREA [3.5.1]: Frontend: Selección de días y rango horario conectada a la búsqueda {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [3.5.2]: Backend: Filtrado de publicaciones por días y rango horario {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [3.6]: Filtrar las publicaciones según su compatibilidad horaria {Sprint 2} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.6]: Filtrar las publicaciones según su compatibilidad horaria {Sprint 2} {Talle: M} {SP: 5} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero filtrar las publicaciones según su compatibilidad horaria para encontrar clases cuyos horarios coincidan con mi disponibilidad."
 │   ├── SUBTAREA [3.6.1]: Frontend: Control de compatibilidad horaria conectado a la búsqueda {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [3.6.2]: Backend: Detección y filtrado de coincidencias con la disponibilidad del usuario {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [3.7]: Visualizar las publicaciones que coinciden con mi búsqueda y filtros {Sprint 2} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.7]: Visualizar las publicaciones que coinciden con mi búsqueda y filtros {Sprint 2} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero visualizar las publicaciones que coinciden con mi búsqueda y filtros para conocer las clases disponibles."
 │   └── SUBTAREA [3.7.1]: Frontend: Listado de resultados y estados de carga, vacío y error {Sprint 2} {Responsable: dpareja@fi.uba.ar}
-├── HISTORIA [3.8]: Consultar la información detallada de una publicación {Sprint 2} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.8]: Consultar la información detallada de una publicación {Sprint 2} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero consultar la información detallada de una publicación para conocer las características de la clase antes de solicitarla."
 │   ├── SUBTAREA [3.8.1]: Frontend: Vista del detalle de una publicación {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [3.8.2]: Backend: Consulta de la información detallada de una publicación {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [3.9]: Navegar por los resultados de búsqueda mediante páginas {Sprint 2} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [3.9]: Navegar por los resultados de búsqueda mediante páginas {Sprint 2} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero navegar por los resultados de búsqueda mediante páginas para consultar las publicaciones disponibles."
 │   ├── SUBTAREA [3.9.1]: Frontend: Controles de paginación conservando la búsqueda y los filtros {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [3.9.2]: Backend: Paginación de resultados y datos necesarios para navegar las páginas {Sprint 2} {Responsable: isugai@fi.uba.ar}
-└── HISTORIA [3.10]: Visualizar publicaciones de clases recomendadas según mis conocimientos e intereses {Sprint 2} {Talle: L} {SP: 8} {Responsable: isugai@fi.uba.ar}
+└── HISTORIA [3.10]: Visualizar publicaciones de clases recomendadas según mis conocimientos e intereses {Sprint 2} {Talle: L} {SP: 8} {MoSCoW: Could} {Responsable: isugai@fi.uba.ar}
     ├── "Como usuario, quiero visualizar publicaciones de clases recomendadas según mis conocimientos e intereses para descubrir oportunidades de aprendizaje."
     ├── SUBTAREA [3.10.1]: Frontend: Presentación de clases recomendadas {Sprint 2} {Responsable: dpareja@fi.uba.ar}
     └── SUBTAREA [3.10.2]: Backend: Selección de recomendaciones según conocimientos e intereses, con criterios por definir {Sprint 2} {Responsable: isugai@fi.uba.ar}
 
 ÉPICA [4]: Sistema de solicitudes y sesiones {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.1]: Enviar una solicitud {Sprint 3} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.1]: Enviar una solicitud {Sprint 3} {Talle: M} {SP: 5} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero enviar una solicitud para recibir una clase de otro usuario y coordinar un intercambio."
 │   ├── SUBTAREA [4.1.1]: Frontend: Acción y envío de la solicitud de clase {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.1.2]: Backend: Creación de la solicitud y asociación de sus participantes {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.2]: Seleccionar uno de los horarios disponibles de la publicación al solicitar una clase {Sprint 3} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.2]: Seleccionar uno de los horarios disponibles de la publicación al solicitar una clase {Sprint 3} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero seleccionar uno de los horarios disponibles de la publicación al solicitar una clase para elegir cuándo realizar la sesión."
 │   ├── SUBTAREA [4.2.1]: Frontend: Selección del horario de la publicación al solicitar la clase {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.2.2]: Backend: Consulta de horarios disponibles y validación del horario solicitado {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.3]: Consultar las solicitudes pendientes que recibí {Sprint 3} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.3]: Consultar las solicitudes pendientes que recibí {Sprint 3} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero consultar las solicitudes pendientes que recibí para conocer quiénes quieren tomar mis clases."
 │   ├── SUBTAREA [4.3.1]: Frontend: Listado de solicitudes recibidas pendientes {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.3.2]: Backend: Consulta de solicitudes pendientes del destinatario autenticado {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.4]: Aceptar una solicitud recibida {Sprint 3} {Talle: L} {SP: 8} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.4]: Aceptar una solicitud recibida {Sprint 3} {Talle: L} {SP: 8} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero aceptar una solicitud recibida para confirmar la realización de una sesión."
 │   ├── SUBTAREA [4.4.1]: Frontend: Acción de aceptación y actualización del estado visible {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.4.2]: Backend: Validación y aceptación de la solicitud con confirmación de la sesión {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.5]: Rechazar una solicitud recibida {Sprint 3} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.5]: Rechazar una solicitud recibida {Sprint 3} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero rechazar una solicitud recibida para no realizar el intercambio propuesto."
 │   ├── SUBTAREA [4.5.1]: Frontend: Acción de rechazo y actualización del estado visible {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.5.2]: Backend: Validación y rechazo de la solicitud recibida {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.6]: Consultar las solicitudes que envié y que todavía están pendientes {Sprint 3} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.6]: Consultar las solicitudes que envié y que todavía están pendientes {Sprint 3} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero consultar las solicitudes que envié y que todavía están pendientes para conocer cuáles esperan una respuesta."
 │   ├── SUBTAREA [4.6.1]: Frontend: Listado de solicitudes enviadas pendientes {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.6.2]: Backend: Consulta de solicitudes pendientes del solicitante autenticado {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.7]: Cancelar una solicitud enviada que todavía está pendiente {Sprint 3} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.7]: Cancelar una solicitud enviada que todavía está pendiente {Sprint 3} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero cancelar una solicitud enviada que todavía está pendiente para dejar sin efecto el intercambio solicitado."
 │   ├── SUBTAREA [4.7.1]: Frontend: Acción de cancelación de una solicitud pendiente {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.7.2]: Backend: Validación y cancelación de la solicitud por su solicitante {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.8]: Consultar las sesiones aceptadas en mi agenda {Sprint 3} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.8]: Consultar las sesiones aceptadas en mi agenda {Sprint 3} {Talle: M} {SP: 5} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero consultar las sesiones aceptadas en mi agenda para organizar los intercambios que tengo programados."
 │   ├── SUBTAREA [4.8.1]: Frontend: Agenda de sesiones aceptadas {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.8.2]: Backend: Consulta de sesiones aceptadas del participante autenticado {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.9]: Consultar los detalles de una sesión de mi agenda {Sprint 3} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.9]: Consultar los detalles de una sesión de mi agenda {Sprint 3} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero consultar los detalles de una sesión de mi agenda para conocer la información del intercambio acordado."
 │   ├── SUBTAREA [4.9.1]: Frontend: Vista del detalle de una sesión de la agenda {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.9.2]: Backend: Consulta del detalle de una sesión con control de acceso del participante {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [4.10]: Cancelar una sesión aceptada respetando las condiciones y plazos establecidos {Sprint 3} {Talle: L} {SP: 8} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [4.10]: Cancelar una sesión aceptada respetando las condiciones y plazos establecidos {Sprint 3} {Talle: L} {SP: 8} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero cancelar una sesión aceptada respetando las condiciones y plazos establecidos para dejar sin efecto el intercambio."
 │   ├── SUBTAREA [4.10.1]: Frontend: Acción de cancelación y presentación de las condiciones aplicables {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [4.10.2]: Backend: Validación de condiciones y plazos acordados y cancelación de la sesión {Sprint 3} {Responsable: isugai@fi.uba.ar}
-└── HISTORIA [4.11]: Intercambiar mensajes con el otro participante de una sesión {Sprint 3} {Talle: XL} {SP: 13} {Responsable: isugai@fi.uba.ar}
+└── HISTORIA [4.11]: Intercambiar mensajes con el otro participante de una sesión {Sprint 3} {Talle: XL} {SP: 13} {MoSCoW: Could} {Responsable: isugai@fi.uba.ar}
     ├── "Como usuario, quiero intercambiar mensajes con el otro participante de una sesión para coordinar los detalles del encuentro."
     ├── SUBTAREA [4.11.1]: Frontend: Interfaz de consulta y envío de mensajes de la sesión {Sprint 3} {Responsable: dpareja@fi.uba.ar}
     └── SUBTAREA [4.11.2]: Backend: Consulta, envío y persistencia de mensajes con control de participantes {Sprint 3} {Responsable: isugai@fi.uba.ar}
 
 ÉPICA [5]: Sistema de créditos virtuales {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [5.1]: Consultar mi saldo de créditos disponibles, reservados y totales {Sprint 2} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [5.1]: Consultar mi saldo de créditos disponibles, reservados y totales {Sprint 2} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero consultar mi saldo de créditos disponibles, reservados y totales para conocer los recursos que tengo en la plataforma."
 │   ├── SUBTAREA [5.1.1]: Frontend: Visualización de créditos disponibles, reservados y totales {Sprint 2} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [5.1.2]: Backend: Consulta de los saldos de créditos del usuario {Sprint 2} {Responsable: isugai@fi.uba.ar}
-├── TAREA [5.2]: Asignar créditos iniciales a los usuarios registrados {Sprint 2} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── TAREA [5.2]: Asignar créditos iniciales a los usuarios registrados {Sprint 2} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   └── "Como sistema, quiero asignar créditos iniciales a los usuarios registrados para permitirles comenzar a utilizar la plataforma."
-├── TAREA [5.3]: Reservar los créditos correspondientes al confirmar una solicitud de intercambio {Sprint 2} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── TAREA [5.3]: Reservar los créditos correspondientes al confirmar una solicitud de intercambio {Sprint 2} {Talle: M} {SP: 5} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   └── "Como sistema, quiero reservar los créditos correspondientes al confirmar una solicitud de intercambio para garantizar su disponibilidad para la sesión."
-├── TAREA [5.4]: Liberar los créditos reservados cuando una operación se cancela {Sprint 2} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── TAREA [5.4]: Liberar los créditos reservados cuando una operación se cancela {Sprint 2} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   └── "Como sistema, quiero liberar los créditos reservados cuando una operación se cancela para devolverlos al saldo disponible del usuario."
-├── TAREA [5.5]: Transferir los créditos correspondientes al completar una sesión {Sprint 2} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── TAREA [5.5]: Transferir los créditos correspondientes al completar una sesión {Sprint 2} {Talle: M} {SP: 5} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   └── "Como sistema, quiero transferir los créditos correspondientes al completar una sesión para acreditar el pago al usuario que brindó la clase."
-├── TAREA [5.6]: Registrar los movimientos de créditos {Sprint 2} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── TAREA [5.6]: Registrar los movimientos de créditos {Sprint 2} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
 │   └── "Como sistema, quiero registrar los movimientos de créditos para mantener actualizado el historial de operaciones de cada usuario."
-└── HISTORIA [5.7]: Consultar el historial de movimientos de créditos {Sprint 2} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+└── HISTORIA [5.7]: Consultar el historial de movimientos de créditos {Sprint 2} {Talle: XS} {SP: 1} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
     ├── "Como usuario, quiero consultar el historial de movimientos de créditos para conocer las operaciones realizadas sobre mi saldo."
     ├── SUBTAREA [5.7.1]: Frontend: Listado del historial de movimientos de créditos {Sprint 2} {Responsable: dpareja@fi.uba.ar}
     └── SUBTAREA [5.7.2]: Backend: Consulta de movimientos del usuario autenticado {Sprint 2} {Responsable: isugai@fi.uba.ar}
 
 ÉPICA [6]: Sistema de historial {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [6.1]: Consultar el historial de las sesiones en las que participé {Sprint 3} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [6.1]: Consultar el historial de las sesiones en las que participé {Sprint 3} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero consultar el historial de las sesiones en las que participé para revisar mis intercambios anteriores."
 │   ├── SUBTAREA [6.1.1]: Frontend: Listado del historial de sesiones del usuario {Sprint 3} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [6.1.2]: Backend: Consulta de sesiones anteriores con identificación de su participación {Sprint 3} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [6.2]: Distinguir las sesiones en las que participé como profesor de aquellas en las que participé como alumno {Sprint 3} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [6.2]: Distinguir las sesiones en las que participé como profesor de aquellas en las que participé como alumno {Sprint 3} {Talle: XS} {SP: 1} {MoSCoW: Could} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero distinguir las sesiones en las que participé como profesor de aquellas en las que participé como alumno para conocer mi actividad de enseñanza y aprendizaje."
 │   └── SUBTAREA [6.2.1]: Frontend: Distinción de enseñanza y aprendizaje en el historial de sesiones {Sprint 3} {Responsable: dpareja@fi.uba.ar}
-└── HISTORIA [6.3]: Consultar los detalles de una sesión finalizada {Sprint 3} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+└── HISTORIA [6.3]: Consultar los detalles de una sesión finalizada {Sprint 3} {Talle: XS} {SP: 1} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
     ├── "Como usuario, quiero consultar los detalles de una sesión finalizada para recordar la información del intercambio realizado."
     ├── SUBTAREA [6.3.1]: Frontend: Vista del detalle de una sesión finalizada {Sprint 3} {Responsable: dpareja@fi.uba.ar}
     └── SUBTAREA [6.3.2]: Backend: Consulta de la sesión finalizada con control de acceso del participante {Sprint 3} {Responsable: isugai@fi.uba.ar}
 
 ÉPICA [7]: Sistema de calificaciones y reputación {Sprint 4} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [7.1]: Calificar una sesión realizada {Sprint 4} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [7.1]: Calificar una sesión realizada {Sprint 4} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero calificar una sesión realizada para valorar mi experiencia en el intercambio."
 │   ├── SUBTAREA [7.1.1]: Frontend: Flujo de envío de la calificación de una sesión {Sprint 4} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [7.1.2]: Backend: Validación de la sesión realizada y registro de su calificación {Sprint 4} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [7.2]: Asignar una puntuación mediante estrellas {Sprint 4} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [7.2]: Asignar una puntuación mediante estrellas {Sprint 4} {Talle: XS} {SP: 1} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero asignar una puntuación mediante estrellas para expresar mi valoración de la sesión."
 │   └── SUBTAREA [7.2.1]: Frontend: Selector de estrellas conectado al envío de la calificación {Sprint 4} {Responsable: dpareja@fi.uba.ar}
-├── HISTORIA [7.3]: Agregar un comentario a mi calificación {Sprint 4} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [7.3]: Agregar un comentario a mi calificación {Sprint 4} {Talle: XS} {SP: 1} {MoSCoW: Could} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero agregar un comentario a mi calificación para compartir mi experiencia con el otro usuario."
 │   ├── SUBTAREA [7.3.1]: Frontend: Campo de comentario conectado al envío de la calificación {Sprint 4} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [7.3.2]: Backend: Validación y persistencia del comentario asociado a la calificación {Sprint 4} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [7.4]: Visualizar el promedio de calificaciones de otros usuarios {Sprint 4} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [7.4]: Visualizar el promedio de calificaciones de otros usuarios {Sprint 4} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero visualizar el promedio de calificaciones de otros usuarios para conocer su reputación antes de realizar un intercambio."
 │   ├── SUBTAREA [7.4.1]: Frontend: Visualización del promedio de calificaciones de otros usuarios {Sprint 4} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [7.4.2]: Backend: Cálculo y consulta del promedio de calificaciones por usuario {Sprint 4} {Responsable: isugai@fi.uba.ar}
-└── HISTORIA [7.5]: Visualizar mi promedio de calificaciones en mi perfil {Sprint 4} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+└── HISTORIA [7.5]: Visualizar mi promedio de calificaciones en mi perfil {Sprint 4} {Talle: XS} {SP: 1} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
     ├── "Como usuario, quiero visualizar mi promedio de calificaciones en mi perfil para que otros usuarios puedan conocer mi reputación."
     └── SUBTAREA [7.5.1]: Frontend: Visualización del promedio de calificaciones en el perfil propio {Sprint 4} {Responsable: dpareja@fi.uba.ar}
 
 ÉPICA [8]: Sistema de notificaciones {Sprint 4} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [8.1]: Recibir notificaciones sobre las novedades relacionadas con mis solicitudes y sesiones {Sprint 4} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [8.1]: Recibir notificaciones sobre las novedades relacionadas con mis solicitudes y sesiones {Sprint 4} {Talle: M} {SP: 5} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero recibir notificaciones sobre las novedades relacionadas con mis solicitudes y sesiones para mantenerme informado sobre mi actividad en la plataforma."
 │   ├── SUBTAREA [8.1.1]: Frontend: Presentación de novedades de solicitudes y sesiones en la interfaz {Sprint 4} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [8.1.2]: Backend: Generación y persistencia de notificaciones de solicitudes y sesiones {Sprint 4} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [8.2]: Consultar mis notificaciones {Sprint 4} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [8.2]: Consultar mis notificaciones {Sprint 4} {Talle: XS} {SP: 1} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero consultar mis notificaciones para conocer las novedades recibidas."
 │   ├── SUBTAREA [8.2.1]: Frontend: Listado de notificaciones del usuario {Sprint 4} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [8.2.2]: Backend: Consulta de notificaciones del usuario autenticado {Sprint 4} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [8.3]: Marcar una notificación como leída {Sprint 4} {Talle: XS} {SP: 1} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [8.3]: Marcar una notificación como leída {Sprint 4} {Talle: XS} {SP: 1} {MoSCoW: Could} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como usuario, quiero marcar una notificación como leída para indicar que ya consulté su contenido."
 │   ├── SUBTAREA [8.3.1]: Frontend: Acción de marcar como leída y actualización visual {Sprint 4} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [8.3.2]: Backend: Actualización del estado de lectura con control de pertenencia {Sprint 4} {Responsable: isugai@fi.uba.ar}
-└── HISTORIA [8.4]: Recibir un correo electrónico cuando recibo una solicitud de clase, cuando una solicitud que envié es aceptada o rechazada, o cuando recibo un nuevo mensaje, {Sprint 4} {Talle: M} {SP: 5} {Responsable: isugai@fi.uba.ar}
+└── HISTORIA [8.4]: Recibir un correo electrónico cuando recibo una solicitud de clase, cuando una solicitud que envié es aceptada o rechazada, o cuando recibo un nuevo mensaje, {Sprint 4} {Talle: M} {SP: 5} {MoSCoW: Could} {Responsable: isugai@fi.uba.ar}
     ├── "Como usuario, quiero recibir un correo electrónico cuando recibo una solicitud de clase, cuando una solicitud que envié es aceptada o rechazada, o cuando recibo un nuevo mensaje, para estar informado de las novedades aunque no esté utilizando la plataforma."
     └── SUBTAREA [8.4.1]: Backend: Envío de correos por solicitudes recibidas, aceptadas o rechazadas y nuevos mensajes {Sprint 4} {Responsable: isugai@fi.uba.ar}
 
 ÉPICA [9]: Panel de administración {Sprint 4} {Responsable: isugai@fi.uba.ar}
-├── HISTORIA [9.1]: Consultar las denuncias recibidas {Sprint 4} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+├── HISTORIA [9.1]: Consultar las denuncias recibidas {Sprint 4} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
 │   ├── "Como administrador, quiero consultar las denuncias recibidas para revisar los casos reportados por los usuarios."
 │   ├── SUBTAREA [9.1.1]: Frontend: Listado de denuncias recibidas en el panel de administración {Sprint 4} {Responsable: dpareja@fi.uba.ar}
 │   └── SUBTAREA [9.1.2]: Backend: Consulta de denuncias con control de permisos administrativos {Sprint 4} {Responsable: isugai@fi.uba.ar}
-└── HISTORIA [9.2]: Resolver las denuncias recibidas {Sprint 4} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
+└── HISTORIA [9.2]: Resolver las denuncias recibidas {Sprint 4} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: isugai@fi.uba.ar}
     ├── "Como administrador, quiero resolver las denuncias recibidas para registrar la decisión tomada sobre cada caso."
     ├── SUBTAREA [9.2.1]: Frontend: Acción de resolución de denuncias y presentación de la decisión {Sprint 4} {Responsable: dpareja@fi.uba.ar}
     └── SUBTAREA [9.2.2]: Backend: Validación y registro de la resolución con control de permisos administrativos {Sprint 4} {Responsable: isugai@fi.uba.ar}
 
 ÉPICA [10]: Aplicación web integrada {Sprint 1} {Responsable: dpareja@fi.uba.ar}
-├── HISTORIA [10.1]: Acceder a Lerna mediante una aplicación web {Sprint 1} {Talle: XS} {SP: 1} {Responsable: dpareja@fi.uba.ar}
+├── HISTORIA [10.1]: Acceder a Lerna mediante una aplicación web {Sprint 1} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: dpareja@fi.uba.ar}
 │   └── "Como usuario, quiero acceder a Lerna mediante una aplicación web para utilizar las funcionalidades de la plataforma."
-├── HISTORIA [10.2]: Navegar entre las distintas secciones de Lerna {Sprint 1} {Talle: XS} {SP: 1} {Responsable: dpareja@fi.uba.ar}
+├── HISTORIA [10.2]: Navegar entre las distintas secciones de Lerna {Sprint 1} {Talle: XS} {SP: 1} {MoSCoW: Must} {Responsable: dpareja@fi.uba.ar}
 │   └── "Como usuario, quiero navegar entre las distintas secciones de Lerna para acceder fácilmente a sus funcionalidades."
-├── HISTORIA [10.3]: Utilizar Lerna desde distintos dispositivos y tamaños de pantalla {Sprint 1} {Talle: XS} {SP: 1} {Responsable: dpareja@fi.uba.ar}
+├── HISTORIA [10.3]: Utilizar Lerna desde distintos dispositivos y tamaños de pantalla {Sprint 1} {Talle: XS} {SP: 1} {MoSCoW: Should} {Responsable: dpareja@fi.uba.ar}
 │   └── "Como usuario, quiero utilizar Lerna desde distintos dispositivos y tamaños de pantalla para acceder a la plataforma desde mi computadora, tablet o celular."
-├── TAREA [10.4]: FRONTEND: Implementar la estructura general de navegación e integración de las distintas secciones de Lerna {Sprint 1} {Talle: S} {SP: 3} {Responsable: dpareja@fi.uba.ar}
-├── TAREA [10.5]: BACKEND: Configurar e implementar el servidor de la aplicación para procesar las solicitudes {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
-├── TAREA [10.6]: BACKEND: Configurar la base de datos y los mecanismos de persistencia de la información de la plataforma {Sprint 1} {Talle: S} {SP: 3} {Responsable: isugai@fi.uba.ar}
-└── TAREA [10.7]: FRONTEND: Adaptar los componentes y las vistas de Lerna para su correcta visualización en computadoras, tablets y celulares {Sprint 1} {Talle: S} {SP: 3} {Responsable: dpareja@fi.uba.ar}
+├── TAREA [10.4]: FRONTEND: Implementar la estructura general de navegación e integración de las distintas secciones de Lerna {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: dpareja@fi.uba.ar}
+├── TAREA [10.5]: BACKEND: Configurar e implementar el servidor de la aplicación para procesar las solicitudes {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
+├── TAREA [10.6]: BACKEND: Configurar la base de datos y los mecanismos de persistencia de la información de la plataforma {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Must} {Responsable: isugai@fi.uba.ar}
+└── TAREA [10.7]: FRONTEND: Adaptar los componentes y las vistas de Lerna para su correcta visualización en computadoras, tablets y celulares {Sprint 1} {Talle: S} {SP: 3} {MoSCoW: Should} {Responsable: dpareja@fi.uba.ar}
 
 ÉPICA [11]: Entrega {Sprint 4} {Responsable: martinporto@gmail.com}
 ├── TAREA [11.1] Pruebas funcionales {Sprint 4} {Talle: L} {SP: 8} {Responsable: fbogovic@fi.uba.ar}
