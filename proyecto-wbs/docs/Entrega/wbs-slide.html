@@ -2,179 +2,222 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Vista derivada de la WBS - Lerna (Jira WBSO)</title>
+  <title>Estructura de Desglose del Trabajo (WBS) - Lerna (Jira LER)</title>
   <link rel="stylesheet" href="slides-theme.css">
   <style>
-    body { font-size: 1rem; }
+    body {
+      font-size: 1rem;
+      padding: 20px 15px;
+    }
 
-    /* Barra Superior de Resumen Oficial */
-    .wbs-header-bar {
+    .slide-wrapper {
+      width: 1560px;
+      padding: 28px 36px 28px 36px;
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-bar {
+      margin-bottom: 0;
+      padding-bottom: 12px;
+    }
+
+    .header-title {
+      font-size: 2.35rem;
+    }
+
+    /* Barra superior de controles + leyenda AirBnB */
+    .wbs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 0.625rem 1.25rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-    }
-
-    .wbs-meta-badges {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-    }
-
-    .meta-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .dot-n1 { width: 10px; height: 10px; border-radius: 2px; background: #6366f1; }
-    .dot-n2 { width: 10px; height: 10px; border-radius: 2px; background: #00b074; }
-    .dot-n3 { width: 10px; height: 10px; border-radius: 2px; background: #0284c7; }
-
-    .origin-badge {
-      font-family: var(--font-body);
-      font-size: 0.719rem;
-      color: #0369a1;
-      background: #e0f2fe;
-      border: 1px solid #bae6fd;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-weight: 700;
-    }
-
-    /* Grilla de los 4 Módulos Nivel 1 */
-    .wbs-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.125rem;
-      align-items: stretch;
-    }
-
-    .wbs-col {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 1.125rem 0.875rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
-      display: flex;
-      flex-direction: column;
-      border-top: 5px solid #64748b;
-    }
-
-    .col-mod-1 { border-top-color: #6366f1; }
-    .col-mod-2 { border-top-color: #00b074; }
-    .col-mod-3 { border-top-color: #f59e0b; }
-    .col-mod-4 { border-top-color: #0284c7; }
-
-    .wbs-col-header {
-      margin-bottom: 0.875rem;
-      padding-bottom: 0.625rem;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .wbs-col-badge {
-      font-size: 0.656rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-
-    .col-mod-1 .wbs-col-badge { background: #e0e7ff; color: #4338ca; }
-    .col-mod-2 .wbs-col-badge { background: #dcfce7; color: #15803d; }
-    .col-mod-3 .wbs-col-badge { background: #fef3c7; color: #b45309; }
-    .col-mod-4 .wbs-col-badge { background: #e0f2fe; color: #0369a1; }
-
-    .wbs-col-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #1e293b;
-      letter-spacing: -0.3px;
-    }
-
-    /* Contenedor de Componentes Nivel 2 */
-    .n2-container {
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-      flex: 1;
-    }
-
-    /* Caja Nivel 2 */
-    .n2-box {
+      gap: 10px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
-      padding: 0.5rem 0.625rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+      padding: 8px 14px;
+      font-family: var(--font-body);
     }
 
-    .n2-header {
+    .wbs-legend {
       display: flex;
       align-items: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #1e293b;
     }
 
-    .n2-tag {
-      font-family: monospace;
-      font-size: 0.656rem;
-      color: #ffffff;
-      background: #1e293b;
-      padding: 1px 5px;
-      border-radius: 3px;
+    .swatch {
+      width: 14px;
+      height: 11px;
+      display: inline-block;
+      border: 1.5px solid #000;
+    }
+    .sw-root { background: #ffffff; border-color: #000000; }
+    .sw-l1 { background: #fff2cc; border-color: #d6b656; }
+    .sw-l2 { background: #e1d5e7; border-color: #9673a6; }
+    .sw-l3 { background: #dae8fc; border-color: #6c8ebf; }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .col-mod-1 .n2-tag { background: #6366f1; }
-    .col-mod-2 .n2-tag { background: #00b074; }
-    .col-mod-3 .n2-tag { background: #f59e0b; }
-    .col-mod-4 .n2-tag { background: #0284c7; }
+    .view-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 7px;
+      gap: 3px;
+    }
 
-    /* Lista Nivel 3 (Paquetes de Trabajo Jira) */
-    .n3-list {
-      list-style: none;
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
       font-family: var(--font-body);
-      font-size: 0.656rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .ctrl-btn.primary {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: #1e293b;
+    }
+
+    .zoom-readout {
+      font-size: 0.74rem;
+      font-weight: 700;
       color: #475569;
-      line-height: 1.4;
-      padding-left: 4px;
-    }
-
-    .n3-list li {
-      position: relative;
-      padding-left: 10px;
-      margin-bottom: 2px;
-    }
-
-    .n3-list li::before {
-      content: "›";
-      position: absolute;
-      left: 0;
-      color: #94a3b8;
-      font-weight: 700;
-    }
-
-    .n3-code {
+      min-width: 44px;
+      text-align: center;
       font-family: monospace;
-      font-weight: 700;
-      color: #64748b;
-      margin-right: 2px;
+    }
+
+    /* Pills de enfoque rápido por Épica */
+    .epic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+    }
+
+    .epic-pill {
+      border: 1px solid #d6b656;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .epic-pill:hover {
+      background: #fef3c7;
+    }
+
+    .epic-pill.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    /* Lienzo interactivo con pan y zoom */
+    .wbs-viewport {
+      position: relative;
+      width: 100%;
+      height: 675px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .wbs-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .wbs-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .wbs-svg {
+      display: block;
+    }
+
+    .wbs-svg.hidden {
+      display: none;
+    }
+
+    .wbs-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-family: var(--font-body);
+      font-size: 0.71rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -184,273 +227,2151 @@
     <!-- Cabecera Principal -->
     <div class="header-bar">
       <div>
-        <h1 class="header-title">Estructura de Desglose del Trabajo</h1>
+        <h1 class="header-title">Estructura de Desglose del Trabajo (WBS)</h1>
       </div>
       <div class="header-tag tag-blue">
-        VISTA DERIVADA (JIRA WBSO)
+        JIRA LER · 11 ÉPICAS · 75 ÍTEMS · 146 SUBTAREAS · 245 SP
       </div>
     </div>
 
-    <!-- Barra de Metadatos y Origen Jira WBSO -->
-    <div class="wbs-header-bar">
-      <div class="wbs-meta-badges">
-        <span style="font-weight: 700; color: #1e293b;">Niveles:</span>
-        <div class="meta-badge"><span class="dot-n1"></span> Nivel 1: Módulos Principales (4)</div>
-        <div class="meta-badge"><span class="dot-n2"></span> Nivel 2: Componentes Funcionales (16)</div>
-        <div class="meta-badge"><span class="dot-n3"></span> Nivel 3: Paquetes de Trabajo Jira WBSO</div>
+    <!-- Barra de Leyenda y Controles -->
+    <div class="wbs-toolbar">
+      <div class="wbs-legend">
+        <span class="legend-item"><span class="swatch sw-root"></span> Nivel 0: Proyecto</span>
+        <span class="legend-item"><span class="swatch sw-l1"></span> Nivel 1: Épicas (11) / Entrega</span>
+        <span class="legend-item"><span class="swatch sw-l2"></span> Nivel 2: Historias y Tareas (75)</span>
+        <span class="legend-item"><span class="swatch sw-l3"></span> Nivel 3: Subtareas / Entregables</span>
       </div>
-      <div class="origin-badge">
-        Fuente de verdad: <a href="../../wbs-original.md">wbs-original.md</a>
+
+      <div class="toolbar-actions">
+        <div class="view-toggle" role="tablist">
+          <button class="toggle-btn active" id="btn-entregables" data-view="entregables">Vista Entregables</button>
+          <button class="toggle-btn" id="btn-completa" data-view="completa">Vista Completa (146 Subtareas)</button>
+        </div>
+
+        <div class="zoom-group">
+          <button class="ctrl-btn" id="zoom-out" title="Alejar">−</button>
+          <span class="zoom-readout" id="zoom-readout">100%</span>
+          <button class="ctrl-btn" id="zoom-in" title="Acercar">+</button>
+          <button class="ctrl-btn" id="zoom-fit" title="Ajustar al recuadro">Ajustar</button>
+          <button class="ctrl-btn primary" id="download-svg" title="Descargar SVG actual">Descargar SVG</button>
+        </div>
       </div>
     </div>
 
-    <!-- Grilla de los 4 Módulos Canónicos de Jira WBSO -->
-    <div class="wbs-grid-4">
+    <!-- Filtro rápido para hacer zoom directo sobre cualquier Épica durante la defensa -->
+    <div class="epic-bar" id="epic-bar">
+      <button class="epic-pill active" data-epic="all">Todas (11)</button>
+        <button class="epic-pill" data-epic="e_1">1. Usuarios</button>
+        <button class="epic-pill" data-epic="e_2">2. Publicaciones</button>
+        <button class="epic-pill" data-epic="e_3">3. Búsqueda</button>
+        <button class="epic-pill" data-epic="e_4">4. Solicitudes</button>
+        <button class="epic-pill" data-epic="e_5">5. Créditos</button>
+        <button class="epic-pill" data-epic="e_6">6. Historial</button>
+        <button class="epic-pill" data-epic="e_7">7. Calificaciones</button>
+        <button class="epic-pill" data-epic="e_8">8. Notificaciones</button>
+        <button class="epic-pill" data-epic="e_9">9. Admin</button>
+        <button class="epic-pill" data-epic="e_10">10. Web Integrada</button>
+        <button class="epic-pill" data-epic="e_11">11. Entrega</button>
+    </div>
 
-      <!-- ==================== 1. PRODUCTO Y DISEÑO ==================== -->
-      <div class="wbs-col col-mod-1">
-        <div class="wbs-col-header">
-          <span class="wbs-col-badge">Nivel 1 • Módulo 1</span>
-          <h2 class="wbs-col-title">1. Producto y diseño</h2>
-        </div>
-
-        <div class="n2-container">
-          <!-- 1.1 Planificación y definición MVP -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">1.1</span> Planificación y definición MVP
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">1.1.1</span> Redacción especificación MVP V3</li>
-              <li><span class="n3-code">1.1.5</span> Carga y configuración tablero Jira</li>
-              <li><span class="n3-code">1.1.6</span> Política contenidos permitidos</li>
-              <li><span class="n3-code">1.1.7</span> Casos de uso</li>
-            </ul>
-          </div>
-
-          <!-- 1.2 Gestión, despliegue e integración -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">1.2</span> Gestión, despliegue e integración
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">1.2.1</span> Liderazgo del proyecto</li>
-              <li><span class="n3-code">1.2.2</span> Selección hosting y deploy frontend</li>
-              <li><span class="n3-code">1.2.3</span> Selección hosting y deploy backend</li>
-              <li><span class="n3-code">1.2.4</span> Integración CI/CD y código fuente</li>
-            </ul>
-          </div>
-        </div>
+    <!-- Visor Interactivo del Diagrama WBS -->
+    <div class="wbs-viewport" id="viewport">
+      <div class="wbs-stage" id="stage">
+        <svg id="svg-entregables" class="wbs-svg" xmlns="http://www.w3.org/2000/svg" width="3308" height="2288" viewBox="0 0 3308 2288">
+  <title>WBS Lerna — Entregables (Jira LER)</title>
+  <defs>
+    <marker id="arrow-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#111111" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="3308" height="2288" fill="#ffffff" />
+  <g id="edges" fill="none" stroke="#111111" stroke-width="1.15" stroke-linejoin="miter">
+    <polyline points="1654.0,90.0 1654.0,118.0 137.5,118.0 137.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,261.2 86.0,261.2" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,329.8 86.0,329.8" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,391.0 86.0,391.0" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,452.2 86.0,452.2" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,520.8 86.0,520.8" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,582.0 86.0,582.0" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,643.2 86.0,643.2" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,718.5 86.0,718.5" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,807.2 86.0,807.2" marker-end="url(#arrow-e)" />
+    <polyline points="66.0,208.0 66.0,882.5 86.0,882.5" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 407.5,118.0 407.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="336.0,208.0 336.0,254.0 356.0,254.0" marker-end="url(#arrow-e)" />
+    <polyline points="336.0,208.0 336.0,322.0 356.0,322.0" marker-end="url(#arrow-e)" />
+    <polyline points="336.0,208.0 336.0,390.5 356.0,390.5" marker-end="url(#arrow-e)" />
+    <polyline points="336.0,208.0 336.0,445.5 356.0,445.5" marker-end="url(#arrow-e)" />
+    <polyline points="336.0,208.0 336.0,500.5 356.0,500.5" marker-end="url(#arrow-e)" />
+    <polyline points="336.0,208.0 336.0,555.5 356.0,555.5" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 677.5,118.0 677.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,254.5 626.0,254.5" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,309.5 626.0,309.5" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,364.5 626.0,364.5" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,419.5 626.0,419.5" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,474.5 626.0,474.5" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,536.2 626.0,536.2" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,604.8 626.0,604.8" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,666.5 626.0,666.5" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,728.2 626.0,728.2" marker-end="url(#arrow-e)" />
+    <polyline points="606.0,208.0 606.0,796.8 626.0,796.8" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 947.5,118.0 947.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,254.0 896.0,254.0" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,322.0 896.0,322.0" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,390.5 896.0,390.5" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,445.5 896.0,445.5" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,500.5 896.0,500.5" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,562.2 896.0,562.2" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,630.8 896.0,630.8" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,692.5 896.0,692.5" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,747.5 896.0,747.5" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,816.0 896.0,816.0" marker-end="url(#arrow-e)" />
+    <polyline points="876.0,208.0 876.0,891.2 896.0,891.2" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 1217.5,118.0 1217.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="1146.0,208.0 1146.0,261.2 1166.0,261.2" marker-end="url(#arrow-e)" />
+    <polyline points="1146.0,208.0 1146.0,329.8 1166.0,329.8" marker-end="url(#arrow-e)" />
+    <polyline points="1146.0,208.0 1146.0,398.2 1166.0,398.2" marker-end="url(#arrow-e)" />
+    <polyline points="1146.0,208.0 1146.0,466.8 1166.0,466.8" marker-end="url(#arrow-e)" />
+    <polyline points="1146.0,208.0 1146.0,535.2 1166.0,535.2" marker-end="url(#arrow-e)" />
+    <polyline points="1146.0,208.0 1146.0,597.0 1166.0,597.0" marker-end="url(#arrow-e)" />
+    <polyline points="1146.0,208.0 1146.0,652.0 1166.0,652.0" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 1487.5,118.0 1487.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="1416.0,208.0 1416.0,261.2 1436.0,261.2" marker-end="url(#arrow-e)" />
+    <polyline points="1416.0,208.0 1416.0,336.5 1436.0,336.5" marker-end="url(#arrow-e)" />
+    <polyline points="1416.0,208.0 1416.0,405.0 1436.0,405.0" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 1757.5,118.0 1757.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="1686.0,208.0 1686.0,254.5 1706.0,254.5" marker-end="url(#arrow-e)" />
+    <polyline points="1686.0,208.0 1686.0,309.5 1706.0,309.5" marker-end="url(#arrow-e)" />
+    <polyline points="1686.0,208.0 1686.0,364.5 1706.0,364.5" marker-end="url(#arrow-e)" />
+    <polyline points="1686.0,208.0 1686.0,426.2 1706.0,426.2" marker-end="url(#arrow-e)" />
+    <polyline points="1686.0,208.0 1686.0,488.0 1706.0,488.0" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 2027.5,118.0 2027.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="1956.0,208.0 1956.0,268.0 1976.0,268.0" marker-end="url(#arrow-e)" />
+    <polyline points="1956.0,208.0 1956.0,336.5 1976.0,336.5" marker-end="url(#arrow-e)" />
+    <polyline points="1956.0,208.0 1956.0,391.5 1976.0,391.5" marker-end="url(#arrow-e)" />
+    <polyline points="1956.0,208.0 1956.0,480.2 1976.0,480.2" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 2297.5,118.0 2297.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="2226.0,208.0 2226.0,254.5 2246.0,254.5" marker-end="url(#arrow-e)" />
+    <polyline points="2226.0,208.0 2226.0,309.5 2246.0,309.5" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 2567.5,118.0 2567.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="2496.0,208.0 2496.0,254.5 2516.0,254.5" marker-end="url(#arrow-e)" />
+    <polyline points="2496.0,208.0 2496.0,309.5 2516.0,309.5" marker-end="url(#arrow-e)" />
+    <polyline points="2496.0,208.0 2496.0,371.2 2516.0,371.2" marker-end="url(#arrow-e)" />
+    <polyline points="2496.0,208.0 2496.0,453.2 2516.0,453.2" marker-end="url(#arrow-e)" />
+    <polyline points="2496.0,208.0 2496.0,542.0 2516.0,542.0" marker-end="url(#arrow-e)" />
+    <polyline points="2496.0,208.0 2496.0,630.8 2516.0,630.8" marker-end="url(#arrow-e)" />
+    <polyline points="2496.0,208.0 2496.0,733.0 2516.0,733.0" marker-end="url(#arrow-e)" />
+    <polyline points="1654.0,90.0 1654.0,118.0 2837.5,118.0 2837.5,152.0" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,254.0 2786.0,254.0" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,249.0 3020.0,249.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,274.0 2886.0,286.0 3020.0,286.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,274.0 2886.0,323.0 3020.0,323.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,274.0 2886.0,360.0 3020.0,360.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,274.0 2886.0,397.0 3020.0,397.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,274.0 2886.0,434.0 3020.0,434.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,274.0 2886.0,471.0 3020.0,471.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,274.0 2886.0,508.0 3020.0,508.0" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,557.0 2786.0,557.0" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,552.0 3020.0,552.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,577.0 2886.0,589.0 3020.0,589.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,577.0 2886.0,626.0 3020.0,626.0" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,675.0 2786.0,675.0" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,670.0 3020.0,670.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,695.0 2886.0,707.0 3020.0,707.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,695.0 2886.0,744.0 3020.0,744.0" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,793.5 2786.0,793.5" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,788.0 3020.0,788.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,814.0 2886.0,825.0 3020.0,825.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,814.0 2886.0,862.0 3020.0,862.0" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,911.0 2786.0,911.0" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,910.5 3020.0,910.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,931.0 2886.0,956.5 3020.0,956.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,931.0 2886.0,998.0 3020.0,998.0" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,1047.0 2786.0,1047.0" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,1042.0 3020.0,1042.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1067.0 2886.0,1079.0 3020.0,1079.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1067.0 2886.0,1116.0 3020.0,1116.0" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,1165.0 2786.0,1165.0" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,1164.5 3020.0,1164.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1185.0 2886.0,1210.5 3020.0,1210.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1185.0 2886.0,1256.5 3020.0,1256.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1185.0 2886.0,1302.5 3020.0,1302.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1185.0 2886.0,1354.8 3020.0,1354.8" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,1414.5 2786.0,1414.5" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,1409.5 3020.0,1409.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1451.0 3020.0,1451.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1492.5 3020.0,1492.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1529.5 3020.0,1529.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1577.2 3020.0,1577.2" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1625.0 3020.0,1625.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1662.0 3020.0,1662.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1699.0 3020.0,1699.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1736.0 3020.0,1736.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1773.0 3020.0,1773.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1810.0 3020.0,1810.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1851.5 3020.0,1851.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1897.5 3020.0,1897.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1939.0 3020.0,1939.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,1976.0 3020.0,1976.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,2013.0 3020.0,2013.0" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,1434.5 2886.0,2054.5 3020.0,2054.5" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,2115.2 2786.0,2115.2" marker-end="url(#arrow-e)" />
+    <polyline points="2766.0,208.0 2766.0,2176.5 2786.0,2176.5" marker-end="url(#arrow-e)" />
+    <polyline points="2986.0,2171.5 3020.0,2171.5" marker-end="url(#arrow-e)" />
+    <polyline points="2886.0,2196.5 2886.0,2208.5 3020.0,2208.5" marker-end="url(#arrow-e)" />
+  </g>
+  <g id="nodes" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#111111">
+    <g id="root" data-level="0"><rect x="1509.0" y="36.0" width="290.0" height="54.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" />
+      <text x="1654.0" y="59.3" font-size="12.5" font-weight="700">Lerna</text>
+      <text x="1654.0" y="76.3" font-size="10.5">Plataforma de intercambio de aprendizajes</text>
+    </g>
+    <g id="e_1" data-level="1"><rect x="50.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="137.5" y="176.7" font-size="11.5">1 Sistema de usuarios</text>
+      <text x="137.5" y="191.7" font-size="11.5">y perfiles</text>
+    </g>
+    <g id="i_1_1" data-level="2"><rect x="86.0" y="234.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="251.5" font-size="10.5">1.1 Registrarme en la</text>
+      <text x="186.0" y="265.0" font-size="10.5">plataforma ingresando mis</text>
+      <text x="186.0" y="278.5" font-size="10.5">datos personales</text>
+    </g>
+    <g id="i_1_2" data-level="2"><rect x="86.0" y="302.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="320.0" font-size="10.5">1.2 Iniciar sesión con mi</text>
+      <text x="186.0" y="333.5" font-size="10.5">correo electrónico y</text>
+      <text x="186.0" y="347.0" font-size="10.5">contraseña</text>
+    </g>
+    <g id="i_1_3" data-level="2"><rect x="86.0" y="371.0" width="200.0" height="40.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="394.8" font-size="10.5">1.3 Cerrar sesión</text>
+    </g>
+    <g id="i_1_4" data-level="2"><rect x="86.0" y="425.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="442.5" font-size="10.5">1.4 Solicitar la recuperación</text>
+      <text x="186.0" y="456.0" font-size="10.5">de mi contraseña mediante mi</text>
+      <text x="186.0" y="469.5" font-size="10.5">correo electrónico</text>
+    </g>
+    <g id="i_1_5" data-level="2"><rect x="86.0" y="493.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="511.0" font-size="10.5">1.5 Establecer una nueva</text>
+      <text x="186.0" y="524.5" font-size="10.5">contraseña mediante el enlace</text>
+      <text x="186.0" y="538.0" font-size="10.5">de recuperación recibido</text>
+    </g>
+    <g id="i_1_6" data-level="2"><rect x="86.0" y="562.0" width="200.0" height="40.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="585.8" font-size="10.5">1.6 Visualizar mi perfil</text>
+    </g>
+    <g id="i_1_7" data-level="2"><rect x="86.0" y="616.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="633.5" font-size="10.5">1.7 Modificar mi información</text>
+      <text x="186.0" y="647.0" font-size="10.5">personal y mi imagen de</text>
+      <text x="186.0" y="660.5" font-size="10.5">perfil</text>
+    </g>
+    <g id="i_1_8" data-level="2"><rect x="86.0" y="684.5" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="702.0" font-size="10.5">1.8 Seleccionar y modificar</text>
+      <text x="186.0" y="715.5" font-size="10.5">los conocimientos que puedo</text>
+      <text x="186.0" y="729.0" font-size="10.5">enseñar, indicando mi nivel</text>
+      <text x="186.0" y="742.5" font-size="10.5">de conocimiento</text>
+    </g>
+    <g id="i_1_9" data-level="2"><rect x="86.0" y="766.5" width="200.0" height="81.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="784.0" font-size="10.5">1.9 Seleccionar y modificar</text>
+      <text x="186.0" y="797.5" font-size="10.5">los conocimientos que deseo</text>
+      <text x="186.0" y="811.0" font-size="10.5">aprender, indicando mi nivel</text>
+      <text x="186.0" y="824.5" font-size="10.5">de conocimiento actual y el</text>
+      <text x="186.0" y="838.0" font-size="10.5">nivel que deseo alcanzar</text>
+    </g>
+    <g id="i_1_10" data-level="2"><rect x="86.0" y="862.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="879.5" font-size="10.5">1.10 Indicar mis días y</text>
+      <text x="186.0" y="893.0" font-size="10.5">horarios disponibles</text>
+    </g>
+    <g id="e_2" data-level="1"><rect x="320.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="407.5" y="176.7" font-size="11.5">2 Sistema de</text>
+      <text x="407.5" y="191.7" font-size="11.5">publicaciones</text>
+    </g>
+    <g id="i_2_1" data-level="2"><rect x="356.0" y="234.0" width="200.0" height="40.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="456.0" y="257.8" font-size="10.5">2.1 Crear una publicación</text>
+    </g>
+    <g id="i_2_2" data-level="2"><rect x="356.0" y="288.0" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="456.0" y="305.5" font-size="10.5">2.2 Definir la descripción,</text>
+      <text x="456.0" y="319.0" font-size="10.5">categoría, nivel, modalidad,</text>
+      <text x="456.0" y="332.5" font-size="10.5">duración y valor en créditos</text>
+      <text x="456.0" y="346.0" font-size="10.5">de mi publicación</text>
+    </g>
+    <g id="i_2_3" data-level="2"><rect x="356.0" y="370.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="456.0" y="387.5" font-size="10.5">2.3 Visualizar mis</text>
+      <text x="456.0" y="401.0" font-size="10.5">publicaciones</text>
+    </g>
+    <g id="i_2_4" data-level="2"><rect x="356.0" y="425.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="456.0" y="442.5" font-size="10.5">2.4 Modificar la información</text>
+      <text x="456.0" y="456.0" font-size="10.5">de mis publicaciones</text>
+    </g>
+    <g id="i_2_5" data-level="2"><rect x="356.0" y="480.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="456.0" y="497.5" font-size="10.5">2.5 Eliminar mis</text>
+      <text x="456.0" y="511.0" font-size="10.5">publicaciones</text>
+    </g>
+    <g id="i_2_6" data-level="2"><rect x="356.0" y="535.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="456.0" y="552.5" font-size="10.5">2.6 Validar el contenido de</text>
+      <text x="456.0" y="566.0" font-size="10.5">las publicaciones</text>
+    </g>
+    <g id="e_3" data-level="1"><rect x="590.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="677.5" y="169.2" font-size="11.5">3 Sistema de búsqueda</text>
+      <text x="677.5" y="184.2" font-size="11.5">y descubrimiento de</text>
+      <text x="677.5" y="199.2" font-size="11.5">clases</text>
+    </g>
+    <g id="i_3_1" data-level="2"><rect x="626.0" y="234.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="251.5" font-size="10.5">3.1 Buscar publicaciones por</text>
+      <text x="726.0" y="265.0" font-size="10.5">nombre o término</text>
+    </g>
+    <g id="i_3_2" data-level="2"><rect x="626.0" y="289.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="306.5" font-size="10.5">3.2 Filtrar las publicaciones</text>
+      <text x="726.0" y="320.0" font-size="10.5">por categoría y subcategoría</text>
+    </g>
+    <g id="i_3_3" data-level="2"><rect x="626.0" y="344.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="361.5" font-size="10.5">3.3 Filtrar las publicaciones</text>
+      <text x="726.0" y="375.0" font-size="10.5">por nivel</text>
+    </g>
+    <g id="i_3_4" data-level="2"><rect x="626.0" y="399.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="416.5" font-size="10.5">3.4 Filtrar las publicaciones</text>
+      <text x="726.0" y="430.0" font-size="10.5">por modalidad</text>
+    </g>
+    <g id="i_3_5" data-level="2"><rect x="626.0" y="454.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="471.5" font-size="10.5">3.5 Filtrar las publicaciones</text>
+      <text x="726.0" y="485.0" font-size="10.5">por días y rango horario</text>
+    </g>
+    <g id="i_3_6" data-level="2"><rect x="626.0" y="509.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="526.5" font-size="10.5">3.6 Filtrar las publicaciones</text>
+      <text x="726.0" y="540.0" font-size="10.5">según su compatibilidad</text>
+      <text x="726.0" y="553.5" font-size="10.5">horaria</text>
+    </g>
+    <g id="i_3_7" data-level="2"><rect x="626.0" y="577.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="595.0" font-size="10.5">3.7 Visualizar las</text>
+      <text x="726.0" y="608.5" font-size="10.5">publicaciones que coinciden</text>
+      <text x="726.0" y="622.0" font-size="10.5">con mi búsqueda y filtros</text>
+    </g>
+    <g id="i_3_8" data-level="2"><rect x="626.0" y="646.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="663.5" font-size="10.5">3.8 Consultar la información</text>
+      <text x="726.0" y="677.0" font-size="10.5">detallada de una publicación</text>
+    </g>
+    <g id="i_3_9" data-level="2"><rect x="626.0" y="701.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="718.5" font-size="10.5">3.9 Navegar por los</text>
+      <text x="726.0" y="732.0" font-size="10.5">resultados de búsqueda</text>
+      <text x="726.0" y="745.5" font-size="10.5">mediante páginas</text>
+    </g>
+    <g id="i_3_10" data-level="2"><rect x="626.0" y="769.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="726.0" y="787.0" font-size="10.5">3.10 Visualizar publicaciones</text>
+      <text x="726.0" y="800.5" font-size="10.5">de clases recomendadas según</text>
+      <text x="726.0" y="814.0" font-size="10.5">mis conocimientos e intereses</text>
+    </g>
+    <g id="e_4" data-level="1"><rect x="860.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="947.5" y="176.7" font-size="11.5">4 Sistema de</text>
+      <text x="947.5" y="191.7" font-size="11.5">solicitudes y sesiones</text>
+    </g>
+    <g id="i_4_1" data-level="2"><rect x="896.0" y="234.0" width="200.0" height="40.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="257.8" font-size="10.5">4.1 Enviar una solicitud</text>
+    </g>
+    <g id="i_4_2" data-level="2"><rect x="896.0" y="288.0" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="305.5" font-size="10.5">4.2 Seleccionar uno de los</text>
+      <text x="996.0" y="319.0" font-size="10.5">horarios disponibles de la</text>
+      <text x="996.0" y="332.5" font-size="10.5">publicación al solicitar una</text>
+      <text x="996.0" y="346.0" font-size="10.5">clase</text>
+    </g>
+    <g id="i_4_3" data-level="2"><rect x="896.0" y="370.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="387.5" font-size="10.5">4.3 Consultar las solicitudes</text>
+      <text x="996.0" y="401.0" font-size="10.5">pendientes que recibí</text>
+    </g>
+    <g id="i_4_4" data-level="2"><rect x="896.0" y="425.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="442.5" font-size="10.5">4.4 Aceptar una solicitud</text>
+      <text x="996.0" y="456.0" font-size="10.5">recibida</text>
+    </g>
+    <g id="i_4_5" data-level="2"><rect x="896.0" y="480.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="497.5" font-size="10.5">4.5 Rechazar una solicitud</text>
+      <text x="996.0" y="511.0" font-size="10.5">recibida</text>
+    </g>
+    <g id="i_4_6" data-level="2"><rect x="896.0" y="535.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="552.5" font-size="10.5">4.6 Consultar las solicitudes</text>
+      <text x="996.0" y="566.0" font-size="10.5">que envié y que todavía están</text>
+      <text x="996.0" y="579.5" font-size="10.5">pendientes</text>
+    </g>
+    <g id="i_4_7" data-level="2"><rect x="896.0" y="603.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="621.0" font-size="10.5">4.7 Cancelar una solicitud</text>
+      <text x="996.0" y="634.5" font-size="10.5">enviada que todavía está</text>
+      <text x="996.0" y="648.0" font-size="10.5">pendiente</text>
+    </g>
+    <g id="i_4_8" data-level="2"><rect x="896.0" y="672.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="689.5" font-size="10.5">4.8 Consultar las sesiones</text>
+      <text x="996.0" y="703.0" font-size="10.5">aceptadas en mi agenda</text>
+    </g>
+    <g id="i_4_9" data-level="2"><rect x="896.0" y="727.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="744.5" font-size="10.5">4.9 Consultar los detalles de</text>
+      <text x="996.0" y="758.0" font-size="10.5">una sesión de mi agenda</text>
+    </g>
+    <g id="i_4_10" data-level="2"><rect x="896.0" y="782.0" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="799.5" font-size="10.5">4.10 Cancelar una sesión</text>
+      <text x="996.0" y="813.0" font-size="10.5">aceptada respetando las</text>
+      <text x="996.0" y="826.5" font-size="10.5">condiciones y plazos</text>
+      <text x="996.0" y="840.0" font-size="10.5">establecidos</text>
+    </g>
+    <g id="i_4_11" data-level="2"><rect x="896.0" y="864.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="996.0" y="881.5" font-size="10.5">4.11 Intercambiar mensajes</text>
+      <text x="996.0" y="895.0" font-size="10.5">con el otro participante de</text>
+      <text x="996.0" y="908.5" font-size="10.5">una sesión</text>
+    </g>
+    <g id="e_5" data-level="1"><rect x="1130.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="1217.5" y="176.7" font-size="11.5">5 Sistema de créditos</text>
+      <text x="1217.5" y="191.7" font-size="11.5">virtuales</text>
+    </g>
+    <g id="i_5_1" data-level="2"><rect x="1166.0" y="234.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1266.0" y="251.5" font-size="10.5">5.1 Consultar mi saldo de</text>
+      <text x="1266.0" y="265.0" font-size="10.5">créditos disponibles,</text>
+      <text x="1266.0" y="278.5" font-size="10.5">reservados y totales</text>
+    </g>
+    <g id="i_5_2" data-level="2"><rect x="1166.0" y="302.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1266.0" y="320.0" font-size="10.5">5.2 Asignar créditos</text>
+      <text x="1266.0" y="333.5" font-size="10.5">iniciales a los usuarios</text>
+      <text x="1266.0" y="347.0" font-size="10.5">registrados</text>
+    </g>
+    <g id="i_5_3" data-level="2"><rect x="1166.0" y="371.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1266.0" y="388.5" font-size="10.5">5.3 Reservar los créditos</text>
+      <text x="1266.0" y="402.0" font-size="10.5">correspondientes al confirmar</text>
+      <text x="1266.0" y="415.5" font-size="10.5">una solicitud de intercambio</text>
+    </g>
+    <g id="i_5_4" data-level="2"><rect x="1166.0" y="439.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1266.0" y="457.0" font-size="10.5">5.4 Liberar los créditos</text>
+      <text x="1266.0" y="470.5" font-size="10.5">reservados cuando una</text>
+      <text x="1266.0" y="484.0" font-size="10.5">operación se cancela</text>
+    </g>
+    <g id="i_5_5" data-level="2"><rect x="1166.0" y="508.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1266.0" y="525.5" font-size="10.5">5.5 Transferir los créditos</text>
+      <text x="1266.0" y="539.0" font-size="10.5">correspondientes al completar</text>
+      <text x="1266.0" y="552.5" font-size="10.5">una sesión</text>
+    </g>
+    <g id="i_5_6" data-level="2"><rect x="1166.0" y="576.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1266.0" y="594.0" font-size="10.5">5.6 Registrar los movimientos</text>
+      <text x="1266.0" y="607.5" font-size="10.5">de créditos</text>
+    </g>
+    <g id="i_5_7" data-level="2"><rect x="1166.0" y="631.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1266.0" y="649.0" font-size="10.5">5.7 Consultar el historial de</text>
+      <text x="1266.0" y="662.5" font-size="10.5">movimientos de créditos</text>
+    </g>
+    <g id="e_6" data-level="1"><rect x="1400.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="1487.5" y="184.2" font-size="11.5">6 Sistema de historial</text>
+    </g>
+    <g id="i_6_1" data-level="2"><rect x="1436.0" y="234.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1536.0" y="251.5" font-size="10.5">6.1 Consultar el historial de</text>
+      <text x="1536.0" y="265.0" font-size="10.5">las sesiones en las que</text>
+      <text x="1536.0" y="278.5" font-size="10.5">participé</text>
+    </g>
+    <g id="i_6_2" data-level="2"><rect x="1436.0" y="302.5" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1536.0" y="320.0" font-size="10.5">6.2 Distinguir las sesiones</text>
+      <text x="1536.0" y="333.5" font-size="10.5">en las que participé como</text>
+      <text x="1536.0" y="347.0" font-size="10.5">profesor de aquellas en las</text>
+      <text x="1536.0" y="360.5" font-size="10.5">que participé como alumno</text>
+    </g>
+    <g id="i_6_3" data-level="2"><rect x="1436.0" y="384.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1536.0" y="402.0" font-size="10.5">6.3 Consultar los detalles de</text>
+      <text x="1536.0" y="415.5" font-size="10.5">una sesión finalizada</text>
+    </g>
+    <g id="e_7" data-level="1"><rect x="1670.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="1757.5" y="169.2" font-size="11.5">7 Sistema de</text>
+      <text x="1757.5" y="184.2" font-size="11.5">calificaciones y</text>
+      <text x="1757.5" y="199.2" font-size="11.5">reputación</text>
+    </g>
+    <g id="i_7_1" data-level="2"><rect x="1706.0" y="234.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1806.0" y="251.5" font-size="10.5">7.1 Calificar una sesión</text>
+      <text x="1806.0" y="265.0" font-size="10.5">realizada</text>
+    </g>
+    <g id="i_7_2" data-level="2"><rect x="1706.0" y="289.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1806.0" y="306.5" font-size="10.5">7.2 Asignar una puntuación</text>
+      <text x="1806.0" y="320.0" font-size="10.5">mediante estrellas</text>
+    </g>
+    <g id="i_7_3" data-level="2"><rect x="1706.0" y="344.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1806.0" y="361.5" font-size="10.5">7.3 Agregar un comentario a</text>
+      <text x="1806.0" y="375.0" font-size="10.5">mi calificación</text>
+    </g>
+    <g id="i_7_4" data-level="2"><rect x="1706.0" y="399.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1806.0" y="416.5" font-size="10.5">7.4 Visualizar el promedio de</text>
+      <text x="1806.0" y="430.0" font-size="10.5">calificaciones de otros</text>
+      <text x="1806.0" y="443.5" font-size="10.5">usuarios</text>
+    </g>
+    <g id="i_7_5" data-level="2"><rect x="1706.0" y="467.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1806.0" y="485.0" font-size="10.5">7.5 Visualizar mi promedio de</text>
+      <text x="1806.0" y="498.5" font-size="10.5">calificaciones en mi perfil</text>
+    </g>
+    <g id="e_8" data-level="1"><rect x="1940.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2027.5" y="176.7" font-size="11.5">8 Sistema de</text>
+      <text x="2027.5" y="191.7" font-size="11.5">notificaciones</text>
+    </g>
+    <g id="i_8_1" data-level="2"><rect x="1976.0" y="234.0" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2076.0" y="251.5" font-size="10.5">8.1 Recibir notificaciones</text>
+      <text x="2076.0" y="265.0" font-size="10.5">sobre las novedades</text>
+      <text x="2076.0" y="278.5" font-size="10.5">relacionadas con mis</text>
+      <text x="2076.0" y="292.0" font-size="10.5">solicitudes y sesiones</text>
+    </g>
+    <g id="i_8_2" data-level="2"><rect x="1976.0" y="316.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2076.0" y="333.5" font-size="10.5">8.2 Consultar mis</text>
+      <text x="2076.0" y="347.0" font-size="10.5">notificaciones</text>
+    </g>
+    <g id="i_8_3" data-level="2"><rect x="1976.0" y="371.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2076.0" y="388.5" font-size="10.5">8.3 Marcar una notificación</text>
+      <text x="2076.0" y="402.0" font-size="10.5">como leída</text>
+    </g>
+    <g id="i_8_4" data-level="2"><rect x="1976.0" y="426.0" width="200.0" height="108.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2076.0" y="443.5" font-size="10.5">8.4 Recibir un correo</text>
+      <text x="2076.0" y="457.0" font-size="10.5">electrónico cuando recibo una</text>
+      <text x="2076.0" y="470.5" font-size="10.5">solicitud de clase, cuando</text>
+      <text x="2076.0" y="484.0" font-size="10.5">una solicitud que envié es</text>
+      <text x="2076.0" y="497.5" font-size="10.5">aceptada o rechazada, o</text>
+      <text x="2076.0" y="511.0" font-size="10.5">cuando recibo un nuevo</text>
+      <text x="2076.0" y="524.5" font-size="10.5">mensaje</text>
+    </g>
+    <g id="e_9" data-level="1"><rect x="2210.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2297.5" y="176.7" font-size="11.5">9 Panel de</text>
+      <text x="2297.5" y="191.7" font-size="11.5">administración</text>
+    </g>
+    <g id="i_9_1" data-level="2"><rect x="2246.0" y="234.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2346.0" y="251.5" font-size="10.5">9.1 Consultar las denuncias</text>
+      <text x="2346.0" y="265.0" font-size="10.5">recibidas</text>
+    </g>
+    <g id="i_9_2" data-level="2"><rect x="2246.0" y="289.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2346.0" y="306.5" font-size="10.5">9.2 Resolver las denuncias</text>
+      <text x="2346.0" y="320.0" font-size="10.5">recibidas</text>
+    </g>
+    <g id="e_10" data-level="1"><rect x="2480.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2567.5" y="176.7" font-size="11.5">10 Aplicación web</text>
+      <text x="2567.5" y="191.7" font-size="11.5">integrada</text>
+    </g>
+    <g id="i_10_1" data-level="2"><rect x="2516.0" y="234.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2616.0" y="251.5" font-size="10.5">10.1 Acceder a Lerna mediante</text>
+      <text x="2616.0" y="265.0" font-size="10.5">una aplicación web</text>
+    </g>
+    <g id="i_10_2" data-level="2"><rect x="2516.0" y="289.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2616.0" y="306.5" font-size="10.5">10.2 Navegar entre las</text>
+      <text x="2616.0" y="320.0" font-size="10.5">distintas secciones de Lerna</text>
+    </g>
+    <g id="i_10_3" data-level="2"><rect x="2516.0" y="344.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2616.0" y="361.5" font-size="10.5">10.3 Utilizar Lerna desde</text>
+      <text x="2616.0" y="375.0" font-size="10.5">distintos dispositivos y</text>
+      <text x="2616.0" y="388.5" font-size="10.5">tamaños de pantalla</text>
+    </g>
+    <g id="i_10_4" data-level="2"><rect x="2516.0" y="412.5" width="200.0" height="81.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2616.0" y="430.0" font-size="10.5">10.4 FRONTEND: Implementar la</text>
+      <text x="2616.0" y="443.5" font-size="10.5">estructura general de</text>
+      <text x="2616.0" y="457.0" font-size="10.5">navegación e integración de</text>
+      <text x="2616.0" y="470.5" font-size="10.5">las distintas secciones de</text>
+      <text x="2616.0" y="484.0" font-size="10.5">Lerna</text>
+    </g>
+    <g id="i_10_5" data-level="2"><rect x="2516.0" y="508.0" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2616.0" y="525.5" font-size="10.5">10.5 BACKEND: Configurar e</text>
+      <text x="2616.0" y="539.0" font-size="10.5">implementar el servidor de la</text>
+      <text x="2616.0" y="552.5" font-size="10.5">aplicación para procesar las</text>
+      <text x="2616.0" y="566.0" font-size="10.5">solicitudes</text>
+    </g>
+    <g id="i_10_6" data-level="2"><rect x="2516.0" y="590.0" width="200.0" height="81.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2616.0" y="607.5" font-size="10.5">10.6 BACKEND: Configurar la</text>
+      <text x="2616.0" y="621.0" font-size="10.5">base de datos y los</text>
+      <text x="2616.0" y="634.5" font-size="10.5">mecanismos de persistencia de</text>
+      <text x="2616.0" y="648.0" font-size="10.5">la información de la</text>
+      <text x="2616.0" y="661.5" font-size="10.5">plataforma</text>
+    </g>
+    <g id="i_10_7" data-level="2"><rect x="2516.0" y="685.5" width="200.0" height="95.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2616.0" y="703.0" font-size="10.5">10.7 FRONTEND: Adaptar los</text>
+      <text x="2616.0" y="716.5" font-size="10.5">componentes y las vistas de</text>
+      <text x="2616.0" y="730.0" font-size="10.5">Lerna para su correcta</text>
+      <text x="2616.0" y="743.5" font-size="10.5">visualización en</text>
+      <text x="2616.0" y="757.0" font-size="10.5">computadoras, tablets y</text>
+      <text x="2616.0" y="770.5" font-size="10.5">celulares</text>
+    </g>
+    <g id="e_11" data-level="1"><rect x="2750.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2837.5" y="184.2" font-size="11.5">11 Entrega</text>
+    </g>
+    <g id="i_11_1" data-level="2"><rect x="2786.0" y="234.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="257.8" font-size="10.5">11.1 Pruebas funcionales</text>
+    </g>
+    <g id="s_11_1_1" data-level="3"><rect x="3020.0" y="234.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="252.5" font-size="9.8">11.1.1 Registro</text>
+    </g>
+    <g id="s_11_1_2" data-level="3"><rect x="3020.0" y="271.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="289.5" font-size="9.8">11.1.2 Publicación</text>
+    </g>
+    <g id="s_11_1_3" data-level="3"><rect x="3020.0" y="308.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="326.5" font-size="9.8">11.1.3 Búsqueda</text>
+    </g>
+    <g id="s_11_1_4" data-level="3"><rect x="3020.0" y="345.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="363.5" font-size="9.8">11.1.4 Solicitud</text>
+    </g>
+    <g id="s_11_1_5" data-level="3"><rect x="3020.0" y="382.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="400.5" font-size="9.8">11.1.5 Aceptación</text>
+    </g>
+    <g id="s_11_1_6" data-level="3"><rect x="3020.0" y="419.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="437.5" font-size="9.8">11.1.6 Cancelación</text>
+    </g>
+    <g id="s_11_1_7" data-level="3"><rect x="3020.0" y="456.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="474.5" font-size="9.8">11.1.7 Finalización</text>
+    </g>
+    <g id="s_11_1_8" data-level="3"><rect x="3020.0" y="493.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="511.5" font-size="9.8">11.1.8 Calificación</text>
+    </g>
+    <g id="i_11_2" data-level="2"><rect x="2786.0" y="537.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="560.8" font-size="10.5">11.2 Pruebas de integración</text>
+    </g>
+    <g id="s_11_2_1" data-level="3"><rect x="3020.0" y="537.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="555.5" font-size="9.8">11.2.1 Publicación y persistencia</text>
+    </g>
+    <g id="s_11_2_2" data-level="3"><rect x="3020.0" y="574.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="592.5" font-size="9.8">11.2.2 Solicitud entre cuentas</text>
+    </g>
+    <g id="s_11_2_3" data-level="3"><rect x="3020.0" y="611.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="629.5" font-size="9.8">11.2.3 Sincronización de estado</text>
+    </g>
+    <g id="i_11_3" data-level="2"><rect x="2786.0" y="655.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="678.8" font-size="10.5">11.3 Pruebas de seguridad</text>
+    </g>
+    <g id="s_11_3_1" data-level="3"><rect x="3020.0" y="655.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="673.5" font-size="9.8">11.3.1 Acceso sin sesión</text>
+    </g>
+    <g id="s_11_3_2" data-level="3"><rect x="3020.0" y="692.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="710.5" font-size="9.8">11.3.2 Publicaciones ajenas</text>
+    </g>
+    <g id="s_11_3_3" data-level="3"><rect x="3020.0" y="729.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="747.5" font-size="9.8">11.3.3 Permisos administrativos</text>
+    </g>
+    <g id="i_11_4" data-level="2"><rect x="2786.0" y="773.0" width="200.0" height="41.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="790.5" font-size="10.5">11.4 Pruebas de</text>
+      <text x="2886.0" y="804.0" font-size="10.5">compatibilidad</text>
+    </g>
+    <g id="s_11_4_1" data-level="3"><rect x="3020.0" y="773.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="791.5" font-size="9.8">11.4.1 Navegadores</text>
+    </g>
+    <g id="s_11_4_2" data-level="3"><rect x="3020.0" y="810.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="828.5" font-size="9.8">11.4.2 Uso desde celular</text>
+    </g>
+    <g id="s_11_4_3" data-level="3"><rect x="3020.0" y="847.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="865.5" font-size="9.8">11.4.3 Pantalla pequeña</text>
+    </g>
+    <g id="i_11_5" data-level="2"><rect x="2786.0" y="891.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="914.8" font-size="10.5">11.5 Pruebas de usabilidad</text>
+    </g>
+    <g id="s_11_5_1" data-level="3"><rect x="3020.0" y="891.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="907.8" font-size="9.8">11.5.1 Encontrar y comprender una</text>
+      <text x="3139.0" y="920.2" font-size="9.8">clase</text>
+    </g>
+    <g id="s_11_5_2" data-level="3"><rect x="3020.0" y="937.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="953.8" font-size="9.8">11.5.2 Solicitar e interpretar el</text>
+      <text x="3139.0" y="966.2" font-size="9.8">estado</text>
+    </g>
+    <g id="s_11_5_3" data-level="3"><rect x="3020.0" y="983.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1001.5" font-size="9.8">11.5.3 Consultar actividad y saldo</text>
+    </g>
+    <g id="i_11_6" data-level="2"><rect x="2786.0" y="1027.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="1050.8" font-size="10.5">11.6 Pruebas de aceptación</text>
+    </g>
+    <g id="s_11_6_1" data-level="3"><rect x="3020.0" y="1027.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1045.5" font-size="9.8">11.6.1 Ciclo completo de aprendizaje</text>
+    </g>
+    <g id="s_11_6_2" data-level="3"><rect x="3020.0" y="1064.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1082.5" font-size="9.8">11.6.2 Créditos de quien enseña</text>
+    </g>
+    <g id="s_11_6_3" data-level="3"><rect x="3020.0" y="1101.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1119.5" font-size="9.8">11.6.3 Cancelación acordada</text>
+    </g>
+    <g id="i_11_7" data-level="2"><rect x="2786.0" y="1145.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="1168.8" font-size="10.5">11.7 Demo</text>
+    </g>
+    <g id="s_11_7_1" data-level="3"><rect x="3020.0" y="1145.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1161.8" font-size="9.8">11.7.1 Presentación y demostración del</text>
+      <text x="3139.0" y="1174.2" font-size="9.8">MVP</text>
+    </g>
+    <g id="s_11_7_2" data-level="3"><rect x="3020.0" y="1191.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1207.8" font-size="9.8">11.7.2 Acondicionar el repositorio y</text>
+      <text x="3139.0" y="1220.2" font-size="9.8">preparar los reportes de Git</text>
+    </g>
+    <g id="s_11_7_3" data-level="3"><rect x="3020.0" y="1237.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1253.8" font-size="9.8">11.7.3 Preparar dos computadoras para</text>
+      <text x="3139.0" y="1266.2" font-size="9.8">la demo en vivo</text>
+    </g>
+    <g id="s_11_7_4" data-level="3"><rect x="3020.0" y="1283.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1299.8" font-size="9.8">11.7.4 Preparar el replay de una</text>
+      <text x="3139.0" y="1312.2" font-size="9.8">reserva anticipada y su cancelación</text>
+    </g>
+    <g id="s_11_7_5" data-level="3"><rect x="3020.0" y="1329.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1345.8" font-size="9.8">11.7.5 Entregar y verificar el acceso</text>
+      <text x="3139.0" y="1358.2" font-size="9.8">a la aplicación funcionando para su</text>
+      <text x="3139.0" y="1370.8" font-size="9.8">evaluación</text>
+    </g>
+    <g id="i_11_8" data-level="2"><rect x="2786.0" y="1394.5" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="1418.3" font-size="10.5">11.8 Documentación</text>
+    </g>
+    <g id="s_11_8_1" data-level="3"><rect x="3020.0" y="1394.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1413.0" font-size="9.8">11.8.1 Narrativa de la iniciativa</text>
+    </g>
+    <g id="s_11_8_2" data-level="3"><rect x="3020.0" y="1431.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1448.2" font-size="9.8">11.8.2 Diagrama de causa y efecto del</text>
+      <text x="3139.0" y="1460.8" font-size="9.8">problema</text>
+    </g>
+    <g id="s_11_8_3" data-level="3"><rect x="3020.0" y="1477.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1496.0" font-size="9.8">11.8.3 Storytelling de la iniciativa</text>
+    </g>
+    <g id="s_11_8_4" data-level="3"><rect x="3020.0" y="1514.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1533.0" font-size="9.8">11.8.4 Scope Canvas de la iniciativa</text>
+    </g>
+    <g id="s_11_8_5" data-level="3"><rect x="3020.0" y="1551.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1568.2" font-size="9.8">11.8.5 Documentación de User Research:</text>
+      <text x="3139.0" y="1580.8" font-size="9.8">entrevistas, perfiles persona y mapas</text>
+      <text x="3139.0" y="1593.2" font-size="9.8">de empatía</text>
+    </g>
+    <g id="s_11_8_6" data-level="3"><rect x="3020.0" y="1610.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1628.5" font-size="9.8">11.8.6 Benchmarking</text>
+    </g>
+    <g id="s_11_8_7" data-level="3"><rect x="3020.0" y="1647.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1665.5" font-size="9.8">11.8.7 Diseño UX y los wireframes</text>
+    </g>
+    <g id="s_11_8_8" data-level="3"><rect x="3020.0" y="1684.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1702.5" font-size="9.8">11.8.8 Workflows de la aplicación</text>
+    </g>
+    <g id="s_11_8_9" data-level="3"><rect x="3020.0" y="1721.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1739.5" font-size="9.8">11.8.9 WBS</text>
+    </g>
+    <g id="s_11_8_10" data-level="3"><rect x="3020.0" y="1758.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1776.5" font-size="9.8">11.8.10 User Story Map</text>
+    </g>
+    <g id="s_11_8_11" data-level="3"><rect x="3020.0" y="1795.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1813.5" font-size="9.8">11.8.11 Product Backlog</text>
+    </g>
+    <g id="s_11_8_12" data-level="3"><rect x="3020.0" y="1832.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1848.8" font-size="9.8">11.8.12 Detalle de las historias de</text>
+      <text x="3139.0" y="1861.2" font-size="9.8">usuario</text>
+    </g>
+    <g id="s_11_8_13" data-level="3"><rect x="3020.0" y="1878.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1894.8" font-size="9.8">11.8.13 Detalle de los sprints y el</text>
+      <text x="3139.0" y="1907.2" font-size="9.8">Release Planning</text>
+    </g>
+    <g id="s_11_8_14" data-level="3"><rect x="3020.0" y="1924.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1942.5" font-size="9.8">11.8.14 Reporte de estimaciones</text>
+    </g>
+    <g id="s_11_8_15" data-level="3"><rect x="3020.0" y="1961.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="1979.5" font-size="9.8">11.8.15 Matriz de riesgos</text>
+    </g>
+    <g id="s_11_8_16" data-level="3"><rect x="3020.0" y="1998.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="2016.5" font-size="9.8">11.8.16 Diagrama de arquitectura</text>
+    </g>
+    <g id="s_11_8_17" data-level="3"><rect x="3020.0" y="2035.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="2051.8" font-size="9.8">11.8.17 Compartir los enlaces y</text>
+      <text x="3139.0" y="2064.2" font-size="9.8">accesos a los repositorios de GitHub</text>
+    </g>
+    <g id="i_11_9" data-level="2"><rect x="2786.0" y="2088.0" width="200.0" height="54.5" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="2105.5" font-size="10.5">11.9 Idear y realizar la</text>
+      <text x="2886.0" y="2119.0" font-size="10.5">retrospectiva del equipo y</text>
+      <text x="2886.0" y="2132.5" font-size="10.5">documentar sus resultados</text>
+    </g>
+    <g id="i_11_10" data-level="2"><rect x="2786.0" y="2156.5" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2886.0" y="2180.3" font-size="10.5">11.10 Manuales</text>
+    </g>
+    <g id="s_11_10_1" data-level="3"><rect x="3020.0" y="2156.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="2175.0" font-size="9.8">11.10.1 Manual del usuario</text>
+    </g>
+    <g id="s_11_10_2" data-level="3"><rect x="3020.0" y="2193.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3139.0" y="2212.0" font-size="9.8">11.10.2 Manual del administrador</text>
+    </g>
+  </g>
+</svg>
+        <svg id="svg-completa" class="wbs-svg" xmlns="http://www.w3.org/2000/svg" width="5756" height="2288" viewBox="0 0 5756 2288">
+  <title>WBS Lerna — Completa (Jira LER)</title>
+  <defs>
+    <marker id="arrow-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#111111" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="5756" height="2288" fill="#ffffff" />
+  <g id="edges" fill="none" stroke="#111111" stroke-width="1.15" stroke-linejoin="miter">
+    <polyline points="2878.0,90.0 2878.0,118.0 137.5,118.0 137.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,261.2 86.0,261.2" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,253.5 320.0,253.5" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,288.5 186.0,299.5 320.0,299.5" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,360.2 86.0,360.2" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,352.5 320.0,352.5" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,387.5 186.0,398.5 320.0,398.5" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,452.0 86.0,452.0" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,451.5 320.0,451.5" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,472.0 186.0,503.8 320.0,503.8" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,570.8 86.0,570.8" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,569.2 320.0,569.2" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,598.0 186.0,621.5 320.0,621.5" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,682.2 86.0,682.2" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,674.5 320.0,674.5" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,709.5 186.0,720.5 320.0,720.5" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,774.0 86.0,774.0" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,773.5 320.0,773.5" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,794.0 186.0,819.5 320.0,819.5" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,880.2 86.0,880.2" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,872.5 320.0,872.5" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,907.5 186.0,924.8 320.0,924.8" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,998.5 86.0,998.5" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,984.0 320.0,984.0" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,1032.5 186.0,1036.2 320.0,1036.2" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,1116.8 86.0,1116.8" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,1101.8 320.0,1101.8" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,1157.5 186.0,1160.2 320.0,1160.2" marker-end="url(#arrow-c)" />
+    <polyline points="66.0,208.0 66.0,1220.5 86.0,1220.5" marker-end="url(#arrow-c)" />
+    <polyline points="286.0,1219.5 320.0,1219.5" marker-end="url(#arrow-c)" />
+    <polyline points="186.0,1241.0 186.0,1271.8 320.0,1271.8" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 679.5,118.0 679.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="608.0,208.0 608.0,254.0 628.0,254.0" marker-end="url(#arrow-c)" />
+    <polyline points="828.0,253.5 862.0,253.5" marker-end="url(#arrow-c)" />
+    <polyline points="728.0,274.0 728.0,299.5 862.0,299.5" marker-end="url(#arrow-c)" />
+    <polyline points="608.0,208.0 608.0,367.0 628.0,367.0" marker-end="url(#arrow-c)" />
+    <polyline points="828.0,358.8 862.0,358.8" marker-end="url(#arrow-c)" />
+    <polyline points="728.0,401.0 728.0,417.2 862.0,417.2" marker-end="url(#arrow-c)" />
+    <polyline points="608.0,208.0 608.0,477.5 628.0,477.5" marker-end="url(#arrow-c)" />
+    <polyline points="828.0,476.5 862.0,476.5" marker-end="url(#arrow-c)" />
+    <polyline points="728.0,498.0 728.0,522.5 862.0,522.5" marker-end="url(#arrow-c)" />
+    <polyline points="608.0,208.0 608.0,576.5 628.0,576.5" marker-end="url(#arrow-c)" />
+    <polyline points="828.0,581.8 862.0,581.8" marker-end="url(#arrow-c)" />
+    <polyline points="728.0,597.0 728.0,634.0 862.0,634.0" marker-end="url(#arrow-c)" />
+    <polyline points="608.0,208.0 608.0,688.0 628.0,688.0" marker-end="url(#arrow-c)" />
+    <polyline points="828.0,687.0 862.0,687.0" marker-end="url(#arrow-c)" />
+    <polyline points="728.0,708.5 728.0,733.0 862.0,733.0" marker-end="url(#arrow-c)" />
+    <polyline points="608.0,208.0 608.0,787.0 628.0,787.0" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 1221.5,118.0 1221.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,254.5 1170.0,254.5" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,253.5 1404.0,253.5" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,275.0 1270.0,299.5 1404.0,299.5" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,353.5 1170.0,353.5" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,358.8 1404.0,358.8" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,374.0 1270.0,417.2 1404.0,417.2" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,477.5 1170.0,477.5" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,476.5 1404.0,476.5" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,498.0 1270.0,522.5 1404.0,522.5" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,576.5 1170.0,576.5" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,575.5 1404.0,575.5" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,597.0 1270.0,621.5 1404.0,621.5" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,675.5 1170.0,675.5" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,674.5 1404.0,674.5" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,696.0 1270.0,720.5 1404.0,720.5" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,781.2 1170.0,781.2" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,779.8 1404.0,779.8" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,808.5 1270.0,838.2 1404.0,838.2" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,905.2 1170.0,905.2" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,897.5 1404.0,897.5" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,967.0 1170.0,967.0" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,966.0 1404.0,966.0" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,987.5 1270.0,1018.2 1404.0,1018.2" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,1085.2 1170.0,1085.2" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,1083.8 1404.0,1083.8" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,1112.5 1270.0,1142.2 1404.0,1142.2" marker-end="url(#arrow-c)" />
+    <polyline points="1150.0,208.0 1150.0,1209.2 1170.0,1209.2" marker-end="url(#arrow-c)" />
+    <polyline points="1370.0,1201.5 1404.0,1201.5" marker-end="url(#arrow-c)" />
+    <polyline points="1270.0,1236.5 1270.0,1253.8 1404.0,1253.8" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 1763.5,118.0 1763.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,254.0 1712.0,254.0" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,253.5 1946.0,253.5" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,274.0 1812.0,305.8 1946.0,305.8" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,379.5 1712.0,379.5" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,371.2 1946.0,371.2" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,413.5 1812.0,429.8 1946.0,429.8" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,490.0 1712.0,490.0" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,489.0 1946.0,489.0" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,510.5 1812.0,541.2 1946.0,541.2" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,601.5 1712.0,601.5" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,600.5 1946.0,600.5" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,622.0 1812.0,652.8 1946.0,652.8" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,713.0 1712.0,713.0" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,712.0 1946.0,712.0" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,733.5 1812.0,758.0 1946.0,758.0" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,818.8 1712.0,818.8" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,811.0 1946.0,811.0" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,846.0 1812.0,857.0 1946.0,857.0" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,917.8 1712.0,917.8" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,910.0 1946.0,910.0" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,945.0 1812.0,962.2 1946.0,962.2" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,1022.5 1712.0,1022.5" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,1021.5 1946.0,1021.5" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,1043.0 1812.0,1067.5 1946.0,1067.5" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,1121.5 1712.0,1121.5" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,1120.5 1946.0,1120.5" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,1142.0 1812.0,1172.8 1946.0,1172.8" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,1246.5 1712.0,1246.5" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,1238.2 1946.0,1238.2" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,1280.5 1812.0,1296.8 1946.0,1296.8" marker-end="url(#arrow-c)" />
+    <polyline points="1692.0,208.0 1692.0,1363.8 1712.0,1363.8" marker-end="url(#arrow-c)" />
+    <polyline points="1912.0,1356.0 1946.0,1356.0" marker-end="url(#arrow-c)" />
+    <polyline points="1812.0,1391.0 1812.0,1408.2 1946.0,1408.2" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 2305.5,118.0 2305.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="2234.0,208.0 2234.0,261.2 2254.0,261.2" marker-end="url(#arrow-c)" />
+    <polyline points="2454.0,259.8 2488.0,259.8" marker-end="url(#arrow-c)" />
+    <polyline points="2354.0,288.5 2354.0,312.0 2488.0,312.0" marker-end="url(#arrow-c)" />
+    <polyline points="2234.0,208.0 2234.0,372.8 2254.0,372.8" marker-end="url(#arrow-c)" />
+    <polyline points="2234.0,208.0 2234.0,441.2 2254.0,441.2" marker-end="url(#arrow-c)" />
+    <polyline points="2234.0,208.0 2234.0,509.8 2254.0,509.8" marker-end="url(#arrow-c)" />
+    <polyline points="2234.0,208.0 2234.0,578.2 2254.0,578.2" marker-end="url(#arrow-c)" />
+    <polyline points="2234.0,208.0 2234.0,640.0 2254.0,640.0" marker-end="url(#arrow-c)" />
+    <polyline points="2234.0,208.0 2234.0,695.0 2254.0,695.0" marker-end="url(#arrow-c)" />
+    <polyline points="2454.0,694.0 2488.0,694.0" marker-end="url(#arrow-c)" />
+    <polyline points="2354.0,715.5 2354.0,740.0 2488.0,740.0" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 2847.5,118.0 2847.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="2776.0,208.0 2776.0,261.2 2796.0,261.2" marker-end="url(#arrow-c)" />
+    <polyline points="2996.0,253.5 3030.0,253.5" marker-end="url(#arrow-c)" />
+    <polyline points="2896.0,288.5 2896.0,305.8 3030.0,305.8" marker-end="url(#arrow-c)" />
+    <polyline points="2776.0,208.0 2776.0,379.5 2796.0,379.5" marker-end="url(#arrow-c)" />
+    <polyline points="2996.0,371.2 3030.0,371.2" marker-end="url(#arrow-c)" />
+    <polyline points="2776.0,208.0 2776.0,448.0 2796.0,448.0" marker-end="url(#arrow-c)" />
+    <polyline points="2996.0,447.0 3030.0,447.0" marker-end="url(#arrow-c)" />
+    <polyline points="2896.0,468.5 2896.0,499.2 3030.0,499.2" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 3389.5,118.0 3389.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="3318.0,208.0 3318.0,254.5 3338.0,254.5" marker-end="url(#arrow-c)" />
+    <polyline points="3538.0,253.5 3572.0,253.5" marker-end="url(#arrow-c)" />
+    <polyline points="3438.0,275.0 3438.0,305.8 3572.0,305.8" marker-end="url(#arrow-c)" />
+    <polyline points="3318.0,208.0 3318.0,366.0 3338.0,366.0" marker-end="url(#arrow-c)" />
+    <polyline points="3538.0,365.0 3572.0,365.0" marker-end="url(#arrow-c)" />
+    <polyline points="3318.0,208.0 3318.0,421.0 3338.0,421.0" marker-end="url(#arrow-c)" />
+    <polyline points="3538.0,420.0 3572.0,420.0" marker-end="url(#arrow-c)" />
+    <polyline points="3438.0,441.5 3438.0,472.2 3572.0,472.2" marker-end="url(#arrow-c)" />
+    <polyline points="3318.0,208.0 3318.0,539.2 3338.0,539.2" marker-end="url(#arrow-c)" />
+    <polyline points="3538.0,537.8 3572.0,537.8" marker-end="url(#arrow-c)" />
+    <polyline points="3438.0,566.5 3438.0,590.0 3572.0,590.0" marker-end="url(#arrow-c)" />
+    <polyline points="3318.0,208.0 3318.0,644.0 3338.0,644.0" marker-end="url(#arrow-c)" />
+    <polyline points="3538.0,649.2 3572.0,649.2" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 3931.5,118.0 3931.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="3860.0,208.0 3860.0,268.0 3880.0,268.0" marker-end="url(#arrow-c)" />
+    <polyline points="4080.0,259.8 4114.0,259.8" marker-end="url(#arrow-c)" />
+    <polyline points="3980.0,302.0 3980.0,318.2 4114.0,318.2" marker-end="url(#arrow-c)" />
+    <polyline points="3860.0,208.0 3860.0,378.5 3880.0,378.5" marker-end="url(#arrow-c)" />
+    <polyline points="4080.0,377.5 4114.0,377.5" marker-end="url(#arrow-c)" />
+    <polyline points="3980.0,399.0 3980.0,423.5 4114.0,423.5" marker-end="url(#arrow-c)" />
+    <polyline points="3860.0,208.0 3860.0,477.5 3880.0,477.5" marker-end="url(#arrow-c)" />
+    <polyline points="4080.0,476.5 4114.0,476.5" marker-end="url(#arrow-c)" />
+    <polyline points="3980.0,498.0 3980.0,528.8 4114.0,528.8" marker-end="url(#arrow-c)" />
+    <polyline points="3860.0,208.0 3860.0,622.8 3880.0,622.8" marker-end="url(#arrow-c)" />
+    <polyline points="4080.0,594.2 4114.0,594.2" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 4473.5,118.0 4473.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="4402.0,208.0 4402.0,254.5 4422.0,254.5" marker-end="url(#arrow-c)" />
+    <polyline points="4622.0,259.8 4656.0,259.8" marker-end="url(#arrow-c)" />
+    <polyline points="4522.0,275.0 4522.0,318.2 4656.0,318.2" marker-end="url(#arrow-c)" />
+    <polyline points="4402.0,208.0 4402.0,378.5 4422.0,378.5" marker-end="url(#arrow-c)" />
+    <polyline points="4622.0,383.8 4656.0,383.8" marker-end="url(#arrow-c)" />
+    <polyline points="4522.0,399.0 4522.0,442.2 4656.0,442.2" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 5015.5,118.0 5015.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="4944.0,208.0 4944.0,254.5 4964.0,254.5" marker-end="url(#arrow-c)" />
+    <polyline points="4944.0,208.0 4944.0,309.5 4964.0,309.5" marker-end="url(#arrow-c)" />
+    <polyline points="4944.0,208.0 4944.0,371.2 4964.0,371.2" marker-end="url(#arrow-c)" />
+    <polyline points="4944.0,208.0 4944.0,453.2 4964.0,453.2" marker-end="url(#arrow-c)" />
+    <polyline points="4944.0,208.0 4944.0,542.0 4964.0,542.0" marker-end="url(#arrow-c)" />
+    <polyline points="4944.0,208.0 4944.0,630.8 4964.0,630.8" marker-end="url(#arrow-c)" />
+    <polyline points="4944.0,208.0 4944.0,733.0 4964.0,733.0" marker-end="url(#arrow-c)" />
+    <polyline points="2878.0,90.0 2878.0,118.0 5285.5,118.0 5285.5,152.0" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,254.0 5234.0,254.0" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,249.0 5468.0,249.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,274.0 5334.0,286.0 5468.0,286.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,274.0 5334.0,323.0 5468.0,323.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,274.0 5334.0,360.0 5468.0,360.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,274.0 5334.0,397.0 5468.0,397.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,274.0 5334.0,434.0 5468.0,434.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,274.0 5334.0,471.0 5468.0,471.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,274.0 5334.0,508.0 5468.0,508.0" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,557.0 5234.0,557.0" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,552.0 5468.0,552.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,577.0 5334.0,589.0 5468.0,589.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,577.0 5334.0,626.0 5468.0,626.0" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,675.0 5234.0,675.0" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,670.0 5468.0,670.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,695.0 5334.0,707.0 5468.0,707.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,695.0 5334.0,744.0 5468.0,744.0" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,793.5 5234.0,793.5" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,788.0 5468.0,788.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,814.0 5334.0,825.0 5468.0,825.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,814.0 5334.0,862.0 5468.0,862.0" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,911.0 5234.0,911.0" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,910.5 5468.0,910.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,931.0 5334.0,956.5 5468.0,956.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,931.0 5334.0,998.0 5468.0,998.0" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,1047.0 5234.0,1047.0" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,1042.0 5468.0,1042.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1067.0 5334.0,1079.0 5468.0,1079.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1067.0 5334.0,1116.0 5468.0,1116.0" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,1165.0 5234.0,1165.0" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,1164.5 5468.0,1164.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1185.0 5334.0,1210.5 5468.0,1210.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1185.0 5334.0,1256.5 5468.0,1256.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1185.0 5334.0,1302.5 5468.0,1302.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1185.0 5334.0,1354.8 5468.0,1354.8" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,1414.5 5234.0,1414.5" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,1409.5 5468.0,1409.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1451.0 5468.0,1451.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1492.5 5468.0,1492.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1529.5 5468.0,1529.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1577.2 5468.0,1577.2" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1625.0 5468.0,1625.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1662.0 5468.0,1662.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1699.0 5468.0,1699.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1736.0 5468.0,1736.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1773.0 5468.0,1773.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1810.0 5468.0,1810.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1851.5 5468.0,1851.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1897.5 5468.0,1897.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1939.0 5468.0,1939.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,1976.0 5468.0,1976.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,2013.0 5468.0,2013.0" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,1434.5 5334.0,2054.5 5468.0,2054.5" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,2115.2 5234.0,2115.2" marker-end="url(#arrow-c)" />
+    <polyline points="5214.0,208.0 5214.0,2176.5 5234.0,2176.5" marker-end="url(#arrow-c)" />
+    <polyline points="5434.0,2171.5 5468.0,2171.5" marker-end="url(#arrow-c)" />
+    <polyline points="5334.0,2196.5 5334.0,2208.5 5468.0,2208.5" marker-end="url(#arrow-c)" />
+  </g>
+  <g id="nodes" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#111111">
+    <g id="root" data-level="0"><rect x="2733.0" y="36.0" width="290.0" height="54.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" />
+      <text x="2878.0" y="59.3" font-size="12.5" font-weight="700">Lerna</text>
+      <text x="2878.0" y="76.3" font-size="10.5">Plataforma de intercambio de aprendizajes</text>
+    </g>
+    <g id="e_1" data-level="1"><rect x="50.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="137.5" y="176.7" font-size="11.5">1 Sistema de usuarios</text>
+      <text x="137.5" y="191.7" font-size="11.5">y perfiles</text>
+    </g>
+    <g id="i_1_1" data-level="2"><rect x="86.0" y="234.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="251.5" font-size="10.5">1.1 Registrarme en la</text>
+      <text x="186.0" y="265.0" font-size="10.5">plataforma ingresando mis</text>
+      <text x="186.0" y="278.5" font-size="10.5">datos personales</text>
+    </g>
+    <g id="s_1_1_1" data-level="3"><rect x="320.0" y="234.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="250.8" font-size="9.8">1.1.1 Frontend: Formulario de registro</text>
+      <text x="439.0" y="263.2" font-size="9.8">y envío de datos</text>
+    </g>
+    <g id="s_1_1_2" data-level="3"><rect x="320.0" y="280.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="296.8" font-size="9.8">1.1.2 Backend: Validación y creación</text>
+      <text x="439.0" y="309.2" font-size="9.8">de la cuenta de usuario</text>
+    </g>
+    <g id="i_1_2" data-level="2"><rect x="86.0" y="333.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="350.5" font-size="10.5">1.2 Iniciar sesión con mi</text>
+      <text x="186.0" y="364.0" font-size="10.5">correo electrónico y</text>
+      <text x="186.0" y="377.5" font-size="10.5">contraseña</text>
+    </g>
+    <g id="s_1_2_1" data-level="3"><rect x="320.0" y="333.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="349.8" font-size="9.8">1.2.1 Frontend: Formulario de acceso y</text>
+      <text x="439.0" y="362.2" font-size="9.8">gestión de la sesión en la interfaz</text>
+    </g>
+    <g id="s_1_2_2" data-level="3"><rect x="320.0" y="379.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="395.8" font-size="9.8">1.2.2 Backend: Autenticación con</text>
+      <text x="439.0" y="408.2" font-size="9.8">correo y contraseña</text>
+    </g>
+    <g id="i_1_3" data-level="2"><rect x="86.0" y="432.0" width="200.0" height="40.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="455.8" font-size="10.5">1.3 Cerrar sesión</text>
+    </g>
+    <g id="s_1_3_1" data-level="3"><rect x="320.0" y="432.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="448.8" font-size="9.8">1.3.1 Frontend: Acción de cierre y</text>
+      <text x="439.0" y="461.2" font-size="9.8">limpieza de la sesión en la interfaz</text>
+    </g>
+    <g id="s_1_3_2" data-level="3"><rect x="320.0" y="478.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="494.8" font-size="9.8">1.3.2 Backend: Finalización de la</text>
+      <text x="439.0" y="507.2" font-size="9.8">sesión según el mecanismo de</text>
+      <text x="439.0" y="519.8" font-size="9.8">autenticación utilizado</text>
+    </g>
+    <g id="i_1_4" data-level="2"><rect x="86.0" y="543.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="561.0" font-size="10.5">1.4 Solicitar la recuperación</text>
+      <text x="186.0" y="574.5" font-size="10.5">de mi contraseña mediante mi</text>
+      <text x="186.0" y="588.0" font-size="10.5">correo electrónico</text>
+    </g>
+    <g id="s_1_4_1" data-level="3"><rect x="320.0" y="543.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="560.2" font-size="9.8">1.4.1 Frontend: Formulario de</text>
+      <text x="439.0" y="572.8" font-size="9.8">solicitud de recuperación y mensajes</text>
+      <text x="439.0" y="585.2" font-size="9.8">de respuesta</text>
+    </g>
+    <g id="s_1_4_2" data-level="3"><rect x="320.0" y="602.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="618.8" font-size="9.8">1.4.2 Backend: Generación del enlace</text>
+      <text x="439.0" y="631.2" font-size="9.8">de recuperación y envío por correo</text>
+    </g>
+    <g id="i_1_5" data-level="2"><rect x="86.0" y="655.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="672.5" font-size="10.5">1.5 Establecer una nueva</text>
+      <text x="186.0" y="686.0" font-size="10.5">contraseña mediante el enlace</text>
+      <text x="186.0" y="699.5" font-size="10.5">de recuperación recibido</text>
+    </g>
+    <g id="s_1_5_1" data-level="3"><rect x="320.0" y="655.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="671.8" font-size="9.8">1.5.1 Frontend: Formulario para</text>
+      <text x="439.0" y="684.2" font-size="9.8">establecer la nueva contraseña</text>
+    </g>
+    <g id="s_1_5_2" data-level="3"><rect x="320.0" y="701.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="717.8" font-size="9.8">1.5.2 Backend: Validación del enlace y</text>
+      <text x="439.0" y="730.2" font-size="9.8">actualización de la contraseña</text>
+    </g>
+    <g id="i_1_6" data-level="2"><rect x="86.0" y="754.0" width="200.0" height="40.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="777.8" font-size="10.5">1.6 Visualizar mi perfil</text>
+    </g>
+    <g id="s_1_6_1" data-level="3"><rect x="320.0" y="754.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="770.8" font-size="9.8">1.6.1 Frontend: Vista del perfil y sus</text>
+      <text x="439.0" y="783.2" font-size="9.8">conocimientos asociados</text>
+    </g>
+    <g id="s_1_6_2" data-level="3"><rect x="320.0" y="800.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="816.8" font-size="9.8">1.6.2 Backend: Consulta de los datos</text>
+      <text x="439.0" y="829.2" font-size="9.8">del perfil y sus conocimientos</text>
+    </g>
+    <g id="i_1_7" data-level="2"><rect x="86.0" y="853.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="870.5" font-size="10.5">1.7 Modificar mi información</text>
+      <text x="186.0" y="884.0" font-size="10.5">personal y mi imagen de</text>
+      <text x="186.0" y="897.5" font-size="10.5">perfil</text>
+    </g>
+    <g id="s_1_7_1" data-level="3"><rect x="320.0" y="853.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="869.8" font-size="9.8">1.7.1 Frontend: Edición de datos</text>
+      <text x="439.0" y="882.2" font-size="9.8">personales e imagen de perfil</text>
+    </g>
+    <g id="s_1_7_2" data-level="3"><rect x="320.0" y="899.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="915.8" font-size="9.8">1.7.2 Backend: Validación y</text>
+      <text x="439.0" y="928.2" font-size="9.8">persistencia de los cambios del perfil</text>
+      <text x="439.0" y="940.8" font-size="9.8">y su imagen</text>
+    </g>
+    <g id="i_1_8" data-level="2"><rect x="86.0" y="964.5" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="982.0" font-size="10.5">1.8 Seleccionar y modificar</text>
+      <text x="186.0" y="995.5" font-size="10.5">los conocimientos que puedo</text>
+      <text x="186.0" y="1009.0" font-size="10.5">enseñar, indicando mi nivel</text>
+      <text x="186.0" y="1022.5" font-size="10.5">de conocimiento</text>
+    </g>
+    <g id="s_1_8_1" data-level="3"><rect x="320.0" y="964.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="981.2" font-size="9.8">1.8.1 Frontend: Selección y edición de</text>
+      <text x="439.0" y="993.8" font-size="9.8">conocimientos para enseñar y su nivel</text>
+    </g>
+    <g id="s_1_8_2" data-level="3"><rect x="320.0" y="1010.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="1027.2" font-size="9.8">1.8.2 Backend: Consulta y persistencia</text>
+      <text x="439.0" y="1039.8" font-size="9.8">de conocimientos para enseñar y su</text>
+      <text x="439.0" y="1052.2" font-size="9.8">nivel</text>
+    </g>
+    <g id="i_1_9" data-level="2"><rect x="86.0" y="1076.0" width="200.0" height="81.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="1093.5" font-size="10.5">1.9 Seleccionar y modificar</text>
+      <text x="186.0" y="1107.0" font-size="10.5">los conocimientos que deseo</text>
+      <text x="186.0" y="1120.5" font-size="10.5">aprender, indicando mi nivel</text>
+      <text x="186.0" y="1134.0" font-size="10.5">de conocimiento actual y el</text>
+      <text x="186.0" y="1147.5" font-size="10.5">nivel que deseo alcanzar</text>
+    </g>
+    <g id="s_1_9_1" data-level="3"><rect x="320.0" y="1076.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="1092.8" font-size="9.8">1.9.1 Frontend: Selección de</text>
+      <text x="439.0" y="1105.2" font-size="9.8">conocimientos para aprender y niveles</text>
+      <text x="439.0" y="1117.8" font-size="9.8">actual y deseado</text>
+    </g>
+    <g id="s_1_9_2" data-level="3"><rect x="320.0" y="1134.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="1151.2" font-size="9.8">1.9.2 Backend: Consulta y persistencia</text>
+      <text x="439.0" y="1163.8" font-size="9.8">de conocimientos para aprender y sus</text>
+      <text x="439.0" y="1176.2" font-size="9.8">niveles</text>
+    </g>
+    <g id="i_1_10" data-level="2"><rect x="86.0" y="1200.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="186.0" y="1217.5" font-size="10.5">1.10 Indicar mis días y</text>
+      <text x="186.0" y="1231.0" font-size="10.5">horarios disponibles</text>
+    </g>
+    <g id="s_1_10_1" data-level="3"><rect x="320.0" y="1200.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="1216.8" font-size="9.8">1.10.1 Frontend: Editor de días y</text>
+      <text x="439.0" y="1229.2" font-size="9.8">franjas horarias disponibles</text>
+    </g>
+    <g id="s_1_10_2" data-level="3"><rect x="320.0" y="1246.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="439.0" y="1262.8" font-size="9.8">1.10.2 Backend: Validación y</text>
+      <text x="439.0" y="1275.2" font-size="9.8">persistencia de la disponibilidad</text>
+      <text x="439.0" y="1287.8" font-size="9.8">horaria</text>
+    </g>
+    <g id="e_2" data-level="1"><rect x="592.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="679.5" y="176.7" font-size="11.5">2 Sistema de</text>
+      <text x="679.5" y="191.7" font-size="11.5">publicaciones</text>
+    </g>
+    <g id="i_2_1" data-level="2"><rect x="628.0" y="234.0" width="200.0" height="40.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="728.0" y="257.8" font-size="10.5">2.1 Crear una publicación</text>
+    </g>
+    <g id="s_2_1_1" data-level="3"><rect x="862.0" y="234.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="250.8" font-size="9.8">2.1.1 Frontend: Flujo de creación y</text>
+      <text x="981.0" y="263.2" font-size="9.8">envío de la publicación</text>
+    </g>
+    <g id="s_2_1_2" data-level="3"><rect x="862.0" y="280.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="296.8" font-size="9.8">2.1.2 Backend: Creación de la</text>
+      <text x="981.0" y="309.2" font-size="9.8">publicación asociada a su propietario</text>
+    </g>
+    <g id="i_2_2" data-level="2"><rect x="628.0" y="333.0" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="728.0" y="350.5" font-size="10.5">2.2 Definir la descripción,</text>
+      <text x="728.0" y="364.0" font-size="10.5">categoría, nivel, modalidad,</text>
+      <text x="728.0" y="377.5" font-size="10.5">duración y valor en créditos</text>
+      <text x="728.0" y="391.0" font-size="10.5">de mi publicación</text>
+    </g>
+    <g id="s_2_2_1" data-level="3"><rect x="862.0" y="333.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="349.8" font-size="9.8">2.2.1 Frontend: Campos de descripción,</text>
+      <text x="981.0" y="362.2" font-size="9.8">categoría, nivel, modalidad, duración</text>
+      <text x="981.0" y="374.8" font-size="9.8">y créditos</text>
+    </g>
+    <g id="s_2_2_2" data-level="3"><rect x="862.0" y="391.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="408.2" font-size="9.8">2.2.2 Backend: Validación y</text>
+      <text x="981.0" y="420.8" font-size="9.8">persistencia de los campos de la</text>
+      <text x="981.0" y="433.2" font-size="9.8">publicación</text>
+    </g>
+    <g id="i_2_3" data-level="2"><rect x="628.0" y="457.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="728.0" y="474.5" font-size="10.5">2.3 Visualizar mis</text>
+      <text x="728.0" y="488.0" font-size="10.5">publicaciones</text>
+    </g>
+    <g id="s_2_3_1" data-level="3"><rect x="862.0" y="457.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="473.8" font-size="9.8">2.3.1 Frontend: Listado de</text>
+      <text x="981.0" y="486.2" font-size="9.8">publicaciones propias</text>
+    </g>
+    <g id="s_2_3_2" data-level="3"><rect x="862.0" y="503.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="519.8" font-size="9.8">2.3.2 Backend: Consulta de</text>
+      <text x="981.0" y="532.2" font-size="9.8">publicaciones del usuario autenticado</text>
+    </g>
+    <g id="i_2_4" data-level="2"><rect x="628.0" y="556.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="728.0" y="573.5" font-size="10.5">2.4 Modificar la información</text>
+      <text x="728.0" y="587.0" font-size="10.5">de mis publicaciones</text>
+    </g>
+    <g id="s_2_4_1" data-level="3"><rect x="862.0" y="556.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="572.8" font-size="9.8">2.4.1 Frontend: Edición de</text>
+      <text x="981.0" y="585.2" font-size="9.8">publicaciones y presentación de</text>
+      <text x="981.0" y="597.8" font-size="9.8">resultados</text>
+    </g>
+    <g id="s_2_4_2" data-level="3"><rect x="862.0" y="614.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="631.2" font-size="9.8">2.4.2 Backend: Actualización de</text>
+      <text x="981.0" y="643.8" font-size="9.8">publicaciones con control de propiedad</text>
+    </g>
+    <g id="i_2_5" data-level="2"><rect x="628.0" y="667.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="728.0" y="685.0" font-size="10.5">2.5 Eliminar mis</text>
+      <text x="728.0" y="698.5" font-size="10.5">publicaciones</text>
+    </g>
+    <g id="s_2_5_1" data-level="3"><rect x="862.0" y="667.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="684.2" font-size="9.8">2.5.1 Frontend: Acción de eliminación</text>
+      <text x="981.0" y="696.8" font-size="9.8">y actualización del listado</text>
+    </g>
+    <g id="s_2_5_2" data-level="3"><rect x="862.0" y="713.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="981.0" y="730.2" font-size="9.8">2.5.2 Backend: Eliminación de</text>
+      <text x="981.0" y="742.8" font-size="9.8">publicaciones con control de propiedad</text>
+    </g>
+    <g id="i_2_6" data-level="2"><rect x="628.0" y="766.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="728.0" y="784.0" font-size="10.5">2.6 Validar el contenido de</text>
+      <text x="728.0" y="797.5" font-size="10.5">las publicaciones</text>
+    </g>
+    <g id="e_3" data-level="1"><rect x="1134.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="1221.5" y="169.2" font-size="11.5">3 Sistema de búsqueda</text>
+      <text x="1221.5" y="184.2" font-size="11.5">y descubrimiento de</text>
+      <text x="1221.5" y="199.2" font-size="11.5">clases</text>
+    </g>
+    <g id="i_3_1" data-level="2"><rect x="1170.0" y="234.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="251.5" font-size="10.5">3.1 Buscar publicaciones por</text>
+      <text x="1270.0" y="265.0" font-size="10.5">nombre o término</text>
+    </g>
+    <g id="s_3_1_1" data-level="3"><rect x="1404.0" y="234.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="250.8" font-size="9.8">3.1.1 Frontend: Entrada del término de</text>
+      <text x="1523.0" y="263.2" font-size="9.8">búsqueda y envío de la consulta</text>
+    </g>
+    <g id="s_3_1_2" data-level="3"><rect x="1404.0" y="280.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="296.8" font-size="9.8">3.1.2 Backend: Consulta de</text>
+      <text x="1523.0" y="309.2" font-size="9.8">publicaciones por nombre o término</text>
+    </g>
+    <g id="i_3_2" data-level="2"><rect x="1170.0" y="333.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="350.5" font-size="10.5">3.2 Filtrar las publicaciones</text>
+      <text x="1270.0" y="364.0" font-size="10.5">por categoría y subcategoría</text>
+    </g>
+    <g id="s_3_2_1" data-level="3"><rect x="1404.0" y="333.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="349.8" font-size="9.8">3.2.1 Frontend: Selectores de</text>
+      <text x="1523.0" y="362.2" font-size="9.8">categoría y subcategoría conectados a</text>
+      <text x="1523.0" y="374.8" font-size="9.8">la búsqueda</text>
+    </g>
+    <g id="s_3_2_2" data-level="3"><rect x="1404.0" y="391.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="408.2" font-size="9.8">3.2.2 Backend: Filtrado de</text>
+      <text x="1523.0" y="420.8" font-size="9.8">publicaciones por categoría y</text>
+      <text x="1523.0" y="433.2" font-size="9.8">subcategoría</text>
+    </g>
+    <g id="i_3_3" data-level="2"><rect x="1170.0" y="457.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="474.5" font-size="10.5">3.3 Filtrar las publicaciones</text>
+      <text x="1270.0" y="488.0" font-size="10.5">por nivel</text>
+    </g>
+    <g id="s_3_3_1" data-level="3"><rect x="1404.0" y="457.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="473.8" font-size="9.8">3.3.1 Frontend: Selector de nivel</text>
+      <text x="1523.0" y="486.2" font-size="9.8">conectado a la búsqueda</text>
+    </g>
+    <g id="s_3_3_2" data-level="3"><rect x="1404.0" y="503.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="519.8" font-size="9.8">3.3.2 Backend: Filtrado de</text>
+      <text x="1523.0" y="532.2" font-size="9.8">publicaciones por nivel</text>
+    </g>
+    <g id="i_3_4" data-level="2"><rect x="1170.0" y="556.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="573.5" font-size="10.5">3.4 Filtrar las publicaciones</text>
+      <text x="1270.0" y="587.0" font-size="10.5">por modalidad</text>
+    </g>
+    <g id="s_3_4_1" data-level="3"><rect x="1404.0" y="556.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="572.8" font-size="9.8">3.4.1 Frontend: Selector de modalidad</text>
+      <text x="1523.0" y="585.2" font-size="9.8">conectado a la búsqueda</text>
+    </g>
+    <g id="s_3_4_2" data-level="3"><rect x="1404.0" y="602.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="618.8" font-size="9.8">3.4.2 Backend: Filtrado de</text>
+      <text x="1523.0" y="631.2" font-size="9.8">publicaciones por modalidad</text>
+    </g>
+    <g id="i_3_5" data-level="2"><rect x="1170.0" y="655.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="672.5" font-size="10.5">3.5 Filtrar las publicaciones</text>
+      <text x="1270.0" y="686.0" font-size="10.5">por días y rango horario</text>
+    </g>
+    <g id="s_3_5_1" data-level="3"><rect x="1404.0" y="655.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="671.8" font-size="9.8">3.5.1 Frontend: Selección de días y</text>
+      <text x="1523.0" y="684.2" font-size="9.8">rango horario conectada a la búsqueda</text>
+    </g>
+    <g id="s_3_5_2" data-level="3"><rect x="1404.0" y="701.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="717.8" font-size="9.8">3.5.2 Backend: Filtrado de</text>
+      <text x="1523.0" y="730.2" font-size="9.8">publicaciones por días y rango horario</text>
+    </g>
+    <g id="i_3_6" data-level="2"><rect x="1170.0" y="754.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="771.5" font-size="10.5">3.6 Filtrar las publicaciones</text>
+      <text x="1270.0" y="785.0" font-size="10.5">según su compatibilidad</text>
+      <text x="1270.0" y="798.5" font-size="10.5">horaria</text>
+    </g>
+    <g id="s_3_6_1" data-level="3"><rect x="1404.0" y="754.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="770.8" font-size="9.8">3.6.1 Frontend: Control de</text>
+      <text x="1523.0" y="783.2" font-size="9.8">compatibilidad horaria conectado a la</text>
+      <text x="1523.0" y="795.8" font-size="9.8">búsqueda</text>
+    </g>
+    <g id="s_3_6_2" data-level="3"><rect x="1404.0" y="812.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="829.2" font-size="9.8">3.6.2 Backend: Detección y filtrado de</text>
+      <text x="1523.0" y="841.8" font-size="9.8">coincidencias con la disponibilidad</text>
+      <text x="1523.0" y="854.2" font-size="9.8">del usuario</text>
+    </g>
+    <g id="i_3_7" data-level="2"><rect x="1170.0" y="878.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="895.5" font-size="10.5">3.7 Visualizar las</text>
+      <text x="1270.0" y="909.0" font-size="10.5">publicaciones que coinciden</text>
+      <text x="1270.0" y="922.5" font-size="10.5">con mi búsqueda y filtros</text>
+    </g>
+    <g id="s_3_7_1" data-level="3"><rect x="1404.0" y="878.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="894.8" font-size="9.8">3.7.1 Frontend: Listado de resultados</text>
+      <text x="1523.0" y="907.2" font-size="9.8">y estados de carga, vacío y error</text>
+    </g>
+    <g id="i_3_8" data-level="2"><rect x="1170.0" y="946.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="964.0" font-size="10.5">3.8 Consultar la información</text>
+      <text x="1270.0" y="977.5" font-size="10.5">detallada de una publicación</text>
+    </g>
+    <g id="s_3_8_1" data-level="3"><rect x="1404.0" y="946.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="963.2" font-size="9.8">3.8.1 Frontend: Vista del detalle de</text>
+      <text x="1523.0" y="975.8" font-size="9.8">una publicación</text>
+    </g>
+    <g id="s_3_8_2" data-level="3"><rect x="1404.0" y="992.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="1009.2" font-size="9.8">3.8.2 Backend: Consulta de la</text>
+      <text x="1523.0" y="1021.8" font-size="9.8">información detallada de una</text>
+      <text x="1523.0" y="1034.2" font-size="9.8">publicación</text>
+    </g>
+    <g id="i_3_9" data-level="2"><rect x="1170.0" y="1058.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="1075.5" font-size="10.5">3.9 Navegar por los</text>
+      <text x="1270.0" y="1089.0" font-size="10.5">resultados de búsqueda</text>
+      <text x="1270.0" y="1102.5" font-size="10.5">mediante páginas</text>
+    </g>
+    <g id="s_3_9_1" data-level="3"><rect x="1404.0" y="1058.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="1074.8" font-size="9.8">3.9.1 Frontend: Controles de</text>
+      <text x="1523.0" y="1087.2" font-size="9.8">paginación conservando la búsqueda y</text>
+      <text x="1523.0" y="1099.8" font-size="9.8">los filtros</text>
+    </g>
+    <g id="s_3_9_2" data-level="3"><rect x="1404.0" y="1116.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="1133.2" font-size="9.8">3.9.2 Backend: Paginación de</text>
+      <text x="1523.0" y="1145.8" font-size="9.8">resultados y datos necesarios para</text>
+      <text x="1523.0" y="1158.2" font-size="9.8">navegar las páginas</text>
+    </g>
+    <g id="i_3_10" data-level="2"><rect x="1170.0" y="1182.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1270.0" y="1199.5" font-size="10.5">3.10 Visualizar publicaciones</text>
+      <text x="1270.0" y="1213.0" font-size="10.5">de clases recomendadas según</text>
+      <text x="1270.0" y="1226.5" font-size="10.5">mis conocimientos e intereses</text>
+    </g>
+    <g id="s_3_10_1" data-level="3"><rect x="1404.0" y="1182.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="1198.8" font-size="9.8">3.10.1 Frontend: Presentación de</text>
+      <text x="1523.0" y="1211.2" font-size="9.8">clases recomendadas</text>
+    </g>
+    <g id="s_3_10_2" data-level="3"><rect x="1404.0" y="1228.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="1523.0" y="1244.8" font-size="9.8">3.10.2 Backend: Selección de</text>
+      <text x="1523.0" y="1257.2" font-size="9.8">recomendaciones según conocimientos e</text>
+      <text x="1523.0" y="1269.8" font-size="9.8">intereses, con criterios por definir</text>
+    </g>
+    <g id="e_4" data-level="1"><rect x="1676.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="1763.5" y="176.7" font-size="11.5">4 Sistema de</text>
+      <text x="1763.5" y="191.7" font-size="11.5">solicitudes y sesiones</text>
+    </g>
+    <g id="i_4_1" data-level="2"><rect x="1712.0" y="234.0" width="200.0" height="40.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="257.8" font-size="10.5">4.1 Enviar una solicitud</text>
+    </g>
+    <g id="s_4_1_1" data-level="3"><rect x="1946.0" y="234.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="250.8" font-size="9.8">4.1.1 Frontend: Acción y envío de la</text>
+      <text x="2065.0" y="263.2" font-size="9.8">solicitud de clase</text>
+    </g>
+    <g id="s_4_1_2" data-level="3"><rect x="1946.0" y="280.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="296.8" font-size="9.8">4.1.2 Backend: Creación de la</text>
+      <text x="2065.0" y="309.2" font-size="9.8">solicitud y asociación de sus</text>
+      <text x="2065.0" y="321.8" font-size="9.8">participantes</text>
+    </g>
+    <g id="i_4_2" data-level="2"><rect x="1712.0" y="345.5" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="363.0" font-size="10.5">4.2 Seleccionar uno de los</text>
+      <text x="1812.0" y="376.5" font-size="10.5">horarios disponibles de la</text>
+      <text x="1812.0" y="390.0" font-size="10.5">publicación al solicitar una</text>
+      <text x="1812.0" y="403.5" font-size="10.5">clase</text>
+    </g>
+    <g id="s_4_2_1" data-level="3"><rect x="1946.0" y="345.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="362.2" font-size="9.8">4.2.1 Frontend: Selección del horario</text>
+      <text x="2065.0" y="374.8" font-size="9.8">de la publicación al solicitar la</text>
+      <text x="2065.0" y="387.2" font-size="9.8">clase</text>
+    </g>
+    <g id="s_4_2_2" data-level="3"><rect x="1946.0" y="404.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="420.8" font-size="9.8">4.2.2 Backend: Consulta de horarios</text>
+      <text x="2065.0" y="433.2" font-size="9.8">disponibles y validación del horario</text>
+      <text x="2065.0" y="445.8" font-size="9.8">solicitado</text>
+    </g>
+    <g id="i_4_3" data-level="2"><rect x="1712.0" y="469.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="487.0" font-size="10.5">4.3 Consultar las solicitudes</text>
+      <text x="1812.0" y="500.5" font-size="10.5">pendientes que recibí</text>
+    </g>
+    <g id="s_4_3_1" data-level="3"><rect x="1946.0" y="469.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="486.2" font-size="9.8">4.3.1 Frontend: Listado de solicitudes</text>
+      <text x="2065.0" y="498.8" font-size="9.8">recibidas pendientes</text>
+    </g>
+    <g id="s_4_3_2" data-level="3"><rect x="1946.0" y="515.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="532.2" font-size="9.8">4.3.2 Backend: Consulta de solicitudes</text>
+      <text x="2065.0" y="544.8" font-size="9.8">pendientes del destinatario</text>
+      <text x="2065.0" y="557.2" font-size="9.8">autenticado</text>
+    </g>
+    <g id="i_4_4" data-level="2"><rect x="1712.0" y="581.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="598.5" font-size="10.5">4.4 Aceptar una solicitud</text>
+      <text x="1812.0" y="612.0" font-size="10.5">recibida</text>
+    </g>
+    <g id="s_4_4_1" data-level="3"><rect x="1946.0" y="581.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="597.8" font-size="9.8">4.4.1 Frontend: Acción de aceptación y</text>
+      <text x="2065.0" y="610.2" font-size="9.8">actualización del estado visible</text>
+    </g>
+    <g id="s_4_4_2" data-level="3"><rect x="1946.0" y="627.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="643.8" font-size="9.8">4.4.2 Backend: Validación y aceptación</text>
+      <text x="2065.0" y="656.2" font-size="9.8">de la solicitud con confirmación de la</text>
+      <text x="2065.0" y="668.8" font-size="9.8">sesión</text>
+    </g>
+    <g id="i_4_5" data-level="2"><rect x="1712.0" y="692.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="710.0" font-size="10.5">4.5 Rechazar una solicitud</text>
+      <text x="1812.0" y="723.5" font-size="10.5">recibida</text>
+    </g>
+    <g id="s_4_5_1" data-level="3"><rect x="1946.0" y="692.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="709.2" font-size="9.8">4.5.1 Frontend: Acción de rechazo y</text>
+      <text x="2065.0" y="721.8" font-size="9.8">actualización del estado visible</text>
+    </g>
+    <g id="s_4_5_2" data-level="3"><rect x="1946.0" y="738.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="755.2" font-size="9.8">4.5.2 Backend: Validación y rechazo de</text>
+      <text x="2065.0" y="767.8" font-size="9.8">la solicitud recibida</text>
+    </g>
+    <g id="i_4_6" data-level="2"><rect x="1712.0" y="791.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="809.0" font-size="10.5">4.6 Consultar las solicitudes</text>
+      <text x="1812.0" y="822.5" font-size="10.5">que envié y que todavía están</text>
+      <text x="1812.0" y="836.0" font-size="10.5">pendientes</text>
+    </g>
+    <g id="s_4_6_1" data-level="3"><rect x="1946.0" y="791.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="808.2" font-size="9.8">4.6.1 Frontend: Listado de solicitudes</text>
+      <text x="2065.0" y="820.8" font-size="9.8">enviadas pendientes</text>
+    </g>
+    <g id="s_4_6_2" data-level="3"><rect x="1946.0" y="837.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="854.2" font-size="9.8">4.6.2 Backend: Consulta de solicitudes</text>
+      <text x="2065.0" y="866.8" font-size="9.8">pendientes del solicitante autenticado</text>
+    </g>
+    <g id="i_4_7" data-level="2"><rect x="1712.0" y="890.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="908.0" font-size="10.5">4.7 Cancelar una solicitud</text>
+      <text x="1812.0" y="921.5" font-size="10.5">enviada que todavía está</text>
+      <text x="1812.0" y="935.0" font-size="10.5">pendiente</text>
+    </g>
+    <g id="s_4_7_1" data-level="3"><rect x="1946.0" y="890.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="907.2" font-size="9.8">4.7.1 Frontend: Acción de cancelación</text>
+      <text x="2065.0" y="919.8" font-size="9.8">de una solicitud pendiente</text>
+    </g>
+    <g id="s_4_7_2" data-level="3"><rect x="1946.0" y="936.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="953.2" font-size="9.8">4.7.2 Backend: Validación y</text>
+      <text x="2065.0" y="965.8" font-size="9.8">cancelación de la solicitud por su</text>
+      <text x="2065.0" y="978.2" font-size="9.8">solicitante</text>
+    </g>
+    <g id="i_4_8" data-level="2"><rect x="1712.0" y="1002.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="1019.5" font-size="10.5">4.8 Consultar las sesiones</text>
+      <text x="1812.0" y="1033.0" font-size="10.5">aceptadas en mi agenda</text>
+    </g>
+    <g id="s_4_8_1" data-level="3"><rect x="1946.0" y="1002.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="1018.8" font-size="9.8">4.8.1 Frontend: Agenda de sesiones</text>
+      <text x="2065.0" y="1031.2" font-size="9.8">aceptadas</text>
+    </g>
+    <g id="s_4_8_2" data-level="3"><rect x="1946.0" y="1048.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="1064.8" font-size="9.8">4.8.2 Backend: Consulta de sesiones</text>
+      <text x="2065.0" y="1077.2" font-size="9.8">aceptadas del participante autenticado</text>
+    </g>
+    <g id="i_4_9" data-level="2"><rect x="1712.0" y="1101.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="1118.5" font-size="10.5">4.9 Consultar los detalles de</text>
+      <text x="1812.0" y="1132.0" font-size="10.5">una sesión de mi agenda</text>
+    </g>
+    <g id="s_4_9_1" data-level="3"><rect x="1946.0" y="1101.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="1117.8" font-size="9.8">4.9.1 Frontend: Vista del detalle de</text>
+      <text x="2065.0" y="1130.2" font-size="9.8">una sesión de la agenda</text>
+    </g>
+    <g id="s_4_9_2" data-level="3"><rect x="1946.0" y="1147.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="1163.8" font-size="9.8">4.9.2 Backend: Consulta del detalle de</text>
+      <text x="2065.0" y="1176.2" font-size="9.8">una sesión con control de acceso del</text>
+      <text x="2065.0" y="1188.8" font-size="9.8">participante</text>
+    </g>
+    <g id="i_4_10" data-level="2"><rect x="1712.0" y="1212.5" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="1230.0" font-size="10.5">4.10 Cancelar una sesión</text>
+      <text x="1812.0" y="1243.5" font-size="10.5">aceptada respetando las</text>
+      <text x="1812.0" y="1257.0" font-size="10.5">condiciones y plazos</text>
+      <text x="1812.0" y="1270.5" font-size="10.5">establecidos</text>
+    </g>
+    <g id="s_4_10_1" data-level="3"><rect x="1946.0" y="1212.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="1229.2" font-size="9.8">4.10.1 Frontend: Acción de cancelación</text>
+      <text x="2065.0" y="1241.8" font-size="9.8">y presentación de las condiciones</text>
+      <text x="2065.0" y="1254.2" font-size="9.8">aplicables</text>
+    </g>
+    <g id="s_4_10_2" data-level="3"><rect x="1946.0" y="1271.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="1287.8" font-size="9.8">4.10.2 Backend: Validación de</text>
+      <text x="2065.0" y="1300.2" font-size="9.8">condiciones y plazos acordados y</text>
+      <text x="2065.0" y="1312.8" font-size="9.8">cancelación de la sesión</text>
+    </g>
+    <g id="i_4_11" data-level="2"><rect x="1712.0" y="1336.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="1812.0" y="1354.0" font-size="10.5">4.11 Intercambiar mensajes</text>
+      <text x="1812.0" y="1367.5" font-size="10.5">con el otro participante de</text>
+      <text x="1812.0" y="1381.0" font-size="10.5">una sesión</text>
+    </g>
+    <g id="s_4_11_1" data-level="3"><rect x="1946.0" y="1336.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="1353.2" font-size="9.8">4.11.1 Frontend: Interfaz de consulta</text>
+      <text x="2065.0" y="1365.8" font-size="9.8">y envío de mensajes de la sesión</text>
+    </g>
+    <g id="s_4_11_2" data-level="3"><rect x="1946.0" y="1382.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2065.0" y="1399.2" font-size="9.8">4.11.2 Backend: Consulta, envío y</text>
+      <text x="2065.0" y="1411.8" font-size="9.8">persistencia de mensajes con control</text>
+      <text x="2065.0" y="1424.2" font-size="9.8">de participantes</text>
+    </g>
+    <g id="e_5" data-level="1"><rect x="2218.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2305.5" y="176.7" font-size="11.5">5 Sistema de créditos</text>
+      <text x="2305.5" y="191.7" font-size="11.5">virtuales</text>
+    </g>
+    <g id="i_5_1" data-level="2"><rect x="2254.0" y="234.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2354.0" y="251.5" font-size="10.5">5.1 Consultar mi saldo de</text>
+      <text x="2354.0" y="265.0" font-size="10.5">créditos disponibles,</text>
+      <text x="2354.0" y="278.5" font-size="10.5">reservados y totales</text>
+    </g>
+    <g id="s_5_1_1" data-level="3"><rect x="2488.0" y="234.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2607.0" y="250.8" font-size="9.8">5.1.1 Frontend: Visualización de</text>
+      <text x="2607.0" y="263.2" font-size="9.8">créditos disponibles, reservados y</text>
+      <text x="2607.0" y="275.8" font-size="9.8">totales</text>
+    </g>
+    <g id="s_5_1_2" data-level="3"><rect x="2488.0" y="292.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2607.0" y="309.2" font-size="9.8">5.1.2 Backend: Consulta de los saldos</text>
+      <text x="2607.0" y="321.8" font-size="9.8">de créditos del usuario</text>
+    </g>
+    <g id="i_5_2" data-level="2"><rect x="2254.0" y="345.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2354.0" y="363.0" font-size="10.5">5.2 Asignar créditos</text>
+      <text x="2354.0" y="376.5" font-size="10.5">iniciales a los usuarios</text>
+      <text x="2354.0" y="390.0" font-size="10.5">registrados</text>
+    </g>
+    <g id="i_5_3" data-level="2"><rect x="2254.0" y="414.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2354.0" y="431.5" font-size="10.5">5.3 Reservar los créditos</text>
+      <text x="2354.0" y="445.0" font-size="10.5">correspondientes al confirmar</text>
+      <text x="2354.0" y="458.5" font-size="10.5">una solicitud de intercambio</text>
+    </g>
+    <g id="i_5_4" data-level="2"><rect x="2254.0" y="482.5" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2354.0" y="500.0" font-size="10.5">5.4 Liberar los créditos</text>
+      <text x="2354.0" y="513.5" font-size="10.5">reservados cuando una</text>
+      <text x="2354.0" y="527.0" font-size="10.5">operación se cancela</text>
+    </g>
+    <g id="i_5_5" data-level="2"><rect x="2254.0" y="551.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2354.0" y="568.5" font-size="10.5">5.5 Transferir los créditos</text>
+      <text x="2354.0" y="582.0" font-size="10.5">correspondientes al completar</text>
+      <text x="2354.0" y="595.5" font-size="10.5">una sesión</text>
+    </g>
+    <g id="i_5_6" data-level="2"><rect x="2254.0" y="619.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2354.0" y="637.0" font-size="10.5">5.6 Registrar los movimientos</text>
+      <text x="2354.0" y="650.5" font-size="10.5">de créditos</text>
+    </g>
+    <g id="i_5_7" data-level="2"><rect x="2254.0" y="674.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2354.0" y="692.0" font-size="10.5">5.7 Consultar el historial de</text>
+      <text x="2354.0" y="705.5" font-size="10.5">movimientos de créditos</text>
+    </g>
+    <g id="s_5_7_1" data-level="3"><rect x="2488.0" y="674.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2607.0" y="691.2" font-size="9.8">5.7.1 Frontend: Listado del historial</text>
+      <text x="2607.0" y="703.8" font-size="9.8">de movimientos de créditos</text>
+    </g>
+    <g id="s_5_7_2" data-level="3"><rect x="2488.0" y="720.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="2607.0" y="737.2" font-size="9.8">5.7.2 Backend: Consulta de movimientos</text>
+      <text x="2607.0" y="749.8" font-size="9.8">del usuario autenticado</text>
+    </g>
+    <g id="e_6" data-level="1"><rect x="2760.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="2847.5" y="184.2" font-size="11.5">6 Sistema de historial</text>
+    </g>
+    <g id="i_6_1" data-level="2"><rect x="2796.0" y="234.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2896.0" y="251.5" font-size="10.5">6.1 Consultar el historial de</text>
+      <text x="2896.0" y="265.0" font-size="10.5">las sesiones en las que</text>
+      <text x="2896.0" y="278.5" font-size="10.5">participé</text>
+    </g>
+    <g id="s_6_1_1" data-level="3"><rect x="3030.0" y="234.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3149.0" y="250.8" font-size="9.8">6.1.1 Frontend: Listado del historial</text>
+      <text x="3149.0" y="263.2" font-size="9.8">de sesiones del usuario</text>
+    </g>
+    <g id="s_6_1_2" data-level="3"><rect x="3030.0" y="280.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3149.0" y="296.8" font-size="9.8">6.1.2 Backend: Consulta de sesiones</text>
+      <text x="3149.0" y="309.2" font-size="9.8">anteriores con identificación de su</text>
+      <text x="3149.0" y="321.8" font-size="9.8">participación</text>
+    </g>
+    <g id="i_6_2" data-level="2"><rect x="2796.0" y="345.5" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2896.0" y="363.0" font-size="10.5">6.2 Distinguir las sesiones</text>
+      <text x="2896.0" y="376.5" font-size="10.5">en las que participé como</text>
+      <text x="2896.0" y="390.0" font-size="10.5">profesor de aquellas en las</text>
+      <text x="2896.0" y="403.5" font-size="10.5">que participé como alumno</text>
+    </g>
+    <g id="s_6_2_1" data-level="3"><rect x="3030.0" y="345.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3149.0" y="362.2" font-size="9.8">6.2.1 Frontend: Distinción de</text>
+      <text x="3149.0" y="374.8" font-size="9.8">enseñanza y aprendizaje en el</text>
+      <text x="3149.0" y="387.2" font-size="9.8">historial de sesiones</text>
+    </g>
+    <g id="i_6_3" data-level="2"><rect x="2796.0" y="427.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="2896.0" y="445.0" font-size="10.5">6.3 Consultar los detalles de</text>
+      <text x="2896.0" y="458.5" font-size="10.5">una sesión finalizada</text>
+    </g>
+    <g id="s_6_3_1" data-level="3"><rect x="3030.0" y="427.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3149.0" y="444.2" font-size="9.8">6.3.1 Frontend: Vista del detalle de</text>
+      <text x="3149.0" y="456.8" font-size="9.8">una sesión finalizada</text>
+    </g>
+    <g id="s_6_3_2" data-level="3"><rect x="3030.0" y="473.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3149.0" y="490.2" font-size="9.8">6.3.2 Backend: Consulta de la sesión</text>
+      <text x="3149.0" y="502.8" font-size="9.8">finalizada con control de acceso del</text>
+      <text x="3149.0" y="515.2" font-size="9.8">participante</text>
+    </g>
+    <g id="e_7" data-level="1"><rect x="3302.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="3389.5" y="169.2" font-size="11.5">7 Sistema de</text>
+      <text x="3389.5" y="184.2" font-size="11.5">calificaciones y</text>
+      <text x="3389.5" y="199.2" font-size="11.5">reputación</text>
+    </g>
+    <g id="i_7_1" data-level="2"><rect x="3338.0" y="234.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3438.0" y="251.5" font-size="10.5">7.1 Calificar una sesión</text>
+      <text x="3438.0" y="265.0" font-size="10.5">realizada</text>
+    </g>
+    <g id="s_7_1_1" data-level="3"><rect x="3572.0" y="234.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3691.0" y="250.8" font-size="9.8">7.1.1 Frontend: Flujo de envío de la</text>
+      <text x="3691.0" y="263.2" font-size="9.8">calificación de una sesión</text>
+    </g>
+    <g id="s_7_1_2" data-level="3"><rect x="3572.0" y="280.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3691.0" y="296.8" font-size="9.8">7.1.2 Backend: Validación de la sesión</text>
+      <text x="3691.0" y="309.2" font-size="9.8">realizada y registro de su</text>
+      <text x="3691.0" y="321.8" font-size="9.8">calificación</text>
+    </g>
+    <g id="i_7_2" data-level="2"><rect x="3338.0" y="345.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3438.0" y="363.0" font-size="10.5">7.2 Asignar una puntuación</text>
+      <text x="3438.0" y="376.5" font-size="10.5">mediante estrellas</text>
+    </g>
+    <g id="s_7_2_1" data-level="3"><rect x="3572.0" y="345.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3691.0" y="362.2" font-size="9.8">7.2.1 Frontend: Selector de estrellas</text>
+      <text x="3691.0" y="374.8" font-size="9.8">conectado al envío de la calificación</text>
+    </g>
+    <g id="i_7_3" data-level="2"><rect x="3338.0" y="400.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3438.0" y="418.0" font-size="10.5">7.3 Agregar un comentario a</text>
+      <text x="3438.0" y="431.5" font-size="10.5">mi calificación</text>
+    </g>
+    <g id="s_7_3_1" data-level="3"><rect x="3572.0" y="400.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3691.0" y="417.2" font-size="9.8">7.3.1 Frontend: Campo de comentario</text>
+      <text x="3691.0" y="429.8" font-size="9.8">conectado al envío de la calificación</text>
+    </g>
+    <g id="s_7_3_2" data-level="3"><rect x="3572.0" y="446.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3691.0" y="463.2" font-size="9.8">7.3.2 Backend: Validación y</text>
+      <text x="3691.0" y="475.8" font-size="9.8">persistencia del comentario asociado a</text>
+      <text x="3691.0" y="488.2" font-size="9.8">la calificación</text>
+    </g>
+    <g id="i_7_4" data-level="2"><rect x="3338.0" y="512.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3438.0" y="529.5" font-size="10.5">7.4 Visualizar el promedio de</text>
+      <text x="3438.0" y="543.0" font-size="10.5">calificaciones de otros</text>
+      <text x="3438.0" y="556.5" font-size="10.5">usuarios</text>
+    </g>
+    <g id="s_7_4_1" data-level="3"><rect x="3572.0" y="512.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3691.0" y="528.8" font-size="9.8">7.4.1 Frontend: Visualización del</text>
+      <text x="3691.0" y="541.2" font-size="9.8">promedio de calificaciones de otros</text>
+      <text x="3691.0" y="553.8" font-size="9.8">usuarios</text>
+    </g>
+    <g id="s_7_4_2" data-level="3"><rect x="3572.0" y="570.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3691.0" y="587.2" font-size="9.8">7.4.2 Backend: Cálculo y consulta del</text>
+      <text x="3691.0" y="599.8" font-size="9.8">promedio de calificaciones por usuario</text>
+    </g>
+    <g id="i_7_5" data-level="2"><rect x="3338.0" y="623.5" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3438.0" y="641.0" font-size="10.5">7.5 Visualizar mi promedio de</text>
+      <text x="3438.0" y="654.5" font-size="10.5">calificaciones en mi perfil</text>
+    </g>
+    <g id="s_7_5_1" data-level="3"><rect x="3572.0" y="623.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="3691.0" y="640.2" font-size="9.8">7.5.1 Frontend: Visualización del</text>
+      <text x="3691.0" y="652.8" font-size="9.8">promedio de calificaciones en el</text>
+      <text x="3691.0" y="665.2" font-size="9.8">perfil propio</text>
+    </g>
+    <g id="e_8" data-level="1"><rect x="3844.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="3931.5" y="176.7" font-size="11.5">8 Sistema de</text>
+      <text x="3931.5" y="191.7" font-size="11.5">notificaciones</text>
+    </g>
+    <g id="i_8_1" data-level="2"><rect x="3880.0" y="234.0" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3980.0" y="251.5" font-size="10.5">8.1 Recibir notificaciones</text>
+      <text x="3980.0" y="265.0" font-size="10.5">sobre las novedades</text>
+      <text x="3980.0" y="278.5" font-size="10.5">relacionadas con mis</text>
+      <text x="3980.0" y="292.0" font-size="10.5">solicitudes y sesiones</text>
+    </g>
+    <g id="s_8_1_1" data-level="3"><rect x="4114.0" y="234.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4233.0" y="250.8" font-size="9.8">8.1.1 Frontend: Presentación de</text>
+      <text x="4233.0" y="263.2" font-size="9.8">novedades de solicitudes y sesiones en</text>
+      <text x="4233.0" y="275.8" font-size="9.8">la interfaz</text>
+    </g>
+    <g id="s_8_1_2" data-level="3"><rect x="4114.0" y="292.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4233.0" y="309.2" font-size="9.8">8.1.2 Backend: Generación y</text>
+      <text x="4233.0" y="321.8" font-size="9.8">persistencia de notificaciones de</text>
+      <text x="4233.0" y="334.2" font-size="9.8">solicitudes y sesiones</text>
+    </g>
+    <g id="i_8_2" data-level="2"><rect x="3880.0" y="358.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3980.0" y="375.5" font-size="10.5">8.2 Consultar mis</text>
+      <text x="3980.0" y="389.0" font-size="10.5">notificaciones</text>
+    </g>
+    <g id="s_8_2_1" data-level="3"><rect x="4114.0" y="358.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4233.0" y="374.8" font-size="9.8">8.2.1 Frontend: Listado de</text>
+      <text x="4233.0" y="387.2" font-size="9.8">notificaciones del usuario</text>
+    </g>
+    <g id="s_8_2_2" data-level="3"><rect x="4114.0" y="404.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4233.0" y="420.8" font-size="9.8">8.2.2 Backend: Consulta de</text>
+      <text x="4233.0" y="433.2" font-size="9.8">notificaciones del usuario autenticado</text>
+    </g>
+    <g id="i_8_3" data-level="2"><rect x="3880.0" y="457.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3980.0" y="474.5" font-size="10.5">8.3 Marcar una notificación</text>
+      <text x="3980.0" y="488.0" font-size="10.5">como leída</text>
+    </g>
+    <g id="s_8_3_1" data-level="3"><rect x="4114.0" y="457.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4233.0" y="473.8" font-size="9.8">8.3.1 Frontend: Acción de marcar como</text>
+      <text x="4233.0" y="486.2" font-size="9.8">leída y actualización visual</text>
+    </g>
+    <g id="s_8_3_2" data-level="3"><rect x="4114.0" y="503.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4233.0" y="519.8" font-size="9.8">8.3.2 Backend: Actualización del</text>
+      <text x="4233.0" y="532.2" font-size="9.8">estado de lectura con control de</text>
+      <text x="4233.0" y="544.8" font-size="9.8">pertenencia</text>
+    </g>
+    <g id="i_8_4" data-level="2"><rect x="3880.0" y="568.5" width="200.0" height="108.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="3980.0" y="586.0" font-size="10.5">8.4 Recibir un correo</text>
+      <text x="3980.0" y="599.5" font-size="10.5">electrónico cuando recibo una</text>
+      <text x="3980.0" y="613.0" font-size="10.5">solicitud de clase, cuando</text>
+      <text x="3980.0" y="626.5" font-size="10.5">una solicitud que envié es</text>
+      <text x="3980.0" y="640.0" font-size="10.5">aceptada o rechazada, o</text>
+      <text x="3980.0" y="653.5" font-size="10.5">cuando recibo un nuevo</text>
+      <text x="3980.0" y="667.0" font-size="10.5">mensaje</text>
+    </g>
+    <g id="s_8_4_1" data-level="3"><rect x="4114.0" y="568.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4233.0" y="585.2" font-size="9.8">8.4.1 Backend: Envío de correos por</text>
+      <text x="4233.0" y="597.8" font-size="9.8">solicitudes recibidas, aceptadas o</text>
+      <text x="4233.0" y="610.2" font-size="9.8">rechazadas y nuevos mensajes</text>
+    </g>
+    <g id="e_9" data-level="1"><rect x="4386.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="4473.5" y="176.7" font-size="11.5">9 Panel de</text>
+      <text x="4473.5" y="191.7" font-size="11.5">administración</text>
+    </g>
+    <g id="i_9_1" data-level="2"><rect x="4422.0" y="234.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="4522.0" y="251.5" font-size="10.5">9.1 Consultar las denuncias</text>
+      <text x="4522.0" y="265.0" font-size="10.5">recibidas</text>
+    </g>
+    <g id="s_9_1_1" data-level="3"><rect x="4656.0" y="234.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4775.0" y="250.8" font-size="9.8">9.1.1 Frontend: Listado de denuncias</text>
+      <text x="4775.0" y="263.2" font-size="9.8">recibidas en el panel de</text>
+      <text x="4775.0" y="275.8" font-size="9.8">administración</text>
+    </g>
+    <g id="s_9_1_2" data-level="3"><rect x="4656.0" y="292.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4775.0" y="309.2" font-size="9.8">9.1.2 Backend: Consulta de denuncias</text>
+      <text x="4775.0" y="321.8" font-size="9.8">con control de permisos</text>
+      <text x="4775.0" y="334.2" font-size="9.8">administrativos</text>
+    </g>
+    <g id="i_9_2" data-level="2"><rect x="4422.0" y="358.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="4522.0" y="375.5" font-size="10.5">9.2 Resolver las denuncias</text>
+      <text x="4522.0" y="389.0" font-size="10.5">recibidas</text>
+    </g>
+    <g id="s_9_2_1" data-level="3"><rect x="4656.0" y="358.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4775.0" y="374.8" font-size="9.8">9.2.1 Frontend: Acción de resolución</text>
+      <text x="4775.0" y="387.2" font-size="9.8">de denuncias y presentación de la</text>
+      <text x="4775.0" y="399.8" font-size="9.8">decisión</text>
+    </g>
+    <g id="s_9_2_2" data-level="3"><rect x="4656.0" y="416.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="4775.0" y="433.2" font-size="9.8">9.2.2 Backend: Validación y registro</text>
+      <text x="4775.0" y="445.8" font-size="9.8">de la resolución con control de</text>
+      <text x="4775.0" y="458.2" font-size="9.8">permisos administrativos</text>
+    </g>
+    <g id="e_10" data-level="1"><rect x="4928.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5015.5" y="176.7" font-size="11.5">10 Aplicación web</text>
+      <text x="5015.5" y="191.7" font-size="11.5">integrada</text>
+    </g>
+    <g id="i_10_1" data-level="2"><rect x="4964.0" y="234.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="5064.0" y="251.5" font-size="10.5">10.1 Acceder a Lerna mediante</text>
+      <text x="5064.0" y="265.0" font-size="10.5">una aplicación web</text>
+    </g>
+    <g id="i_10_2" data-level="2"><rect x="4964.0" y="289.0" width="200.0" height="41.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="5064.0" y="306.5" font-size="10.5">10.2 Navegar entre las</text>
+      <text x="5064.0" y="320.0" font-size="10.5">distintas secciones de Lerna</text>
+    </g>
+    <g id="i_10_3" data-level="2"><rect x="4964.0" y="344.0" width="200.0" height="54.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="5064.0" y="361.5" font-size="10.5">10.3 Utilizar Lerna desde</text>
+      <text x="5064.0" y="375.0" font-size="10.5">distintos dispositivos y</text>
+      <text x="5064.0" y="388.5" font-size="10.5">tamaños de pantalla</text>
+    </g>
+    <g id="i_10_4" data-level="2"><rect x="4964.0" y="412.5" width="200.0" height="81.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="5064.0" y="430.0" font-size="10.5">10.4 FRONTEND: Implementar la</text>
+      <text x="5064.0" y="443.5" font-size="10.5">estructura general de</text>
+      <text x="5064.0" y="457.0" font-size="10.5">navegación e integración de</text>
+      <text x="5064.0" y="470.5" font-size="10.5">las distintas secciones de</text>
+      <text x="5064.0" y="484.0" font-size="10.5">Lerna</text>
+    </g>
+    <g id="i_10_5" data-level="2"><rect x="4964.0" y="508.0" width="200.0" height="68.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="5064.0" y="525.5" font-size="10.5">10.5 BACKEND: Configurar e</text>
+      <text x="5064.0" y="539.0" font-size="10.5">implementar el servidor de la</text>
+      <text x="5064.0" y="552.5" font-size="10.5">aplicación para procesar las</text>
+      <text x="5064.0" y="566.0" font-size="10.5">solicitudes</text>
+    </g>
+    <g id="i_10_6" data-level="2"><rect x="4964.0" y="590.0" width="200.0" height="81.5" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="5064.0" y="607.5" font-size="10.5">10.6 BACKEND: Configurar la</text>
+      <text x="5064.0" y="621.0" font-size="10.5">base de datos y los</text>
+      <text x="5064.0" y="634.5" font-size="10.5">mecanismos de persistencia de</text>
+      <text x="5064.0" y="648.0" font-size="10.5">la información de la</text>
+      <text x="5064.0" y="661.5" font-size="10.5">plataforma</text>
+    </g>
+    <g id="i_10_7" data-level="2"><rect x="4964.0" y="685.5" width="200.0" height="95.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+      <text x="5064.0" y="703.0" font-size="10.5">10.7 FRONTEND: Adaptar los</text>
+      <text x="5064.0" y="716.5" font-size="10.5">componentes y las vistas de</text>
+      <text x="5064.0" y="730.0" font-size="10.5">Lerna para su correcta</text>
+      <text x="5064.0" y="743.5" font-size="10.5">visualización en</text>
+      <text x="5064.0" y="757.0" font-size="10.5">computadoras, tablets y</text>
+      <text x="5064.0" y="770.5" font-size="10.5">celulares</text>
+    </g>
+    <g id="e_11" data-level="1"><rect x="5198.0" y="152.0" width="175.0" height="56.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5285.5" y="184.2" font-size="11.5">11 Entrega</text>
+    </g>
+    <g id="i_11_1" data-level="2"><rect x="5234.0" y="234.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="257.8" font-size="10.5">11.1 Pruebas funcionales</text>
+    </g>
+    <g id="s_11_1_1" data-level="3"><rect x="5468.0" y="234.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="252.5" font-size="9.8">11.1.1 Registro</text>
+    </g>
+    <g id="s_11_1_2" data-level="3"><rect x="5468.0" y="271.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="289.5" font-size="9.8">11.1.2 Publicación</text>
+    </g>
+    <g id="s_11_1_3" data-level="3"><rect x="5468.0" y="308.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="326.5" font-size="9.8">11.1.3 Búsqueda</text>
+    </g>
+    <g id="s_11_1_4" data-level="3"><rect x="5468.0" y="345.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="363.5" font-size="9.8">11.1.4 Solicitud</text>
+    </g>
+    <g id="s_11_1_5" data-level="3"><rect x="5468.0" y="382.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="400.5" font-size="9.8">11.1.5 Aceptación</text>
+    </g>
+    <g id="s_11_1_6" data-level="3"><rect x="5468.0" y="419.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="437.5" font-size="9.8">11.1.6 Cancelación</text>
+    </g>
+    <g id="s_11_1_7" data-level="3"><rect x="5468.0" y="456.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="474.5" font-size="9.8">11.1.7 Finalización</text>
+    </g>
+    <g id="s_11_1_8" data-level="3"><rect x="5468.0" y="493.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="511.5" font-size="9.8">11.1.8 Calificación</text>
+    </g>
+    <g id="i_11_2" data-level="2"><rect x="5234.0" y="537.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="560.8" font-size="10.5">11.2 Pruebas de integración</text>
+    </g>
+    <g id="s_11_2_1" data-level="3"><rect x="5468.0" y="537.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="555.5" font-size="9.8">11.2.1 Publicación y persistencia</text>
+    </g>
+    <g id="s_11_2_2" data-level="3"><rect x="5468.0" y="574.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="592.5" font-size="9.8">11.2.2 Solicitud entre cuentas</text>
+    </g>
+    <g id="s_11_2_3" data-level="3"><rect x="5468.0" y="611.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="629.5" font-size="9.8">11.2.3 Sincronización de estado</text>
+    </g>
+    <g id="i_11_3" data-level="2"><rect x="5234.0" y="655.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="678.8" font-size="10.5">11.3 Pruebas de seguridad</text>
+    </g>
+    <g id="s_11_3_1" data-level="3"><rect x="5468.0" y="655.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="673.5" font-size="9.8">11.3.1 Acceso sin sesión</text>
+    </g>
+    <g id="s_11_3_2" data-level="3"><rect x="5468.0" y="692.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="710.5" font-size="9.8">11.3.2 Publicaciones ajenas</text>
+    </g>
+    <g id="s_11_3_3" data-level="3"><rect x="5468.0" y="729.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="747.5" font-size="9.8">11.3.3 Permisos administrativos</text>
+    </g>
+    <g id="i_11_4" data-level="2"><rect x="5234.0" y="773.0" width="200.0" height="41.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="790.5" font-size="10.5">11.4 Pruebas de</text>
+      <text x="5334.0" y="804.0" font-size="10.5">compatibilidad</text>
+    </g>
+    <g id="s_11_4_1" data-level="3"><rect x="5468.0" y="773.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="791.5" font-size="9.8">11.4.1 Navegadores</text>
+    </g>
+    <g id="s_11_4_2" data-level="3"><rect x="5468.0" y="810.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="828.5" font-size="9.8">11.4.2 Uso desde celular</text>
+    </g>
+    <g id="s_11_4_3" data-level="3"><rect x="5468.0" y="847.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="865.5" font-size="9.8">11.4.3 Pantalla pequeña</text>
+    </g>
+    <g id="i_11_5" data-level="2"><rect x="5234.0" y="891.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="914.8" font-size="10.5">11.5 Pruebas de usabilidad</text>
+    </g>
+    <g id="s_11_5_1" data-level="3"><rect x="5468.0" y="891.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="907.8" font-size="9.8">11.5.1 Encontrar y comprender una</text>
+      <text x="5587.0" y="920.2" font-size="9.8">clase</text>
+    </g>
+    <g id="s_11_5_2" data-level="3"><rect x="5468.0" y="937.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="953.8" font-size="9.8">11.5.2 Solicitar e interpretar el</text>
+      <text x="5587.0" y="966.2" font-size="9.8">estado</text>
+    </g>
+    <g id="s_11_5_3" data-level="3"><rect x="5468.0" y="983.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1001.5" font-size="9.8">11.5.3 Consultar actividad y saldo</text>
+    </g>
+    <g id="i_11_6" data-level="2"><rect x="5234.0" y="1027.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="1050.8" font-size="10.5">11.6 Pruebas de aceptación</text>
+    </g>
+    <g id="s_11_6_1" data-level="3"><rect x="5468.0" y="1027.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1045.5" font-size="9.8">11.6.1 Ciclo completo de aprendizaje</text>
+    </g>
+    <g id="s_11_6_2" data-level="3"><rect x="5468.0" y="1064.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1082.5" font-size="9.8">11.6.2 Créditos de quien enseña</text>
+    </g>
+    <g id="s_11_6_3" data-level="3"><rect x="5468.0" y="1101.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1119.5" font-size="9.8">11.6.3 Cancelación acordada</text>
+    </g>
+    <g id="i_11_7" data-level="2"><rect x="5234.0" y="1145.0" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="1168.8" font-size="10.5">11.7 Demo</text>
+    </g>
+    <g id="s_11_7_1" data-level="3"><rect x="5468.0" y="1145.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1161.8" font-size="9.8">11.7.1 Presentación y demostración del</text>
+      <text x="5587.0" y="1174.2" font-size="9.8">MVP</text>
+    </g>
+    <g id="s_11_7_2" data-level="3"><rect x="5468.0" y="1191.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1207.8" font-size="9.8">11.7.2 Acondicionar el repositorio y</text>
+      <text x="5587.0" y="1220.2" font-size="9.8">preparar los reportes de Git</text>
+    </g>
+    <g id="s_11_7_3" data-level="3"><rect x="5468.0" y="1237.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1253.8" font-size="9.8">11.7.3 Preparar dos computadoras para</text>
+      <text x="5587.0" y="1266.2" font-size="9.8">la demo en vivo</text>
+    </g>
+    <g id="s_11_7_4" data-level="3"><rect x="5468.0" y="1283.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1299.8" font-size="9.8">11.7.4 Preparar el replay de una</text>
+      <text x="5587.0" y="1312.2" font-size="9.8">reserva anticipada y su cancelación</text>
+    </g>
+    <g id="s_11_7_5" data-level="3"><rect x="5468.0" y="1329.0" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1345.8" font-size="9.8">11.7.5 Entregar y verificar el acceso</text>
+      <text x="5587.0" y="1358.2" font-size="9.8">a la aplicación funcionando para su</text>
+      <text x="5587.0" y="1370.8" font-size="9.8">evaluación</text>
+    </g>
+    <g id="i_11_8" data-level="2"><rect x="5234.0" y="1394.5" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="1418.3" font-size="10.5">11.8 Documentación</text>
+    </g>
+    <g id="s_11_8_1" data-level="3"><rect x="5468.0" y="1394.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1413.0" font-size="9.8">11.8.1 Narrativa de la iniciativa</text>
+    </g>
+    <g id="s_11_8_2" data-level="3"><rect x="5468.0" y="1431.5" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1448.2" font-size="9.8">11.8.2 Diagrama de causa y efecto del</text>
+      <text x="5587.0" y="1460.8" font-size="9.8">problema</text>
+    </g>
+    <g id="s_11_8_3" data-level="3"><rect x="5468.0" y="1477.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1496.0" font-size="9.8">11.8.3 Storytelling de la iniciativa</text>
+    </g>
+    <g id="s_11_8_4" data-level="3"><rect x="5468.0" y="1514.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1533.0" font-size="9.8">11.8.4 Scope Canvas de la iniciativa</text>
+    </g>
+    <g id="s_11_8_5" data-level="3"><rect x="5468.0" y="1551.5" width="238.0" height="51.5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1568.2" font-size="9.8">11.8.5 Documentación de User Research:</text>
+      <text x="5587.0" y="1580.8" font-size="9.8">entrevistas, perfiles persona y mapas</text>
+      <text x="5587.0" y="1593.2" font-size="9.8">de empatía</text>
+    </g>
+    <g id="s_11_8_6" data-level="3"><rect x="5468.0" y="1610.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1628.5" font-size="9.8">11.8.6 Benchmarking</text>
+    </g>
+    <g id="s_11_8_7" data-level="3"><rect x="5468.0" y="1647.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1665.5" font-size="9.8">11.8.7 Diseño UX y los wireframes</text>
+    </g>
+    <g id="s_11_8_8" data-level="3"><rect x="5468.0" y="1684.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1702.5" font-size="9.8">11.8.8 Workflows de la aplicación</text>
+    </g>
+    <g id="s_11_8_9" data-level="3"><rect x="5468.0" y="1721.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1739.5" font-size="9.8">11.8.9 WBS</text>
+    </g>
+    <g id="s_11_8_10" data-level="3"><rect x="5468.0" y="1758.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1776.5" font-size="9.8">11.8.10 User Story Map</text>
+    </g>
+    <g id="s_11_8_11" data-level="3"><rect x="5468.0" y="1795.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1813.5" font-size="9.8">11.8.11 Product Backlog</text>
+    </g>
+    <g id="s_11_8_12" data-level="3"><rect x="5468.0" y="1832.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1848.8" font-size="9.8">11.8.12 Detalle de las historias de</text>
+      <text x="5587.0" y="1861.2" font-size="9.8">usuario</text>
+    </g>
+    <g id="s_11_8_13" data-level="3"><rect x="5468.0" y="1878.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1894.8" font-size="9.8">11.8.13 Detalle de los sprints y el</text>
+      <text x="5587.0" y="1907.2" font-size="9.8">Release Planning</text>
+    </g>
+    <g id="s_11_8_14" data-level="3"><rect x="5468.0" y="1924.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1942.5" font-size="9.8">11.8.14 Reporte de estimaciones</text>
+    </g>
+    <g id="s_11_8_15" data-level="3"><rect x="5468.0" y="1961.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="1979.5" font-size="9.8">11.8.15 Matriz de riesgos</text>
+    </g>
+    <g id="s_11_8_16" data-level="3"><rect x="5468.0" y="1998.0" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="2016.5" font-size="9.8">11.8.16 Diagrama de arquitectura</text>
+    </g>
+    <g id="s_11_8_17" data-level="3"><rect x="5468.0" y="2035.0" width="238.0" height="39.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="2051.8" font-size="9.8">11.8.17 Compartir los enlaces y</text>
+      <text x="5587.0" y="2064.2" font-size="9.8">accesos a los repositorios de GitHub</text>
+    </g>
+    <g id="i_11_9" data-level="2"><rect x="5234.0" y="2088.0" width="200.0" height="54.5" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="2105.5" font-size="10.5">11.9 Idear y realizar la</text>
+      <text x="5334.0" y="2119.0" font-size="10.5">retrospectiva del equipo y</text>
+      <text x="5334.0" y="2132.5" font-size="10.5">documentar sus resultados</text>
+    </g>
+    <g id="i_11_10" data-level="2"><rect x="5234.0" y="2156.5" width="200.0" height="40.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+      <text x="5334.0" y="2180.3" font-size="10.5">11.10 Manuales</text>
+    </g>
+    <g id="s_11_10_1" data-level="3"><rect x="5468.0" y="2156.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="2175.0" font-size="9.8">11.10.1 Manual del usuario</text>
+    </g>
+    <g id="s_11_10_2" data-level="3"><rect x="5468.0" y="2193.5" width="238.0" height="30.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+      <text x="5587.0" y="2212.0" font-size="9.8">11.10.2 Manual del administrador</text>
+    </g>
+  </g>
+</svg>
       </div>
-
-      <!-- ==================== 2. FUNCIONALIDAD DE LA PLATAFORMA ==================== -->
-      <div class="wbs-col col-mod-2">
-        <div class="wbs-col-header">
-          <span class="wbs-col-badge">Nivel 1 • Módulo 2</span>
-          <h2 class="wbs-col-title">2. Funcionalidad plataforma</h2>
-        </div>
-
-        <div class="n2-container">
-          <!-- 2.1 Usuarios -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">2.1</span> Sistema de usuarios
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">2.1.1-2</span> Registro, Login y Logout JWT</li>
-              <li><span class="n3-code">2.1.4</span> Perfil de usuario con saldo</li>
-              <li><span class="n3-code">2.1.5-6</span> Qué puede enseñar y aprender</li>
-              <li><span class="n3-code">2.1.9</span> Configuración disponibilidad horaria</li>
-            </ul>
-          </div>
-
-          <!-- 2.2 Publicaciones -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">2.2</span> Sistema de publicaciones
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">2.2.1</span> Formulario y catálogo categorías</li>
-              <li><span class="n3-code">2.2.4-7</span> Nivel, modalidad, horas y créditos</li>
-              <li><span class="n3-code">2.2.8</span> Gestión y validación de contenido</li>
-            </ul>
-          </div>
-
-          <!-- 2.3 Búsqueda & Compatibilidad -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">2.3</span> Búsqueda y compatibilidad
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">2.3.1-2</span> Buscador con filtros temáticos</li>
-              <li><span class="n3-code">2.3.5</span> Motor de compatibilidad por reglas</li>
-              <li><span class="n3-code">2.3.7</span> Detección intercambios recíprocos</li>
-            </ul>
-          </div>
-
-          <!-- 2.4 Solicitudes & Sesiones -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">2.4</span> Solicitudes y sesiones
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">2.4.1-4</span> Solicitudes y estados P/A/C/X</li>
-              <li><span class="n3-code">2.4.5</span> Agenda y control superposición</li>
-              <li><span class="n3-code">2.4.8</span> Confirmación de sesión completada</li>
-            </ul>
-          </div>
-
-          <!-- 2.5 Créditos virtuales -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">2.5</span> Créditos virtuales
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">2.5.2</span> Asignación inicial de bienvenida</li>
-              <li><span class="n3-code">2.5.3</span> Reserva de créditos (custodia freeze)</li>
-              <li><span class="n3-code">2.5.4</span> Transferencia y devolución segura</li>
-            </ul>
-          </div>
-
-          <!-- 2.7 Calificaciones -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">2.7</span> Calificaciones y reputación
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">2.7.2</span> Puntuación de 1 a 5 estrellas</li>
-              <li><span class="n3-code">2.7.4</span> Calificación promedio y reputación</li>
-              <li><span class="n3-code">2.7.6</span> Control de calificaciones únicas</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== 3. SEGURIDAD Y ADMINISTRACIÓN ==================== -->
-      <div class="wbs-col col-mod-3">
-        <div class="wbs-col-header">
-          <span class="wbs-col-badge">Nivel 1 • Módulo 3</span>
-          <h2 class="wbs-col-title">3. Seguridad y administración</h2>
-        </div>
-
-        <div class="n2-container">
-          <!-- 3.1 Seguridad y moderación -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">3.1</span> Seguridad y moderación
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">3.1.1</span> Categorías de aprendizaje permitidas</li>
-              <li><span class="n3-code">3.1.2</span> Lista de palabras prohibidas</li>
-              <li><span class="n3-code">3.1.3</span> Filtro de publicaciones</li>
-              <li><span class="n3-code">3.1.4</span> Sistema y registro de denuncias</li>
-              <li><span class="n3-code">3.1.6</span> Protección de datos personales</li>
-              <li><span class="n3-code">3.1.7</span> Control de acceso y permisos</li>
-              <li><span class="n3-code">3.1.8</span> Términos y condiciones</li>
-            </ul>
-          </div>
-
-          <!-- 3.2 Panel de administración -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">3.2</span> Panel de administración
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">3.2.1</span> Gestión de usuarios</li>
-              <li><span class="n3-code">3.2.2</span> Gestión de publicaciones</li>
-              <li><span class="n3-code">3.2.3</span> Gestión de denuncias comunitarias</li>
-              <li><span class="n3-code">3.2.4</span> Gestión de cuentas suspendidas</li>
-              <li><span class="n3-code">3.2.5</span> Gestión de categorías temáticas</li>
-              <li><span class="n3-code">3.2.7</span> Registro de decisiones admin</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== 4. ENTREGA Y GESTIÓN ==================== -->
-      <div class="wbs-col col-mod-4">
-        <div class="wbs-col-header">
-          <span class="wbs-col-badge">Nivel 1 • Módulo 4</span>
-          <h2 class="wbs-col-title">4. Entrega</h2>
-        </div>
-
-        <div class="n2-container">
-          <!-- 4.1 Paquete de pruebas -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">4.1</span> Paquete de pruebas
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">4.1.1</span> Pruebas funcionales</li>
-              <li><span class="n3-code">4.1.2</span> Pruebas de integración</li>
-              <li><span class="n3-code">4.1.3</span> Pruebas de seguridad</li>
-              <li><span class="n3-code">4.1.4</span> Pruebas de compatibilidad</li>
-              <li><span class="n3-code">4.1.6</span> Pruebas de aceptación</li>
-            </ul>
-          </div>
-
-          <!-- 4.2 Demo -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">4.2</span> Demo
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">4.2.7</span> Presentación y demo del MVP</li>
-              <li><span class="n3-code">4.2.8</span> Reportes de Git y repositorio</li>
-              <li><span class="n3-code">4.2.9</span> Preparar 2 computadoras demo</li>
-              <li><span class="n3-code">4.2.10</span> Replay reserva y cancelación</li>
-            </ul>
-          </div>
-
-          <!-- 4.3 Documentación de entrega -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">4.3</span> Documentación
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">4.3.1</span> Narrativa de la iniciativa</li>
-              <li><span class="n3-code">4.3.2</span> Diagrama causa y efecto</li>
-              <li><span class="n3-code">4.3.3</span> Storytelling de la iniciativa</li>
-              <li><span class="n3-code">4.3.4</span> Scope Canvas canónico</li>
-              <li><span class="n3-code">4.3.5</span> User Research y empatía</li>
-              <li><span class="n3-code">4.3.6</span> Benchmarking competitivo</li>
-              <li><span class="n3-code">4.3.7</span> Diseño UX y wireframes</li>
-              <li><span class="n3-code">4.3.8</span> Workflows de la aplicación</li>
-              <li><span class="n3-code">4.3.9</span> WBS de la iniciativa</li>
-              <li><span class="n3-code">4.3.10</span> User Story Map</li>
-              <li><span class="n3-code">4.3.11</span> Product Backlog</li>
-              <li><span class="n3-code">4.3.14</span> Reporte de estimaciones</li>
-              <li><span class="n3-code">4.3.15</span> Matriz de riesgos</li>
-              <li><span class="n3-code">4.3.16</span> Diagrama de arquitectura</li>
-              <li><span class="n3-code">4.3.17</span> Código fuente</li>
-            </ul>
-          </div>
-
-          <!-- 4.4 Retrospectiva -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">4.4</span> Retrospectiva
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">4.4.1</span> Retrospectiva del equipo</li>
-            </ul>
-          </div>
-
-          <!-- 4.5 Manuales -->
-          <div class="n2-box">
-            <div class="n2-header">
-              <span class="n2-tag">4.5</span> Manuales
-            </div>
-            <ul class="n3-list">
-              <li><span class="n3-code">4.5.1</span> Manual del usuario</li>
-              <li><span class="n3-code">4.5.2</span> Manual del administrador</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-    </div></div>
+      <div class="wbs-hint">Rueda del mouse para zoom · Arrastrar para desplazar · Clic en una épica arriba para enfocar</div>
+    </div>
   </div>
 
+  <script>
+    (function () {
+      const viewport = document.getElementById('viewport');
+      const stage = document.getElementById('stage');
+      const svgEntregables = document.getElementById('svg-entregables');
+      const svgCompleta = document.getElementById('svg-completa');
+      const zoomReadout = document.getElementById('zoom-readout');
+
+      let activeView = 'entregables';
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+      let dragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let origTx = 0;
+      let origTy = 0;
+
+      svgCompleta.classList.add('hidden');
+
+      function activeSvg() {
+        return activeView === 'entregables' ? svgEntregables : svgCompleta;
+      }
+
+      function applyTransform(smooth) {
+        stage.style.transition = smooth ? 'transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)' : 'none';
+        stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+        zoomReadout.textContent = Math.round(scale * 100) + '%';
+      }
+
+      function fitToViewport(smooth) {
+        const svg = activeSvg();
+        const sw = parseFloat(svg.getAttribute('width'));
+        const sh = parseFloat(svg.getAttribute('height'));
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        const pad = 16;
+        scale = Math.min((vw - pad * 2) / sw, (vh - pad * 2) / sh);
+        tx = (vw - sw * scale) / 2;
+        ty = (vh - sh * scale) / 2;
+        applyTransform(smooth);
+      }
+
+      function focusEpic(epicNodeId) {
+        const svg = activeSvg();
+        if (epicNodeId === 'all') {
+          fitToViewport(true);
+          return;
+        }
+        const num = epicNodeId.replace('e_', '');
+        const epicEl = svg.querySelector('#' + epicNodeId);
+        if (!epicEl) return;
+
+        // Gather bounding box of epic + its items + its subtasks
+        const nodes = [epicEl];
+        svg.querySelectorAll(`[id^="i_${num}_"], [id^="s_${num}_"]`).forEach(el => nodes.push(el));
+
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        nodes.forEach(g => {
+          const r = g.querySelector('rect');
+          if (!r) return;
+          const x = parseFloat(r.getAttribute('x'));
+          const y = parseFloat(r.getAttribute('y'));
+          const w = parseFloat(r.getAttribute('width'));
+          const h = parseFloat(r.getAttribute('height'));
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x + w > maxX) maxX = x + w;
+          if (y + h > maxY) maxY = y + h;
+        });
+
+        const bw = maxX - minX + 80;
+        const bh = Math.min(maxY - minY + 80, 1200);
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        scale = Math.min(1.15, Math.max(0.35, Math.min(vw / bw, vh / bh)));
+        tx = vw / 2 - ((minX + maxX) / 2) * scale;
+        ty = 24 - minY * scale;
+        applyTransform(true);
+      }
+
+      function zoomAt(factor, cx, cy) {
+        const newScale = Math.min(2.2, Math.max(0.18, scale * factor));
+        const ratio = newScale / scale;
+        tx = cx - (cx - tx) * ratio;
+        ty = cy - (cy - ty) * ratio;
+        scale = newScale;
+        applyTransform(false);
+      }
+
+      // View switcher
+      document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeView = btn.dataset.view;
+          svgEntregables.classList.toggle('hidden', activeView !== 'entregables');
+          svgCompleta.classList.toggle('hidden', activeView !== 'completa');
+          document.querySelectorAll('.epic-pill').forEach(p => p.classList.toggle('active', p.dataset.epic === 'all'));
+          fitToViewport(true);
+        });
+      });
+
+      // Epic pills
+      document.querySelectorAll('.epic-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.epic-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          focusEpic(pill.dataset.epic);
+        });
+      });
+
+      // Zoom buttons
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        zoomAt(1.25, viewport.clientWidth / 2, viewport.clientHeight / 2);
+      });
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        zoomAt(0.8, viewport.clientWidth / 2, viewport.clientHeight / 2);
+      });
+      document.getElementById('zoom-fit').addEventListener('click', () => {
+        document.querySelectorAll('.epic-pill').forEach(p => p.classList.toggle('active', p.dataset.epic === 'all'));
+        fitToViewport(true);
+      });
+
+      // Download SVG
+      document.getElementById('download-svg').addEventListener('click', () => {
+        const svg = activeSvg().cloneNode(true);
+        svg.removeAttribute('class');
+        const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = activeView === 'entregables' ? 'wbs-lerna-entregables.svg' : 'wbs-lerna-completa.svg';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      // Wheel zoom
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = viewport.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        zoomAt(e.deltaY < 0 ? 1.14 : 0.88, cx, cy);
+      }, { passive: false });
+
+      // Drag pan
+      viewport.addEventListener('mousedown', (e) => {
+        dragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        origTx = tx;
+        origTy = ty;
+        viewport.classList.add('dragging');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        tx = origTx + (e.clientX - dragStartX);
+        ty = origTy + (e.clientY - dragStartY);
+        applyTransform(false);
+      });
+
+      window.addEventListener('mouseup', () => {
+        dragging = false;
+        viewport.classList.remove('dragging');
+      });
+
+      window.addEventListener('resize', () => fitToViewport(false));
+      fitToViewport(false);
+    })();
+  </script>
 </body>
 </html>
