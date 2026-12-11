@@ -35,3 +35,14 @@ Este archivo conserva notas crudas y contexto de trabajo del proyecto de entrega
 ## 2026-11-09 — Organización de las épicas en Jira
 
 - El usuario resumió la nueva división de WBSO así: la épica 1 reúne la investigación, las épicas 2 y 3 concentran el desarrollo y la épica 4 agrupa la entrega. La épica 4 incluye el paquete de pruebas.
+
+## 2026-12-11 — Hallazgos de prueba E2E (UX y sincronización)
+
+Durante la prueba completa de punta a punta de la app se relevaron 6 mejoras pendientes (detalladas en [`../docs/mejoras-ux-prueba-e2e.md`](../docs/mejoras-ux-prueba-e2e.md)):
+
+1. Al editar una publicación y cambiar solo la imagen, no detecta cambios y no permite guardar/cerrar.
+2. Agregar acción de copiar enlace para compartir una publicación.
+3. Unificar el formato de hora a 24 h en toda la app (eliminar inconsistencias con AM/PM).
+4. Recuperar actualización en tiempo real (notificaciones, chat y cambios de estado en reservas sin tener que hacer F5).
+5. Corregir usuarios sin avatar.
+6. Mejorar la visibilidad de reservas/solicitudes enviadas y créditos congelados (en *Agenda → Solicitudes*, las pendientes recibidas vacías tapan arriba las solicitudes enviadas).
